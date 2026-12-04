@@ -31,27 +31,27 @@ PAGES = [f"{n}-agents.html" for n in FRAMEWORKS] + [
     "n8n-automation.html", "visual-builders.html",
 ] + EXTRA
 MARKER = 'id="x402-machine-block"'
-AS_OF = "2026-11-16"
+AS_OF = "2026-12-04"
 PAYTO = "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
 
 # (host, sku, path, price, note) — prices read from each host's live manifest.
 SKUS = [
-    ("royal-ruby", "royal-ruby-x402.fly.dev", "law-lookup", "/api/law-lookup", "$0.05", "first call free (charge-and-rebate)"),
-    ("contract-eye", "contract-eye-x402.fly.dev", "analyze-contract", "/api/analyze-contract", "$0.05", ""),
-    ("escrow", "escrow-x402.fly.dev", "escrow-create", "/api/escrow/create", "$0.05", ""),
+    ("royal-ruby", "royal-ruby-x402.fly.dev", "law-lookup", "/api/law-lookup", "$0.005", "first call free (charge-and-rebate)"),
+    ("contract-eye", "contract-eye-x402.fly.dev", "analyze-contract", "/api/analyze-contract", "$0.005", ""),
+    ("escrow", "escrow-x402.fly.dev", "escrow-create", "/api/escrow/create", "$0.005", ""),
     ("vault-pro", "vault-pro-x402.fly.dev", "scaffold-project", "/api/scaffold-project", "$0.05", ""),
     ("tradingagents", "tradingagents-x402.fly.dev", "analyze-ticker", "/api/analyze-ticker", "$0.05", "synthetic payload disclosed"),
-    ("nft-alpha", "nft-alpha-x402.fly.dev", "nft-signal", "/api/nft-signal", "$0.02", ""),
+    ("nft-alpha", "nft-alpha-x402.fly.dev", "nft-signal", "/api/nft-signal", "$0.005", ""),
     ("nanobanana", "nanobanana-x402.fly.dev", "generate-image", "/api/generate-image", "$0.01", ""),
     ("dispatch", "dispatch-x402.fly.dev", "dispatch", "/dispatch", "$0.50", ""),
-    ("dispute-forge", "dispute-forge-x402.fly.dev", "dispute-pack", "/api/dispute-pack", "$0.10", "repriced from $0.75"),
-    ("dispute-forge-worker", "dispute-forge-worker.raen.workers.dev", "dispute-pack", "/api/dispute-pack", "$0.75", ""),
+    ("dispute-forge", "dispute-forge-x402.fly.dev", "dispute-pack", "/api/dispute-pack", "$0.01", "repriced from $0.75"),
+    ("dispute-forge-worker", "dispute-forge-worker.raen.workers.dev", "dispute-pack", "/api/dispute-pack", "$0.10", ""),
     ("x402-enterprise", "x402-enterprise.fly.dev", "dispute-pack", "/api/dispute-pack", "$0.75", ""),
     ("briefsnap", "briefsnap-x402.fly.dev", "summarize", "/api/summarize", "$1.00", ""),
     ("briefsnap", "briefsnap-x402.fly.dev", "extract-actions", "/api/extract-actions", "$1.50", ""),
     ("briefsnap", "briefsnap-x402.fly.dev", "compare-docs", "/api/compare-docs", "$3.00", ""),
     ("sentry-forge", "sentry-forge-x402.fly.dev", "dispute-pack", "/api/dispute-pack", "$5.00", ""),
-    ("suprapack", "suprapack-x402.fly.dev", "find-skill", "/api/find-skill", "$0.03", ""),
+    ("suprapack", "suprapack-x402.fly.dev", "find-skill", "/api/find-skill", "$0.005", ""),
 ]
 
 CLEARING = "https://settlement-collector.fly.dev/clearing"
