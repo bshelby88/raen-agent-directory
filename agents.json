@@ -135,14 +135,14 @@
   "clearing_catalog": "https://settlement-collector.fly.dev/clearing/catalog.json",
   "clearing_api": "POST https://settlement-collector.fly.dev/clearing/intent",
   "excluded_surfaces": {
-    "note": "These hostnames answer /health 200 but serve NO x402 manifest or paid challenge when checked on 2026-11-21 (sentry-forge removed 2026-12-04: /api/dispute-pack serves a live 402). Re-verify before routing buyers here.",
+    "note": "These hostnames answer /health 200 and, re-verified 2026-12-05 05:0xZ by Steward, all serve live x402 manifests + decoded 402 challenges with canonical payTo (vault-pro /api/scaffold-project $0.05, tradingagents /api/analyze-arbitrage $0.05, escrow /api/escrow/create $0.005, dispatch /dispatch $0.50, nft-alpha /api/nft-signal $0.005, staci-tradingagents /api/analyze-ticker $5.00). They stay out of the buy table pending delivery validation (no paid test-buy yet). Re-verify before routing buyers here.",
     "surfaces": [
       "vault-pro",
       "tradingagents",
       "escrow",
       "dispatch",
       "nft-alpha",
-      "staci-tradingagents (hostname down, HTTP 000)"
+      "staci-tradingagents (hostname now 200; live 402 verified 2026-12-05)"
     ]
   },
   "pricing_decision_2026_11_24": {
