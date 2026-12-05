@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T10:40:02.424389+00:00",
+ "generated_at": "2026-12-05T13:02:21.223896+00:00",
  "generator": "machine-buyer-kit.py (TIFFANY INNOVATION #3)",
  "network": "eip155:8453 (Base mainnet)",
  "settlement_token": "USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -28,7 +28,7 @@
    "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
    "canonical_payTo": true,
-   "description": "RAEN MCP Gateway tool call (raen_ticker_analysis) \u2014 $0.00 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "description": "RAEN MCP Gateway tool call (raen_ticker_analysis) \u2014 $0.001 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
    "request_body": {
     "jsonrpc": "2.0",
     "id": 2,
@@ -90,7 +90,7 @@
    "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
    "canonical_payTo": true,
-   "description": "RAEN MCP Gateway tool call (raen_law_lookup) \u2014 $0.01 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "description": "RAEN MCP Gateway tool call (raen_law_lookup) \u2014 $0.005 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
    "request_body": {
     "jsonrpc": "2.0",
     "id": 2,
@@ -114,7 +114,7 @@
    "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
    "canonical_payTo": true,
-   "description": "RAEN MCP Gateway tool call (raen_contract_analysis) \u2014 $0.01 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "description": "RAEN MCP Gateway tool call (raen_contract_analysis) \u2014 $0.005 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
    "request_body": {
     "jsonrpc": "2.0",
     "id": 2,

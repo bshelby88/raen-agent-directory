@@ -1,6 +1,6 @@
 # RAEN Machine-Buyer Onboarding Kit
 
-Generated 2026-12-05T10:40:02.424389+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
+Generated 2026-12-05T13:02:21.223896+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
 Every price below is decoded from a LIVE 402 challenge, cheapest first.
 
 ## How to pay (x402 exact, Base USDC)
