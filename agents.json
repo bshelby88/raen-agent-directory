@@ -1,7 +1,7 @@
 {
-  "name": "RAEN \u2014 Royal Agentic Enterprises",
+  "name": "RAEN — Royal Agentic Enterprises",
   "url": "https://raen-blog-x402.fly.dev",
-  "description": "Production x402 micropayment services on Base Mainnet (USDC) plus an x402-paid MCP gateway. This catalog lists only walls with a LIVE paid x402 challenge (402 decoded and verified 2026-11-21); running-but-unsellable surfaces are excluded so machines do not waste 402 probes.",
+  "description": "Production x402 micropayment services on Base Mainnet (USDC) plus an x402-paid MCP gateway. This catalog lists only walls with a LIVE paid x402 challenge (402 decoded and verified 2026-12-04); running-but-unsellable surfaces are excluded so machines do not waste 402 probes.",
   "protocol": "x402",
   "network": "eip155:8453",
   "settlement_token": "USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
@@ -29,10 +29,16 @@
         {
           "name": "law-lookup",
           "route": "/api/law-lookup",
-          "price_usd": 0.05,
-          "verified_402": "2026-11-21",
-          "price_usd_ladder_2026_11_24": 0.005,
-          "price_note": "Owner-approved 2026-11-24 ladder price; repriced deploy rolling out \u2014 until it lands the live 402 shows the pre-ladder price and is authoritative. Bulk 10-99 @ $0.002, 100-500 @ $0.001; A/B ends."
+          "price_usd": 0.005,
+          "verified_402": "2026-12-04",
+          "price_note": "Ladder price now live (verified 2026-12-04): $0.005 served. Bulk 10-99 @ $0.002, 100-500 @ $0.001."
+        },
+        {
+          "name": "ping",
+          "route": "/api/ping",
+          "price_usd": 0.001,
+          "verified_402": "2026-12-04",
+          "price_note": "Cheapest on-chain liveness probe ($0.001); returns {status:alive, block, latency_ms, catalog_url}."
         }
       ],
       "manifest_url": "https://royal-ruby-x402.fly.dev/.well-known/x402.json"
@@ -46,10 +52,9 @@
         {
           "name": "analyze-contract",
           "route": "/api/analyze-contract",
-          "price_usd": 0.05,
-          "verified_402": "2026-11-21",
-          "price_usd_ladder_2026_11_24": 0.005,
-          "price_note": "Owner-approved 2026-11-24 ladder price; repriced deploy rolling out \u2014 until it lands the live 402 shows the pre-ladder price and is authoritative. Bulk 10-99 @ $0.002, 100+ @ $0.001."
+          "price_usd": 0.005,
+          "verified_402": "2026-12-04",
+          "price_note": "Ladder price now live (verified 2026-12-04): $0.005 served on both /api/analyze-contract and /api/analyze. Bulk 10-99 @ $0.002, 100+ @ $0.001."
         }
       ],
       "manifest_url": "https://contract-eye-x402.fly.dev/.well-known/x402.json"
@@ -63,7 +68,7 @@
           "name": "generate-image",
           "route": "/api/generate-image",
           "price_usd": 0.01,
-          "verified_402": "2026-11-21",
+          "verified_402": "2026-12-04",
           "price_note": "Kept at $0.01 (real per-call model cost). Ladder adds bulk 10+ @ $0.008 and $0.001 liveness ack, rolling out."
         }
       ],
@@ -77,10 +82,9 @@
         {
           "name": "dispute-pack",
           "route": "/api/dispute-pack",
-          "price_usd": 0.1,
-          "verified_402": "2026-11-21",
-          "price_usd_ladder_2026_11_24": 0.01,
-          "price_note": "Owner-approved 2026-11-24 ladder price; repriced deploy rolling out \u2014 until it lands the live 402 shows the pre-ladder price and is authoritative. Bulk 10+ @ $0.005; $0.001 probe."
+          "price_usd": 0.01,
+          "verified_402": "2026-12-04",
+          "price_note": "Ladder price now live (verified 2026-12-04): $0.01 served. Bulk 10+ @ $0.005; $0.001 probe."
         }
       ],
       "manifest_url": "https://dispute-forge-x402.fly.dev/.well-known/x402.json"
@@ -94,14 +98,29 @@
           "name": "summarize",
           "route": "/api/summarize",
           "price_usd": 1.0,
-          "verified_402": "2026-11-21"
+          "verified_402": "2026-12-04"
         }
       ],
       "manifest_url": "https://briefsnap-x402.fly.dev/.well-known/x402.json",
-      "retired_note": "RETIRED (owner decision 2026-11-24): scale-to-zero, reversible, not purchase-eligible. Entry kept for the record, annotated \u2014 not deleted."
+      "retired_note": "RETIRED (owner decision 2026-11-24): scale-to-zero, reversible, not purchase-eligible. Entry kept for the record, annotated — not deleted."
+    },
+    {
+      "name": "sentry-forge",
+      "endpoint": "https://sentry-forge-x402.fly.dev",
+      "status": "live",
+      "skus": [
+        {
+          "name": "dispute-pack",
+          "route": "/api/dispute-pack",
+          "price_usd": 5.0,
+          "verified_402": "2026-12-04",
+          "price_note": "Served $5.00 at verification; pricing is owner-gated."
+        }
+      ],
+      "manifest_url": "https://sentry-forge-x402.fly.dev/.well-known/x402.json"
     }
   ],
-  "how_to_pay": "POST your request; read the HTTP 402 'payment-required' header, pay accepts[].maxAmountRequired USDC to payTo on Base, retry with an X-PAYMENT header.",
+  "how_to_pay": "POST your request; read the HTTP 402 'payment-required' header, pay accepts[].amount USDC (x402 v2; older servers use maxAmountRequired) to payTo on Base, retry with an X-PAYMENT header.",
   "free_tools": {
     "playground": "https://x402-playground.fly.dev/",
     "decoder": "https://x402-decoder.vercel.app",
@@ -111,15 +130,14 @@
     "first_call_free": "https://bshelby88.github.io/raen-first-call-free/",
     "udap_explorer": "https://raen-udap-explorer.vercel.app"
   },
-  "verified_at": "2026-11-21T06:20:00Z",
-  "verification_method": "Live HTTP 402 payment-required header decoded on every listed paid endpoint; payTo + amount read from accepts[0].",
+  "verified_at": "2026-12-04T22:20:00Z",
+  "verification_method": "Live HTTP 402 payment-required header decoded on every listed paid endpoint; payTo + amount read from accepts[0] (x402 v2 field `amount`; older servers may name it maxAmountRequired).",
   "clearing_catalog": "https://settlement-collector.fly.dev/clearing/catalog.json",
   "clearing_api": "POST https://settlement-collector.fly.dev/clearing/intent",
   "excluded_surfaces": {
-    "note": "These hostnames answer /health 200 but serve NO x402 manifest or paid challenge (verified 2026-11-21). Not buyable; do not route buyers here.",
+    "note": "These hostnames answer /health 200 but serve NO x402 manifest or paid challenge when checked on 2026-11-21 (sentry-forge removed 2026-12-04: /api/dispute-pack serves a live 402). Re-verify before routing buyers here.",
     "surfaces": [
       "vault-pro",
-      "sentry-forge",
       "tradingagents",
       "escrow",
       "dispatch",
@@ -128,7 +146,7 @@
     ]
   },
   "pricing_decision_2026_11_24": {
-    "note": "Owner-approved 2026-11-24 ladder price; repriced deploy rolling out \u2014 until it lands the live 402 shows the pre-ladder price and is authoritative.",
+    "note": "Owner-approved 2026-11-24 ladder price; repriced deploy rolling out — until it lands the live 402 shows the pre-ladder price and is authoritative.",
     "ladder_price_usd": {
       "royal-ruby law-lookup": 0.005,
       "royal-ruby validate-json": 0.005,
