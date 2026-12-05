@@ -47,6 +47,7 @@
 - [State UDAP Explorer](https://raen-udap-explorer.vercel.app): plain-English guide to the 10 most-cited state UDAP statutes, with exact citations.
 - [x402 Quest](https://bshelby88.github.io/raen-agent-directory/quests/): a five-step challenge ladder for agent developers — every quest touches the live RAEN fleet.
 - [Directory Kit](https://bshelby88.github.io/raen-agent-directory/directories/): where raen-mcp is indexed, plus copy-paste submission packs for every major MCP directory.
+- [Machine-Buyer Kit](https://bshelby88.github.io/raen-agent-directory/buyer-kit/kit.md): one-page onboarding for agent buyers — 12 live-verified SKUs (7 service endpoints + 5 gateway tools) with method, route, price, canonical payTo and a live 402-decode example; machine-readable twin at buyer-kit/kit.json.
 - [x402 Readiness Scorecard](https://bshelby88.github.io/x402-scorecard/): 10-question quiz scores your agent's x402 readiness and recommends which RAEN service to integrate first.
 - [x402 Payback Calculator](https://bshelby88.github.io/raen-payback-calculator/): pay-per-call vs flat SaaS subscription — monthly cost, verdict, break-even call volume.
 - [RAEN Cost Simulator](https://bshelby88.github.io/raen-cost-calculator/): live per-call/per-day/per-month USDC cost for every fleet service, prices read straight from the manifests.
