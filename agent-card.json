@@ -1,0 +1,108 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "RAEN Agent Directory",
+  "description": "The canonical RAEN agent-card directory: all publicly discoverable RAEN x402 services on Base Mainnet (USDC). Agents find services via this directory, pay per call in USDC via the x402 protocol, and integrate the MCP gateway for multi-tool access.",
+  "url": "https://raen-agent-directory.fly.dev",
+  "version": "1.0.0",
+  "services": [
+    {
+      "id": "briefsnap-x402",
+      "name": "BriefSnap",
+      "description": "AI document summarization and action-item extraction. $1.00\u2013$3.00/call (x402, Base).",
+      "url": "https://briefsnap-x402.fly.dev",
+      "protocol": "x402",
+      "network": "eip155:8453",
+      "payment_token": "USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
+      "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "type": "paid",
+      "status": "live"
+    },
+    {
+      "id": "dispute-forge-x402",
+      "name": "Dispute-Forge",
+      "description": "FCRA-compliant dispute letters and on-chain certificates. $0.01/call (x402, Base).",
+      "url": "https://dispute-forge-x402.fly.dev",
+      "protocol": "x402",
+      "network": "eip155:8453",
+      "payment_token": "USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
+      "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "type": "paid",
+      "status": "live"
+    },
+    {
+      "id": "lingua-x402",
+      "name": "Lingua",
+      "description": "Multilingual translation and localization. Available via MCP gateway.",
+      "url": "https://raen-mcp-gateway.fly.dev/mcp",
+      "protocol": "a2a",
+      "network": "eip155:8453",
+      "payment_token": "USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
+      "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "type": "paid",
+      "status": "live"
+    },
+    {
+      "id": "royal-feel-x402",
+      "name": "Royal Feel",
+      "description": "AI-powered brand feel & linting service. Available via MCP gateway.",
+      "url": "https://raen-mcp-gateway.fly.dev/mcp",
+      "protocol": "a2a",
+      "network": "eip155:8453",
+      "payment_token": "USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
+      "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "type": "paid",
+      "status": "live"
+    },
+    {
+      "id": "sentry-forge-x402",
+      "name": "Sentry-Forge",
+      "description": "Dispute automation and monitoring. $5.00/call (x402, Base).",
+      "url": "https://sentry-forge-x402.fly.dev",
+      "protocol": "x402",
+      "network": "eip155:8453",
+      "payment_token": "USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
+      "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "type": "paid",
+      "status": "live"
+    },
+    {
+      "id": "royal-ruby-x402",
+      "name": "Royal Ruby",
+      "description": "Consumer-rights law citation lookup. $0.005\u2013$0.05/call (x402, Base).",
+      "url": "https://royal-ruby-x402.fly.dev",
+      "protocol": "x402",
+      "network": "eip155:8453",
+      "payment_token": "USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
+      "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "type": "paid",
+      "status": "live"
+    },
+    {
+      "id": "contract-eye-x402",
+      "name": "Contract-Eye",
+      "description": "Contract risk analysis. $0.005/call (x402, Base).",
+      "url": "https://contract-eye-x402.fly.dev",
+      "protocol": "x402",
+      "network": "eip155:8453",
+      "payment_token": "USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
+      "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "type": "paid",
+      "status": "live"
+    }
+  ],
+  "mcp_gateway": {
+    "endpoint": "https://raen-mcp-gateway.fly.dev/mcp",
+    "description": "RAEN paid x402 MCP gateway with 5 tools (law lookup, ticker analysis, dispute letter, image generation, contract analysis).",
+    "auth": "x402 paid gate: tools/list open for discovery, tools/call returns a live 402 challenge with canonical payTo"
+  },
+  "settlement_collector": {
+    "endpoint": "https://settlement-collector.fly.dev",
+    "ledger": "https://settlement-collector.fly.dev/ledger.json",
+    "stats": "https://settlement-collector.fly.dev/stats",
+    "description": "Public settlement ledger + machine-readable evidence for all x402 settlements"
+  },
+  "provider": {
+    "organization": "RAEN",
+    "url": "https://raen.royalruby.io"
+  }
+}
