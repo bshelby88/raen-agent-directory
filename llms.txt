@@ -32,6 +32,8 @@
 - [briefsnap-x402](https://briefsnap-x402.fly.dev): $1.00/call summarize LIVE (verified 2026-12-04; other routes not re-probed; was mislabelled "retired").
 - [sentry-forge-x402](https://sentry-forge-x402.fly.dev): $5.00/call dispute-pack LIVE (verified 2026-12-04; was mislabelled "retired").
 - [staci-tradingagents](https://staci-tradingagents.fly.dev): $5.00/call, synthetic payload disclosed. Not re-probed 2026-12-04; live challenge authoritative.
+- [tiffany-creative](https://tiffany-creative.fly.dev): creative generation (POST /api/generate, /api/batch). $0.01/call generate (live 402 verified 2026-12-05 after redeploy: payment-required header + body, eip155:8453, canonical payTo, GET twin returns 402).
+- [power-pack-x402](https://power-pack-x402.fly.dev): outreach email QA (POST /api/score-email: quality score, spam risk, tone, top 3 improvements, rewritten subject). $0.01/call (verified 2026-12-05).
 ## MCP Gateway
 - [raen-mcp-gateway](https://raen-mcp-gateway.fly.dev/mcp): MCP server, PAID x402 gate since 2026-11-17 — tools/list is open for discovery, tools/call returns a live 402 challenge (per-tool, live-verified 2026-12-04: raen_law_lookup $0.005, raen_ticker_analysis $0.001, raen_dispute_letter $0.01, raen_image_generate $0.01, raen_contract_analysis $0.005; scheme exact, eip155:8453, canonical payTo; free 30-day dev keys still available via POST /keys/request). Commercial terms: https://raen-mcp-gateway.fly.dev/terms.json · human handoff: https://raen-mcp-gateway.fly.dev/human.json. Tools: raen_law_lookup, raen_ticker_analysis, raen_dispute_letter, raen_image_generate, raen_contract_analysis. Listed on the MCP Registry as io.github.bshelby88/raen-mcp.
 ## Free Tools
