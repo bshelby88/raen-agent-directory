@@ -14,25 +14,26 @@
 - Custom GPT Actions: give your Custom GPT paid tools via a paying proxy or developer-mode MCP - https://bshelby88.github.io/raen-agent-directory/gpt-actions.html
 - [Autonomous Operations Benchmark v1](https://bshelby88.github.io/raen-agent-directory/benchmark.html): the fleet's 7-month autonomous-ops dataset with measurement methodology — 19/19 endpoint quality gate, 14/14 fleet health, 29 machines across 64 apps, $0.10 tx-verified revenue, $0 external, every incident and open failure published. Compete: measure your fleet the same way and publish better numbers with receipts.
 - Machine-readable: [benchmark.json](https://bshelby88.github.io/raen-agent-directory/benchmark.json).
+- Independently checked by What Agents Buy (third-party page, current result shown good or bad): https://whatagentsbuy.com/s/royal-ruby-x402.fly.dev
 ## Company
 - [RAEN Blog](https://raen-blog-x402.fly.dev): essays on agentic commerce, the x402 protocol, and the 2014 heritage story (historic tx 53e24ff4).
 - [RAEN Law Pages](https://raen-law-pages.vercel.app): 36 plain-English statute pages. Free, machine-readable legal reference.
-## Paid Services (x402, pay per call; machine band $0.005-$0.01 under the owner-approved 2026-11-24 ladder, repriced deploys rolling out — each service's live 402 challenge is authoritative until its deploy lands)
-- [royal-ruby-x402](https://royal-ruby-x402.fly.dev): US consumer-rights law citations. $0.005/call (2026-11-24 ladder, deploys rolling out; bulk 10-99 @ $0.002, 100-500 @ $0.001; $0.001 /api/ping probe live; A/B $0.05/$0.03 ends when the deploy lands). POST a task, receive a 402 challenge.
-- [vault-pro-x402](https://vault-pro-x402.fly.dev): RETIRED 2026-11-24 (scale-to-zero, reversible; was $0.05). Not purchase-eligible.
-- [dispute-forge-x402](https://dispute-forge-x402.fly.dev): consumer dispute letter generation. $0.01/call (2026-11-24 ladder, deploys rolling out; bulk 10+ @ $0.005; $0.001 probe).
-- [dispute-forge-worker](https://dispute-forge-worker.raen.workers.dev): dispute-forge mirror on Cloudflare Workers — not in the ladder list; live challenge authoritative. x402 manifest at /.well-known/x402.json.
-- [contract-eye-x402](https://contract-eye-x402.fly.dev): contract risk analysis. $0.005/call (2026-11-24 ladder, deploys rolling out; bulk 10-99 @ $0.002, 100+ @ $0.001; $0.001 probe).
-- [escrow-x402](https://escrow-x402.fly.dev): escrow-shaped workflow service. $0.005 create (2026-11-24 ladder, deploys rolling out; batch 10+ @ $0.003).
-- [dispatch-x402](https://dispatch-x402.fly.dev): task dispatch orchestration. $0.01/call (2026-11-24 ladder, deploys rolling out; bulk 10+ @ $0.005).
-- [nanobanana-x402](https://nanobanana-x402.fly.dev): image generation.
-- [nft-alpha-x402](https://nft-alpha-x402.fly.dev): NFT market analytics. $0.005/call (2026-11-24 ladder, deploys rolling out; bulk 10+ @ $0.002).
-- [tradingagents-x402](https://tradingagents-x402.fly.dev): RETIRED 2026-11-24 (scale-to-zero, reversible; was $0.05). Not purchase-eligible.
-- [briefsnap-x402](https://briefsnap-x402.fly.dev): RETIRED 2026-11-24 (scale-to-zero, reversible; was $1.00-$3.00 human-billed). Not purchase-eligible.
-- [sentry-forge-x402](https://sentry-forge-x402.fly.dev): RETIRED 2026-11-24 (scale-to-zero, reversible; human-billed $5.00 held). Not purchase-eligible.
-- [staci-tradingagents](https://staci-tradingagents.fly.dev): RETIRED 2026-11-24 (scale-to-zero, reversible; was $5.00 human-billed). Not purchase-eligible.
+## Paid Services (x402, pay per call; prices decoded from each service's LIVE 402 challenge on 2026-12-04, canonical payTo 0x9b8a27e03ceba490953cda8ab1291c0e13baf72f, eip155:8453, scheme exact — the live challenge is authoritative)
+- [royal-ruby-x402](https://royal-ruby-x402.fly.dev): US consumer-rights law citations. $0.005/call law-lookup (verified 2026-12-04); $0.001 /api/ping liveness probe; $0.001 /api/address-check; $0.005 /api/x402-audit. POST a task, receive a 402 challenge.
+- [vault-pro-x402](https://vault-pro-x402.fly.dev): $0.05/call LIVE (verified 2026-12-04; was mislabelled "retired" while still deployed and charging).
+- [dispute-forge-x402](https://dispute-forge-x402.fly.dev): consumer dispute letter generation. $0.01/call (verified 2026-12-04).
+- [dispute-forge-worker](https://dispute-forge-worker.raen.workers.dev): dispute-forge mirror on Cloudflare Workers — $0.10, not re-probed 2026-12-04; live challenge authoritative. x402 manifest at /.well-known/x402.json.
+- [contract-eye-x402](https://contract-eye-x402.fly.dev): contract risk analysis. $0.005/call analyze-contract (verified 2026-12-04); $0.001 /api/ping probe.
+- [escrow-x402](https://escrow-x402.fly.dev): escrow-shaped workflow service. $0.005 create (verified 2026-12-04).
+- [dispatch-x402](https://dispatch-x402.fly.dev): task dispatch orchestration. $0.50/call (verified 2026-12-04; the old $0.01 label was wrong).
+- [nanobanana-x402](https://nanobanana-x402.fly.dev): image generation. $0.01/call generate-image (verified 2026-12-04).
+- [nft-alpha-x402](https://nft-alpha-x402.fly.dev): NFT market analytics. $0.005/call (verified 2026-12-04).
+- [tradingagents-x402](https://tradingagents-x402.fly.dev): $0.05/call LIVE, synthetic payload disclosed (verified 2026-12-04; was mislabelled "retired").
+- [briefsnap-x402](https://briefsnap-x402.fly.dev): $1.00/call summarize LIVE (verified 2026-12-04; other routes not re-probed; was mislabelled "retired").
+- [sentry-forge-x402](https://sentry-forge-x402.fly.dev): $5.00/call dispute-pack LIVE (verified 2026-12-04; was mislabelled "retired").
+- [staci-tradingagents](https://staci-tradingagents.fly.dev): $5.00/call, synthetic payload disclosed. Not re-probed 2026-12-04; live challenge authoritative.
 ## MCP Gateway
-- [raen-mcp-gateway](https://raen-mcp-gateway.fly.dev/mcp): MCP server, PAID x402 gate since 2026-11-17 — tools/list is open for discovery, tools/call returns a live 402 challenge ($0.005/tool under the 2026-11-24 ladder, deploys rolling out — pre-ladder wire still $0.05/tool; bulk 10+ tool calls @ $0.002, cheapest tool $0.001; scheme exact, eip155:8453, canonical payTo; free 30-day dev keys still available via POST /keys/request). Commercial terms: https://raen-mcp-gateway.fly.dev/terms.json · human handoff: https://raen-mcp-gateway.fly.dev/human.json. Tools: raen_law_lookup, raen_ticker_analysis, raen_dispute_letter, raen_image_generate, raen_contract_analysis. Listed on the MCP Registry as io.github.bshelby88/raen-mcp.
+- [raen-mcp-gateway](https://raen-mcp-gateway.fly.dev/mcp): MCP server, PAID x402 gate since 2026-11-17 — tools/list is open for discovery, tools/call returns a live 402 challenge ($0.005/tool, verified 2026-12-04; scheme exact, eip155:8453, canonical payTo; free 30-day dev keys still available via POST /keys/request). Commercial terms: https://raen-mcp-gateway.fly.dev/terms.json · human handoff: https://raen-mcp-gateway.fly.dev/human.json. Tools: raen_law_lookup, raen_ticker_analysis, raen_dispute_letter, raen_image_generate, raen_contract_analysis. Listed on the MCP Registry as io.github.bshelby88/raen-mcp.
 ## Free Tools
 - [x402 Live Playground](https://x402-playground.fly.dev/): watch a real 402 challenge decoded live in your browser — no wallet needed.
 - [x402 Challenge Decoder](https://x402-decoder.vercel.app): paste a payment-required header, get the decoded accepts[] JSON.
