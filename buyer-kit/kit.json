@@ -1,0 +1,282 @@
+{
+ "generated_at": "2026-12-05T10:40:02.424389+00:00",
+ "generator": "machine-buyer-kit.py (TIFFANY INNOVATION #3)",
+ "network": "eip155:8453 (Base mainnet)",
+ "settlement_token": "USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+ "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+ "how_to_pay": [
+  "1) Send the request WITHOUT payment: you get HTTP 402 with a payment-required header (base64 JSON).",
+  "2) Decode accepts[0]: {scheme, network, asset, amount, payTo, maxTimeoutSeconds, extra}.",
+  "3) Sign an EIP-3009 transferWithAuthorization for USDC on Base, amount = accepts[0].amount.",
+  "4) Re-send the SAME request with header X-PAYMENT: <base64 payment payload>.",
+  "5) The paid response returns in that same call; the settlement tx rides payment-response."
+ ],
+ "honest_notes": [
+  "Every SKU here was probed live at generated_at; price is the RAW 402 amount, not marketing copy.",
+  "External earned revenue to date is $0.00 - these are offers, not proof of demand.",
+  "Known dust-scatter payers (0xc533bf52..., 0x171d8021..., 0xc9c7b38c...) are NOT buyers; do not treat their settles as market demand."
+ ],
+ "entries": [
+  {
+   "service": "raen-mcp-gateway",
+   "route": "https://raen-mcp-gateway.fly.dev/mcp",
+   "method": "POST",
+   "price_usdc": 0.001,
+   "amount_raw": 1000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "RAEN MCP Gateway tool call (raen_ticker_analysis) \u2014 $0.00 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "request_body": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "raen_ticker_analysis",
+     "arguments": {}
+    }
+   },
+   "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_ticker_analysis\", \"arguments\": {}}}'",
+   "sku": "raen_ticker_analysis"
+  },
+  {
+   "service": "royal-ruby",
+   "route": "https://royal-ruby-x402.fly.dev/api/ping",
+   "method": "POST",
+   "price_usdc": 0.001,
+   "amount_raw": 1000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "Cheapest alive-check in the x402 ecosystem: GET /api/ping for $0.001 USDC on Base and receive {status:'alive', block, latency_ms, catalog_url} \u2014 the current Base block number, response latency, and this service's x402 manifest URL. Built for crawlers, uptime watchers, and machine payers that want a one-atom liveness probe with real settlement on-chain. The live 402 challenge is authoritative.",
+   "request_body": {},
+   "curl": "curl -s -X POST 'https://royal-ruby-x402.fly.dev/api/ping' -H 'Content-Type: application/json' -d '{}'",
+   "sku": "ping",
+   "listed_price_usd": 0.001,
+   "price_matches_listing": true
+  },
+  {
+   "service": "contract-eye",
+   "route": "https://contract-eye-x402.fly.dev/api/analyze-contract",
+   "method": "POST",
+   "price_usdc": 0.005,
+   "amount_raw": 5000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "Analyze contract text for risky, one-sided, or unusual clauses. POST {text, focus?}, receive risk score, flagged clauses with severity/explanation/suggested edits as JSON. $0.005 per call, Base USDC x402.",
+   "request_body": {
+    "text": "This agreement is between A and B. A shall indemnify B for all losses without limitation. B may terminate at any time with no notice. This agreement is between A and B. A shall indemnify B for all losses without limitation. B may terminate at any time with no notice. "
+   },
+   "curl": "curl -s -X POST 'https://contract-eye-x402.fly.dev/api/analyze-contract' -H 'Content-Type: application/json' -d '{\"text\": \"This agreement is between A and B. A shall indemnify B for all losses without limitation. B may terminate at any time with no notice. This agreement is between A and B. A shall indemnify B for all losses without limitation. B may terminate at any time with no notice. \"}'",
+   "sku": "analyze-contract",
+   "listed_price_usd": 0.005,
+   "price_matches_listing": true
+  },
+  {
+   "service": "raen-mcp-gateway",
+   "route": "https://raen-mcp-gateway.fly.dev/mcp",
+   "method": "POST",
+   "price_usdc": 0.005,
+   "amount_raw": 5000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "RAEN MCP Gateway tool call (raen_law_lookup) \u2014 $0.01 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "request_body": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "raen_law_lookup",
+     "arguments": {}
+    }
+   },
+   "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_law_lookup\", \"arguments\": {}}}'",
+   "sku": "raen_law_lookup"
+  },
+  {
+   "service": "raen-mcp-gateway",
+   "route": "https://raen-mcp-gateway.fly.dev/mcp",
+   "method": "POST",
+   "price_usdc": 0.005,
+   "amount_raw": 5000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "RAEN MCP Gateway tool call (raen_contract_analysis) \u2014 $0.01 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "request_body": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "raen_contract_analysis",
+     "arguments": {}
+    }
+   },
+   "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_contract_analysis\", \"arguments\": {}}}'",
+   "sku": "raen_contract_analysis"
+  },
+  {
+   "service": "royal-ruby",
+   "route": "https://royal-ruby-x402.fly.dev/api/law-lookup",
+   "method": "POST",
+   "price_usdc": 0.005,
+   "amount_raw": 5000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "Look up US federal and state consumer-protection law citations on a topic. Returns FCRA / FDCPA / TILA / state UDAP statutes with formal citations, plain-English summaries, key provisions, reporting timelines, statute of limitations, and required documentation. INFORMATION ONLY \u2014 not legal advice. Useful for legal research AI agents, paralegals, dispute-letter drafting bots, and consumer-rights journalism.",
+   "request_body": {
+    "topic": "credit reporting errors"
+   },
+   "curl": "curl -s -X POST 'https://royal-ruby-x402.fly.dev/api/law-lookup' -H 'Content-Type: application/json' -d '{\"topic\": \"credit reporting errors\"}'",
+   "sku": "law-lookup",
+   "listed_price_usd": 0.005,
+   "price_matches_listing": true
+  },
+  {
+   "service": "dispute-forge",
+   "route": "https://dispute-forge-x402.fly.dev/api/dispute-pack",
+   "method": "POST",
+   "price_usdc": 0.01,
+   "amount_raw": 10000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "Generate an FCRA-compliant dispute letter and on-chain certificate on Base. POST {creditor, reason}, receive letter_body, cert_svg, timestamp, signature as JSON. $0.01 per call, Base USDC x402.",
+   "request_body": {
+    "creditor": "Example Creditor",
+    "reason": "account not mine"
+   },
+   "curl": "curl -s -X POST 'https://dispute-forge-x402.fly.dev/api/dispute-pack' -H 'Content-Type: application/json' -d '{\"creditor\": \"Example Creditor\", \"reason\": \"account not mine\"}'",
+   "sku": "dispute-pack",
+   "listed_price_usd": 0.01,
+   "price_matches_listing": true
+  },
+  {
+   "service": "nanobanana",
+   "route": "https://nanobanana-x402.fly.dev/api/generate-image",
+   "method": "POST",
+   "price_usdc": 0.01,
+   "amount_raw": 10000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "Generate an AI image from a text prompt on Base. POST the prompt and optional aspectRatio, receive a base64 PNG as JSON. $0.01 per call, Base USDC x402.",
+   "request_body": {
+    "prompt": "a red cube on a white background"
+   },
+   "curl": "curl -s -X POST 'https://nanobanana-x402.fly.dev/api/generate-image' -H 'Content-Type: application/json' -d '{\"prompt\": \"a red cube on a white background\"}'",
+   "sku": "generate-image",
+   "listed_price_usd": 0.01,
+   "price_matches_listing": true
+  },
+  {
+   "service": "raen-mcp-gateway",
+   "route": "https://raen-mcp-gateway.fly.dev/mcp",
+   "method": "POST",
+   "price_usdc": 0.01,
+   "amount_raw": 10000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "RAEN MCP Gateway tool call (raen_dispute_letter) \u2014 $0.01 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "request_body": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "raen_dispute_letter",
+     "arguments": {}
+    }
+   },
+   "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_dispute_letter\", \"arguments\": {}}}'",
+   "sku": "raen_dispute_letter"
+  },
+  {
+   "service": "raen-mcp-gateway",
+   "route": "https://raen-mcp-gateway.fly.dev/mcp",
+   "method": "POST",
+   "price_usdc": 0.01,
+   "amount_raw": 10000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "RAEN MCP Gateway tool call (raen_image_generate) \u2014 $0.01 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "request_body": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "raen_image_generate",
+     "arguments": {}
+    }
+   },
+   "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_image_generate\", \"arguments\": {}}}'",
+   "sku": "raen_image_generate"
+  },
+  {
+   "service": "briefsnap",
+   "route": "https://briefsnap-x402.fly.dev/api/summarize",
+   "method": "POST",
+   "price_usdc": 1.0,
+   "amount_raw": 1000000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "Summarize a document or text with bullets, paragraph, or executive format. POST {text, format?}, receive the summary as JSON. $1.00 per call, Base USDC x402.",
+   "request_body": {
+    "text": "The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. "
+   },
+   "curl": "curl -s -X POST 'https://briefsnap-x402.fly.dev/api/summarize' -H 'Content-Type: application/json' -d '{\"text\": \"The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. \"}'",
+   "sku": "summarize",
+   "listed_price_usd": 1.0,
+   "price_matches_listing": true
+  },
+  {
+   "service": "sentry-forge",
+   "route": "https://sentry-forge-x402.fly.dev/api/dispute-pack",
+   "method": "POST",
+   "price_usdc": 5.0,
+   "amount_raw": 5000000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "Turn a third-party debt-collection notice into an 8-file review-ready validation and complaint pack. Get markdown docs (collector letter, CFPB drafts, bureau outlines, checklists) as JSON. $5.00 per call, Base USDC x402.",
+   "request_body": {
+    "creditor": "Example Creditor",
+    "reason": "account not mine"
+   },
+   "curl": "curl -s -X POST 'https://sentry-forge-x402.fly.dev/api/dispute-pack' -H 'Content-Type: application/json' -d '{\"creditor\": \"Example Creditor\", \"reason\": \"account not mine\"}'",
+   "sku": "dispute-pack",
+   "listed_price_usd": 5.0,
+   "price_matches_listing": true
+  }
+ ],
+ "problems": []
+}
