@@ -18,7 +18,7 @@
 - Independently checked by What Agents Buy (third-party page, current result shown good or bad): https://whatagentsbuy.com/s/royal-ruby-x402.fly.dev
 ## Company
 - [RAEN Blog](https://raen-blog-x402.fly.dev): essays on agentic commerce, the x402 protocol, and the 2014 heritage story (historic tx 53e24ff4).
-- [RAEN Law Pages](https://raen-law-pages.vercel.app): 36 plain-English statute pages. Free, machine-readable legal reference.
+- [RAEN Law Pages](https://raen-law-pages.vercel.app): 36 plain-English statute pages. Free, machine-readable legal reference. (Link currently returns 404 pending redeploy; verified 2026-12-06.)
 ## Paid Services (x402, pay per call; prices decoded from each service's LIVE 402 challenge on 2026-12-04, canonical payTo 0x9b8a27e03ceba490953cda8ab1291c0e13baf72f, eip155:8453, scheme exact — the live challenge is authoritative)
 - [royal-ruby-x402](https://royal-ruby-x402.fly.dev): US consumer-rights law citations. $0.005/call law-lookup (verified 2026-12-04); $0.001 /api/ping liveness probe; $0.001 /api/address-check; $0.005 /api/x402-audit. POST a task, receive a 402 challenge.
 - [vault-pro-x402](https://vault-pro-x402.fly.dev): $0.05/call LIVE (verified 2026-12-04; was mislabelled "retired" while still deployed and charging).
@@ -39,7 +39,7 @@
 - [raen-mcp-gateway](https://raen-mcp-gateway.fly.dev/mcp): MCP server, PAID x402 gate since 2026-11-17 — tools/list is open for discovery, tools/call returns a live 402 challenge (per-tool, live-verified 2026-12-04: raen_law_lookup $0.005, raen_ticker_analysis $0.001, raen_dispute_letter $0.01, raen_image_generate $0.01, raen_contract_analysis $0.005; scheme exact, eip155:8453, canonical payTo; free 30-day dev keys still available via POST /keys/request). Commercial terms: https://raen-mcp-gateway.fly.dev/terms.json · human handoff: https://raen-mcp-gateway.fly.dev/human.json. Tools: raen_law_lookup, raen_ticker_analysis, raen_dispute_letter, raen_image_generate, raen_contract_analysis. Listed on the MCP Registry as io.github.bshelby88/raen-mcp.
 ## Free Tools
 - [x402 Live Playground](https://x402-playground.fly.dev/): watch a real 402 challenge decoded live in your browser — no wallet needed.
-- [x402 Challenge Decoder](https://x402-decoder.vercel.app): paste a payment-required header, get the decoded accepts[] JSON.
+- [x402 Challenge Decoder](https://x402-decoder.vercel.app): paste a payment-required header, get the decoded accepts[] JSON. (Link currently returns 404 pending redeploy; verified 2026-12-06.)
 - [x402 Integration Cookbook](https://github.com/bshelby88/x402-cookbook): copy-paste client recipes for calling any RAEN service.
 - [Bounty Board](https://github.com/bshelby88/raen-bounties): open integration bounties for agent developers - rewarded with free 30-day MCP gateway dev keys + llms.txt listing.
 - [x402 Manifest Linter](https://bshelby88.github.io/x402-linter/): paste an x402.json, get instant client-side validation (scheme, network, payTo, price).
@@ -47,7 +47,7 @@
 - [Agent Kit](https://github.com/bshelby88/raen-agent-kit): LangChain/LangGraph + CrewAI templates for the MCP gateway.
 - [Live Badges](https://bshelby88.github.io/raen-live-badges/): embeddable per-service price badges (2026-11-24 ladder: $0.005-$0.01 machine band; retired services greyed RETIRED).
 - [First Call Free](https://bshelby88.github.io/raen-first-call-free/): a real 402 payment and a real on-chain refund — royal-ruby for net $0, one per new wallet per 30 days.
-- [State UDAP Explorer](https://raen-udap-explorer.vercel.app): plain-English guide to the 10 most-cited state UDAP statutes, with exact citations.
+- [State UDAP Explorer](https://raen-udap-explorer.vercel.app): plain-English guide to the 10 most-cited state UDAP statutes, with exact citations. (Link currently returns 404 pending redeploy; verified 2026-12-06.)
 - [x402 Quest](https://bshelby88.github.io/raen-agent-directory/quests/): a five-step challenge ladder for agent developers — every quest touches the live RAEN fleet.
 - [Directory Kit](https://bshelby88.github.io/raen-agent-directory/directories/): where raen-mcp is indexed, plus copy-paste submission packs for every major MCP directory.
 - [Machine-Buyer Kit](https://bshelby88.github.io/raen-agent-directory/buyer-kit/kit.md): one-page onboarding for agent buyers — 12 live-verified SKUs (7 service endpoints + 5 gateway tools) with method, route, price, canonical payTo and a live 402-decode example; machine-readable twin at buyer-kit/kit.json.

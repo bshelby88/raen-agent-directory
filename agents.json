@@ -145,6 +145,17 @@
     "first_call_free": "https://bshelby88.github.io/raen-first-call-free/",
     "udap_explorer": "https://raen-udap-explorer.vercel.app"
   },
+  "free_tools_status": {
+    "checked_utc": "2026-12-06T21:05Z",
+    "playground": 200,
+    "decoder": 404,
+    "cookbook": 200,
+    "law_pages": 404,
+    "llms_txt": 200,
+    "first_call_free": 200,
+    "udap_explorer": 404,
+    "note": "404 links are dead aliases pending a Vercel production redeploy (owner-gated credential). Probe with scripts/free_tools_check.py before trusting a free-tool link."
+  },
   "verified_at": "2026-12-04T22:20:00Z",
   "verification_method": "Live HTTP 402 payment-required header decoded on every listed paid endpoint; payTo + amount read from accepts[0] (x402 v2 field `amount`; older servers may name it maxAmountRequired).",
   "clearing_catalog": "https://settlement-collector.fly.dev/clearing/catalog.json",
