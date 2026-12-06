@@ -1,6 +1,6 @@
 # RAEN Machine-Buyer Onboarding Kit
 
-Generated 2026-12-06T12:27:14.435484+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
+Generated 2026-12-06T13:38:39.611508+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
 Every price below is decoded from a LIVE 402 challenge, cheapest first.
 
 ## How to pay (x402 exact, Base USDC)
@@ -53,6 +53,17 @@ python3 choose.py "contract review" --max 0.02 --probe
 ```
 
 It prints the price, route and a ready curl for each match (`--json` for machine output). With `--probe` it re-reads the live challenge and exits 2 on drift - do not pay on exit 2; regenerate the kit or pick another entry.
+
+
+## Register these tools in your agent (no dependencies)
+
+`schemas.py` exports the whole ladder as tool definitions your agent runtime can import - MCP `tools/list` entries by default, OpenAI function-calling with `--format openai`, or one JSON object per line with payment metadata under `x402` with `--format jsonl`:
+
+```bash
+python3 schemas.py --format mcp > tools.json
+```
+
+`inputSchema` is inferred from the working example request recorded in this kit; for raen-mcp-gateway tools the live `tools/list` at https://raen-mcp-gateway.fly.dev/mcp is authoritative for exact argument schemas.
 
 
 ## SKU ladder (cheapest first)
