@@ -17,7 +17,15 @@
       "raen_image_generate",
       "raen_contract_analysis"
     ],
-    "x402_json": "https://raen-mcp-gateway.fly.dev/mcp (POST for challenge)"
+    "x402_json": "https://raen-mcp-gateway.fly.dev/mcp (POST for challenge)",
+    "tool_prices_usd": {
+      "raen_law_lookup": 0.005,
+      "raen_ticker_analysis": 0.001,
+      "raen_dispute_letter": 0.01,
+      "raen_image_generate": 0.01,
+      "raen_contract_analysis": 0.005
+    },
+    "tool_prices_verified": "2026-12-06 13:4x CT live 402 decode via tools/call (amount/1e6 USDC)"
   },
   "services": [
     {
