@@ -1,6 +1,6 @@
 # RAEN Machine-Buyer Onboarding Kit
 
-Generated 2026-12-06T11:09:28.552723+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
+Generated 2026-12-06T12:27:14.435484+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
 Every price below is decoded from a LIVE 402 challenge, cheapest first.
 
 ## How to pay (x402 exact, Base USDC)
@@ -42,6 +42,17 @@ python3 receipt.py --tx 0xTXHASH --pay-to 0xPAYTO_FROM_CHALLENGE --min-amount 10
 ```
 
 Exit 0 = verified on-chain, 1 = mismatch or not found, 2 = RPC unavailable. It catches both transfer() and EIP-3009 transferWithAuthorization() settles.
+
+
+## Pick a SKU by need (no dependencies)
+
+`choose.py` ranks this ladder against a plain-language need and an optional budget, and can re-verify the winner's live 402 before you pay:
+
+```bash
+python3 choose.py "contract review" --max 0.02 --probe
+```
+
+It prints the price, route and a ready curl for each match (`--json` for machine output). With `--probe` it re-reads the live challenge and exits 2 on drift - do not pay on exit 2; regenerate the kit or pick another entry.
 
 
 ## SKU ladder (cheapest first)
