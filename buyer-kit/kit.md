@@ -1,6 +1,6 @@
 # RAEN Machine-Buyer Onboarding Kit
 
-Generated 2026-12-06T08:54:44.051234+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
+Generated 2026-12-06T10:01:19.938290+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
 Every price below is decoded from a LIVE 402 challenge, cheapest first.
 
 ## How to pay (x402 exact, Base USDC)
@@ -20,6 +20,17 @@ python3 verify.py
 ```
 
 It re-probes every entry above and exits non-zero if any live 402 amount, payTo, network or scheme differs from what is advertised here.
+
+
+## Build the payment (no dependencies)
+
+`pay.py` turns a live 402 challenge into the exact EIP-712 typed data you must sign, then assembles the X-PAYMENT header once you supply a signature:
+
+```bash
+python3 pay.py https://royal-ruby-x402.fly.dev/api/ping --from 0xYOUR_WALLET
+```
+
+It never signs for you and never sends unless you pass --send. The challenge decode and typed-data build are tested against live challenges; the signed retry depends on your signer.
 
 
 ## SKU ladder (cheapest first)
