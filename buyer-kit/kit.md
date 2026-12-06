@@ -1,6 +1,6 @@
 # RAEN Machine-Buyer Onboarding Kit
 
-Generated 2026-12-06T10:01:19.938290+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
+Generated 2026-12-06T11:09:28.552723+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
 Every price below is decoded from a LIVE 402 challenge, cheapest first.
 
 ## How to pay (x402 exact, Base USDC)
@@ -31,6 +31,17 @@ python3 pay.py https://royal-ruby-x402.fly.dev/api/ping --from 0xYOUR_WALLET
 ```
 
 It never signs for you and never sends unless you pass --send. The challenge decode and typed-data build are tested against live challenges; the signed retry depends on your signer.
+
+
+## Verify the settlement (no dependencies)
+
+`receipt.py` proves the payment actually landed: it reads the Base receipt and checks the USDC Transfer log to the payTo for at least the quoted amount. Use it after a paid call returns a tx hash:
+
+```bash
+python3 receipt.py --tx 0xTXHASH --pay-to 0xPAYTO_FROM_CHALLENGE --min-amount 1000
+```
+
+Exit 0 = verified on-chain, 1 = mismatch or not found, 2 = RPC unavailable. It catches both transfer() and EIP-3009 transferWithAuthorization() settles.
 
 
 ## SKU ladder (cheapest first)
