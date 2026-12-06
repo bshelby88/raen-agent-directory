@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T13:02:21.223896+00:00",
+ "generated_at": "2026-12-06T08:54:44.051234+00:00",
  "generator": "machine-buyer-kit.py (TIFFANY INNOVATION #3)",
  "network": "eip155:8453 (Base mainnet)",
  "settlement_token": "USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -14,8 +14,11 @@
  "honest_notes": [
   "Every SKU here was probed live at generated_at; price is the RAW 402 amount, not marketing copy.",
   "External earned revenue to date is $0.00 - these are offers, not proof of demand.",
-  "Known dust-scatter payers (0xc533bf52..., 0x171d8021..., 0xc9c7b38c..., 0xa1d1c0cf...) are NOT buyers; do not treat their settles as market demand."
+  "Known dust-scatter payers (0xc533bf52..., 0x171d8021..., 0xc9c7b38c..., 0xa1d1c0cf...) are NOT buyers; do not treat their settles as market demand.",
+  "All four recorded scatters have nonce 0 on Base and fan out to many recipients at dust amounts (breadth re-checked 2026-12-06); a single $0.001-$0.01 settle from them is not a repeat buyer.",
+  "Two older ledger payers (0xeda6e120..., 0x60a5173d...) are unattributed, nonce 0, and are not counted as demand either."
  ],
+ "self_check": "Run  python3 verify.py  in this directory: it re-probes every entry and fails loudly if any live 402 amount, payTo, network or scheme differs from this kit.",
  "entries": [
   {
    "service": "raen-mcp-gateway",

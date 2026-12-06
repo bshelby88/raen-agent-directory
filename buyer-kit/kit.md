@@ -1,6 +1,6 @@
 # RAEN Machine-Buyer Onboarding Kit
 
-Generated 2026-12-05T13:02:21.223896+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
+Generated 2026-12-06T08:54:44.051234+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
 Every price below is decoded from a LIVE 402 challenge, cheapest first.
 
 ## How to pay (x402 exact, Base USDC)
@@ -10,6 +10,17 @@ Every price below is decoded from a LIVE 402 challenge, cheapest first.
 - 3) Sign an EIP-3009 transferWithAuthorization for USDC on Base, amount = accepts[0].amount.
 - 4) Re-send the SAME request with header X-PAYMENT: <base64 payment payload>.
 - 5) The paid response returns in that same call; the settlement tx rides payment-response.
+
+## Verify this kit yourself
+
+The kit is only worth trusting if you can check it. From this directory:
+
+```bash
+python3 verify.py
+```
+
+It re-probes every entry above and exits non-zero if any live 402 amount, payTo, network or scheme differs from what is advertised here.
+
 
 ## SKU ladder (cheapest first)
 
@@ -108,3 +119,5 @@ curl -s -X POST 'https://sentry-forge-x402.fly.dev/api/dispute-pack' -H 'Content
 - Every SKU here was probed live at generated_at; price is the RAW 402 amount, not marketing copy.
 - External earned revenue to date is $0.00 - these are offers, not proof of demand.
 - Known dust-scatter payers (0xc533bf52..., 0x171d8021..., 0xc9c7b38c..., 0xa1d1c0cf...) are NOT buyers; do not treat their settles as market demand.
+- All four recorded scatters have nonce 0 on Base and fan out to many recipients at dust amounts (breadth re-checked 2026-12-06); a single $0.001-$0.01 settle from them is not a repeat buyer.
+- Two older ledger payers (0xeda6e120..., 0x60a5173d...) are unattributed, nonce 0, and are not counted as demand either.
