@@ -14,7 +14,7 @@
  "honest_notes": [
   "Every SKU here was probed live at generated_at; price is the RAW 402 amount, not marketing copy.",
   "External earned revenue to date is $0.00 - these are offers, not proof of demand.",
-  "Known dust-scatter payers (0xc533bf52..., 0x171d8021..., 0xc9c7b38c...) are NOT buyers; do not treat their settles as market demand."
+  "Known dust-scatter payers (0xc533bf52..., 0x171d8021..., 0xc9c7b38c..., 0xa1d1c0cf...) are NOT buyers; do not treat their settles as market demand."
  ],
  "entries": [
   {
