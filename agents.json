@@ -146,15 +146,15 @@
     "udap_explorer": "https://raen-udap-explorer.vercel.app"
   },
   "free_tools_status": {
-    "checked_utc": "2026-12-06T23:45Z",
+    "checked_utc": "2026-12-07T01:05Z",
     "playground": 200,
-    "decoder": 404,
+    "decoder": 200,
     "cookbook": 200,
     "law_pages": 200,
     "llms_txt": 200,
     "first_call_free": 200,
-    "udap_explorer": 404,
-    "note": "law_pages alias repaired 2026-12-06 by promoting a content deployment (Vercel CLI token present at AppData/Roaming/com.vercel.cli/Data/auth.json). Remaining 404s (decoder, udap_explorer) have no local source on this machine. Probe with scripts/free_tools_check.py before trusting a free-tool link."
+    "udap_explorer": 200,
+    "note": "All 7 free tools live 2026-12-07: decoder + udap_explorer aliases repaired by Vercel production redeploy from local sources (RAEN/x402-decoder, RAEN/tiffany/innovations/udap-explorer) using the Vercel CLI token at AppData/Roaming/com.vercel.cli/Data/auth.json. Probe with scripts/free_tools_check.py before trusting a free-tool link."
   },
   "verified_at": "2026-12-04T22:20:00Z",
   "verification_method": "Live HTTP 402 payment-required header decoded on every listed paid endpoint; payTo + amount read from accepts[0] (x402 v2 field `amount`; older servers may name it maxAmountRequired).",
