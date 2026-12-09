@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free First Call Spec — Per-Wallet $0.05 Free Trial for Royal Ruby</title>
+<meta name="description" content="Implementation spec for a per-wallet free first $0.05 call on Royal Ruby via on-chain payer history, built on x402.">
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0e14; color: #e6edf3; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.65; padding: 2rem 1rem; }
+  main { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 2rem; margin: 1.5rem 0 1rem; color: #fff; }
+  h1 span { color: #22d3ee; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 .75rem; color: #22d3ee; }
+  p { margin-bottom: 1rem; color: #b8c4cf; }
+  strong, b { color: #e6edf3; }
+  code, pre { background: #161b22; padding: .15em .4em; border-radius: 4px; font-size: .9em; color: #79c0ff; font-family: ui-monospace, Consolas, monospace; }
+  pre { padding: 1rem; overflow-x: auto; border: 1px solid #21262d; margin-bottom: 1rem; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th { text-align: left; color: #22d3ee; border-bottom: 1px solid #30363d; padding: .5rem .75rem; }
+  td { padding: .5rem .75rem; border-bottom: 1px solid #21262d; color: #b8c4cf; }
+  td:first-child { color: #79c0ff; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #21262d; color: #8b949e; font-size: .9rem; font-style: italic; }
+  .badge { display: inline-block; background: #161b22; border: 1px solid #30363d; color: #7ee787; border-radius: 999px; padding: .2rem .8rem; font-size: .8rem; margin-bottom: 1rem; }
+  ul { margin: 0 0 1rem 1.25rem; color: #b8c4cf; }
+  ul li { margin-bottom: .35rem; }
+  a { color: #22d3ee; }
+</style>
+</head><body><main>
+<span class="badge">● EXPERIMENT SPEC</span>
+<h1>Free-First-Call Experiment: Per-Wallet <span>$0.05 Free Trial</span></h1>
+<p><strong>Goal:</strong> let every new wallet make its first royal-ruby law-lookup call free, converting 402-wall browsers into paying agents, without accounts or central tracking.</p>
+<h2>Mechanism — on-chain payer history check</h2>
+<p>x402 payments settle through a facilitator on Base, so the service can determine "has this wallet ever paid us" without storing state, by querying payment history:</p>
+<ul>
+<li><strong>Eligibility check (server-side, pre-402):</strong> before returning the 402 challenge, run a fast check on whether the client wallet has previously settled a payment to <code>0x9b8a...f72f</code> on Base. Two options: (a) query the Base RPC or an indexer (Covalent/Alchemy transfers-to filter) for the wallet's USDC transfers to payTo — costs one RPC call; (b) if the client includes an x402 extension header with its wallet address, use it; otherwise treat as new.</li>
+<li><strong>Grace path:</strong> if no history, return a modified 402 challenge with <code>amount: "0"</code> (or a service-signed free-call nonce, 1 per wallet per 24h, cached in memory keyed by address to stop replays). The facilitator or service verifies the zero-value settlement the same way.</li>
+<li><strong>Anti-abuse:</strong> wallets are cheap, so cap free calls at 1 per wallet per 30 days (memory/SQLite cache, no signup) and cap total free calls per hour globally (e.g. 200) to bound subsidy cost. Max exposure $0.05 × 4,800/day = $240/day worst case — set an alert at $50/day.</li>
+</ul>
+<h2>Implementation notes for Staci (effort)</h2>
+<ul>
+<li>~0.5 day: intercept in royal-ruby's x402 middleware — check history, swap the challenge amount, cache wallet keys.</li>
+<li>~0.5–1 day: Base RPC/indexer integration for payer-history lookup with caching (BaseScan/Alchemy free tier suffices at current volume).</li>
+<li>~0.5 day: metrics + abuse caps + alerting. <strong>Total ~2–2.5 days of Staci's time, low risk, reversible via flag.</strong></li>
+</ul>
+<h2>Metrics to track</h2>
+<ul>
+<li>Free-call redemption rate (402s served free vs. total 402 challenges)</li>
+<li>Conversion rate: free-call wallets → wallets with ≥1 paid call within 7 days (primary success metric; target ≥15%)</li>
+<li>Repeat paid usage of converted wallets (calls/wallet/week)</li>
+<li>Revenue delta vs. subsidy cost (paid revenue added − free-call value given away)</li>
+<li>Abuse rate: distinct wallets >1 free call attempt / free-call 24h cache hit rate</li>
+</ul>
+<p>Decision rule: kill if conversion < 5% after 2 weeks or subsidy > $100/week; keep and extend to dispute-forge if conversion ≥ 15%.</p>
+<p><a href="./index.html">← All statutes</a> · <a href="https://raen.royalruby.io">RAEN blog</a></p>
+<footer>Royal Agentic Enterprises — internal experiment spec, Nov 9 2026.</footer>
+</main></body></html>

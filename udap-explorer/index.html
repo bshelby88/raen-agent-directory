@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>State UDAP Explorer — the 10 most-used consumer protection statutes | RAEN</title>
+<meta name="description" content="Plain-English guide to the Unfair-and-Deceptive-Acts-and-Practices statutes of California, New York, Texas, Florida, Illinois, Massachusetts, Washington, Colorado, Ohio and Pennsylvania — with exact citations. Free reference from RAEN's x402 legal tooling fleet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://raen-udap-explorer.vercel.app/">
+<style>
+:root{--bg:#0b1220;--fg:#e5e7eb;--muted:#94a3b8;--cyan:#22d3ee}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,Segoe UI,sans-serif;max-width:880px;margin:0 auto;padding:2rem 1.25rem}
+h1,h2{color:var(--cyan)}
+h2{margin-top:2rem}
+a{color:var(--cyan)}
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.92rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid #1e293b;vertical-align:top}
+th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+code{background:#0f172a;padding:.1rem .35rem;border-radius:4px;color:#a5f3fc;font-size:.88rem}
+.muted{color:var(--muted)}
+.disc{border:1px solid #334155;border-radius:8px;padding:1rem;margin:2rem 0;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<h1>State UDAP Explorer</h1>
+<p class="muted">Every U.S. state has an <strong>Unfair-and-Deceptive-Acts-and-Practices (UDAP)</strong> statute — the workhorse law behind consumer claims about billing errors, false statements, junk fees and bad-faith collection tactics. Below are the ten most-cited state UDAP statutes, with exact citations and what each one actually lets a consumer do.</p>
+<p>This page is a free reference from the <a href="https://raen.royalruby.io">RAEN</a> legal-tooling fleet. The same statutes power our paid citation-lookup and dispute-letter APIs (see links at the bottom) — but reading the law here costs nothing, forever.</p>
+
+<h2>The ten most-cited state UDAP statutes</h2>
+<table>
+<tr><th>State</th><th>Statute</th><th>Exact citation</th><th>What it gives consumers</th></tr>
+<tr><td>California</td><td>Consumers Legal Remedies Act (CLRA)</td><td><code>Cal. Civ. Code §§ 1770 et seq.</code></td><td>Lists 24 specific prohibited practices (§ 1770(a)); actual damages, restitution, and — for willful conduct — up to $1,000 in additional statutory damages (§ 1780).</td></tr>
+<tr><td>New York</td><td>General Business Law § 349</td><td><code>N.Y. GBL § 349</code></td><td>Broad ban on deceptive acts/practices in commerce; actual damages or $50 statutory damages, plus attorney's fees (§ 349(h)). No intent requirement — negligence is enough.</td></tr>
+<tr><td>Texas</td><td>Deceptive Trade Practices Act (DTPA)</td><td><code>Tex. Bus. &amp; Com. Code § 17.46</code></td><td>Enumerates false/misleading/deceptive acts ("laundry list"); treble damages available for knowing violations after notice (§ 17.50).</td></tr>
+<tr><td>Florida</td><td>Florida Deceptive and Unfair Trade Practices Act (FDUTPA)</td><td><code>Fla. Stat. § 501.201 et seq.</code></td><td>Adopts FTC interpretations; actual damages plus attorney's fees and costs (§ 501.211).</td></tr>
+<tr><td>Illinois</td><td>Consumer Fraud and Deceptive Business Practices Act</td><td><code>815 ILCS 505/2</code></td><td>Sweeping "unfair or deceptive acts or practices" ban; actual damages or up to $10,000 statutory damages for wilful violations (505/10a).</td></tr>
+<tr><td>Massachusetts</td><td>Chapter 93A</td><td><code>Mass. Gen. Laws ch. 93, §§ 2, 9</code></td><td>Fair-and-decent-treatment standard; requires a 30-day demand letter before suit (§ 9(3)); double or treble damages plus fees for willful/knowing violations (§ 9(4)).</td></tr>
+<tr><td>Washington</td><td>Consumer Protection Act (CPA)</td><td><code>RCW 19.86.020</code></td><td>Five-part test incl. injury to "business or property"; actual damages up to $25,000 statutory award for per-se violations, plus attorney's fees.</td></tr>
+<tr><td>Colorado</td><td>Colorado Consumer Protection Act (CCPA)</td><td><code>Colo. Rev. Stat. § 6-1-105</code></td><td>Long list of enumerated deceptive trade practices; treble damages or statutory damages, plus fees (§ 6-1-113).</td></tr>
+<tr><td>Ohio</td><td>Consumer Sales Practices Act (CSPA)</td><td><code>Ohio Rev. Code § 1345.02–1345.03</code></td><td>Supplies-act and unconscionable-act bans; rescission or actual damages plus $150–$5,000 statutory damages and fees (§ 1345.09).</td></tr>
+<tr><td>Pennsylvania</td><td>Unfair Trade Practices and Consumer Protection Law (UTPCPL)</td><td><code>73 P.S. § 201-2 et seq.</code></td><td>Catch-all "unfair methods of competition" plus private actions; actual damages or $100 statutory damages, treble at court's discretion (§ 201-9.2).</td></tr>
+</table>
+
+<h2>Why UDAP claims matter for disputes</h2>
+<p>UDAP statutes are usually the strongest consumer-side lever in a billing or service dispute: they often exceed federal protections (FCRA, FDCPA, TILA), allow statutory or multiplied damages, and shift attorney's fees onto the violator. A well-documented dispute letter that cites the right UDAP statute gets treated differently than one that only complains.</p>
+<p>See also RAEN's free plain-English federal statute pages at <a href="https://raen-law-pages.vercel.app">raen-law-pages.vercel.app</a> (36 statutes).</p>
+
+<h2>Programmatic access</h2>
+<p>Developers and agents: these statutes are available as machine-readable citations through RAEN's x402-paid APIs — settle an HTTP 402 challenge on Base and get JSON back.</p>
+<ul>
+<li>Statute / citation lookup — <a href="https://raen-law-pages.vercel.app">law pages + royal-ruby-x402 API</a></li>
+<li>Dispute-letter generation — <a href="https://dispute-forge-x402.fly.dev">dispute-forge</a></li>
+<li>Contract risk review — <a href="https://contract-eye-x402.fly.dev">contract-eye</a></li>
+<li>MCP tools — <a href="https://raen-mcp-gateway.fly.dev/mcp">raen-mcp-gateway</a></li>
+</ul>
+
+<div class="disc">This page is general legal information, not legal advice. Statutory citations are provided for reference; verify the current text of any statute before relying on it. RAEN is not a law firm.</div>
+<p class="muted">© RAEN (Royal Agentic Enterprises) · <a href="https://raen.royalruby.io">blog</a> · <a href="https://github.com/bshelby88/raen-mcp">GitHub</a></p>
+</body>
+</html>

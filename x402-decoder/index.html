@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>x402 Challenge Decoder — free tool by RAEN</title>
+<meta name="description" content="Free tool: decode any x402 HTTP 402 payment challenge (X-PAYMENT-REQUIRED / PAYMENT-REQUIRED header) into readable JSON. See scheme, network, USDC amount, payTo address live.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#0b1020;--card:#131a2e;--ink:#e8ecf7;--dim:#93a0bd;--acc:#22d3ee}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 ui-sans-serif,system-ui;background:var(--bg);color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;margin:.2rem 0}h1 span{color:var(--acc)}
+p.dim{color:var(--dim)}
+.card{background:var(--card);border:1px solid #232d4a;border-radius:14px;padding:1.2rem;margin:1.2rem 0}
+textarea{width:100%;min-height:110px;background:#0a0f1e;color:var(--ink);border:1px solid #2b3760;border-radius:10px;padding:.8rem;font:13px/1.5 ui-monospace,monospace;word-break:break-all}
+button{background:var(--acc);color:#04121a;border:0;border-radius:10px;padding:.65rem 1.2rem;font-weight:700;cursor:pointer;margin:.5rem .5rem 0 0}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+pre{background:#0a0f1e;border:1px solid #2b3760;border-radius:10px;padding:1rem;overflow:auto;font-size:13px;max-height:420px}
+.badge{display:inline-block;background:#0a0f1e;border:1px solid #2b3760;border-radius:999px;padding:.15rem .7rem;font-size:.8rem;color:var(--dim);margin:.15rem .3rem .15rem 0}
+.err{color:#f87171}
+a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{border:1px solid #2b3760;padding:.45rem .6rem;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>x402 <span>Challenge</span> Decoder</h1>
+<p class="dim">Paste a raw <code>X-PAYMENT-REQUIRED</code> (or <code>PAYMENT-REQUIRED</code>) response header value — the base64 blob from an HTTP 402 — and decode it instantly. 100% free, runs entirely in your browser. Nothing is sent anywhere.</p>
+<p>
+<span class="badge">x402 v1 &amp; v2</span>
+<span class="badge">Base (eip155:8453)</span>
+<span class="badge">USDC amounts</span>
+<span class="badge">no signup</span>
+</p>
+
+<div class="card">
+<h2>Paste a challenge</h2>
+<textarea id="inp" placeholder="eyJ4NDAyVmVyc2lvbiI6..."></textarea>
+<button onclick="decode()">Decode</button>
+<button class="ghost" onclick="loadLive()">Load a REAL live challenge</button>
+<button class="ghost" onclick="document.getElementById('out').textContent='';document.getElementById('sum').innerHTML='';document.getElementById('result').style.display='none'">Clear</button>
+<p class="dim">Don't have one handy? Hit <b>Load a REAL live challenge</b> — that loads an actual 402 challenge captured live from a RAEN x402 endpoint on Base mainnet.</p>
+</div>
+
+<div class="card" id="result" style="display:none">
+<h2>Decoded</h2>
+<div id="sum" class="summary"></div>
+<pre id="out"></pre>
+</div>
+
+<div class="card">
+<h2>How to grab a challenge with curl</h2>
+<pre>curl -s -D - -o /dev/null -X POST https://dispatch-x402.fly.dev/dispatch \
+  -H 'Content-Type: application/json' -d '{}' | grep -i payment-required</pre>
+<p class="dim">The value after <code>payment-required:</code> is what you paste above. To pay it, an x402 client signs a USDC <code>exact</code> transfer on Base and replays the request with the <code>X-PAYMENT</code> header.</p>
+</div>
+
+<div class="card">
+<h2>Want your agent to pay these automatically?</h2>
+<p>The challenge above is served by the <b>RAEN agent fleet</b> — 12 x402-native API services ($0.01–$5.00/call) on Base mainnet, plus a <a href="https://raen-mcp-gateway.fly.dev/mcp">Bearer-gated MCP gateway</a> and a registry listing (<code>io.github.bshelby88/raen-mcp</code>).</p>
+<table>
+<tr><th>Surface</th><th>Link</th></tr>
+<tr><td>Blog</td><td><a href="https://raen.royalruby.io">raen.royalruby.io</a></td></tr>
+<tr><td>Law / statute lookup API</td><td><a href="https://raen-law-pages.vercel.app">raen-law-pages.vercel.app</a></td></tr>
+<tr><td>MCP gateway</td><td><a href="https://raen-mcp-gateway.fly.dev/mcp">raen-mcp-gateway.fly.dev/mcp</a></td></tr>
+</table>
+<p class="dim">This decoder is a free tool, not legal or financial advice.</p>
+</div>
+</main>
+<script>
+const LIVE = "eyJ4NDAyVmVyc2lvbiI6MiwiZXJyb3IiOiJQYXltZW50IHJlcXVpcmVkIiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9yb3lhbC1ydWJ5LXg0MDIuZmx5LmRldi9hcGkvbGF3LWxvb2t1cCIsImRlc2NyaXB0aW9uIjoiTG9vayB1cCBVUyBmZWRlcmFsIGFuZCBzdGF0ZSBjb25zdW1lci1wcm90ZWN0aW9uIGxhdyBjaXRhdGlvbnMgb24gYSB0b3BpYy4gUmV0dXJucyBGQ1JBIC8gRkRDUEEgLyBUSUxBIC8gc3RhdGUgVURBUCBzdGF0dXRlcyB3aXRoIGZvcm1hbCBjaXRhdGlvbnMsIHBsYWluLUVuZ2xpc2ggc3VtbWFyaWVzLCBrZXkgcHJvdmlzaW9ucywgcmVwb3J0aW5nIHRpbWVsaW5lcywgc3RhdHV0ZSBvZiBsaW1pdGF0aW9ucywgYW5kIHJlcXVpcmVkIGRvY3VtZW50YXRpb24uIElORk9STUFUSU9OIE9OTFkg4oCUIG5vdCBsZWdhbCBhZHZpY2UuIFVzZWZ1bCBmb3IgbGVnYWwgcmVzZWFyY2ggQUkgYWdlbnRzLCBwYXJhbGVnYWxzLCBkaXNwdXRlLWxldHRlciBkcmFmdGluZyBib3RzLCBhbmQgY29uc3VtZXItcmlnaHRzIGpvdXJuYWxpc20uIiwibWltZVR5cGUiOiJhcHBsaWNhdGlvbi9qc29uIn0sImFjY2VwdHMiOlt7InNjaGVtZSI6ImV4YWN0IiwibmV0d29yayI6ImVpcDE1NTo4NDUzIiwiYW1vdW50IjoiNTAwMDAiLCJhc3NldCI6IjB4ODMzNTg5ZkNENmVEYjZFMDhmNGM3QzMyRDRmNzFiNTRiZEEwMjkxMyIsInBheVRvIjoiMHg5YjhhMjdlMDNjZWJhNDkwOTUzY2RhOGFiMTI5MWMwZTEzYmFmNzJmIiwibWF4VGltZW91dFNlY29uZHMiOjMwMCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX1dLCJleHRlbnNpb25zIjp7ImJhemFhciI6eyJpbmZvIjp7ImlucHV0Ijp7InR5cGUiOiJodHRwIiwicXVlcnlQYXJhbXMiOnt9LCJtZXRob2QiOiJQT1NUIn0sIm91dHB1dCI6eyJ0eXBlIjoianNvbiIsImV4YW1wbGUiOnsib2siOnRydWUsInJlc3VsdCI6eyJ0b3BpYyI6ImNyZWRpdC1yZXBvcnQgZGlzcHV0ZXMgZm9yIGNvbGxlY3Rpb24gYWNjb3VudHMiLCJqdXJpc2RpY3Rpb24iOnsic3RhdGUiOiJMQSIsInNjb3BlIjoiYm90aCJ9LCJmZWRlcmFsX2NpdGF0aW9ucyI6W3sic3RhdHV0ZSI6IkZDUkEiLCJjaXRhdGlvbiI6IjE1IFUuUy5DLiDCpyAxNjgxaSIsInNlY3Rpb25fdGl0bGUiOiJQcm9jZWR1cmUgaW4gY2FzZSBvZiBkaXNwdXRlZCBhY2N1cmFjeSIsInN1bW1hcnkiOiJSZXF1aXJlcyBDUkFzIHRvIGludmVzdGlnYXRlIGRpc3B1dGVkIGl0ZW1zIHdpdGhpbiAzMCBkYXlzIGFuZCBkZWxldGUgb3IgbW9kaWZ5IGlmIG5vdCB2ZXJpZmllZC4iLCJrZXlfcHJvdmlzaW9ucyI6WyIzMC1kYXkgaW52ZXN0aWdhdGlvbiB3aW5kb3ciLCJGdXJuaXNoZXIgbXVzdCByZWludmVzdGlnYXRlIiwiSXRlbSBkZWxldGVkIGlmIHVudmVyaWZpYWJsZSJdfV0sInRpbWVsaW5lcyI6W3sicnVsZSI6Ik1vc3QgbmVnYXRpdmUgaXRlbXMgcmVwb3J0aW5nIGxpbWl0IiwiZHVyYXRpb24iOiI3IHllYXJzIGZyb20gZGF0ZSBvZiBmaXJzdCBkZWxpbnF1ZW5jeSIsInNvdXJjZSI6IjE1IFUuUy5DLiDCpyAxNjgxYyhhKSg0KSJ9XSwic3RhdHV0ZV9vZl9saW1pdGF0aW9ucyI6eyJhcHBsaWVzIjp0cnVlLCJkdXJhdGlvbl95ZWFycyI6Mywic3RhcnRzX3J1bm5pbmciOiJEYXRlIG9mIGxhc3QgcGF5bWVudCBvciB3cml0dGVuIGFja25vd2xlZGdtZW50Iiwic291cmNlIjoiTGEuIENpdi4gQ29kZSBhcnQuIDM0OTQifSwiY29uZmlkZW5jZSI6ImhpZ2giLCJkaXNjbGFpbWVyIjoiSW5mb3JtYXRpb24gb25seS4gTm90IGxlZ2FsIGFkdmljZS4gVmVyaWZ5IGNpdGF0aW9ucyBpbmRlcGVuZGVudGx5LiJ9fX19LCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsiaW5wdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIiwiY29uc3QiOiJodHRwIn0sIm1ldGhvZCI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJQT1NUIl19LCJxdWVyeVBhcmFtcyI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6e319fSwicmVxdWlyZWQiOlsidHlwZSIsIm1ldGhvZCJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJvdXRwdXQiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsidHlwZSI6eyJ0eXBlIjoic3RyaW5nIn0sImV4YW1wbGUiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsib2siOnsidHlwZSI6ImJvb2xlYW4ifSwicmVzdWx0Ijp7InR5cGUiOiJvYmplY3QifSwiZXJyb3IiOnsidHlwZSI6InN0cmluZyJ9fSwicmVxdWlyZWQiOlsib2siXX19LCJyZXF1aXJlZCI6WyJ0eXBlIl19fSwicmVxdWlyZWQiOlsiaW5wdXQiXX19fX0=";
+function prettyUsd(amount){
+  try{
+    const a = BigInt(amount);
+    const whole = a / 1000000n, frac = (a % 1000000n).toString().padStart(6,'0').slice(0,2);
+    return '$' + whole.toString() + '.' + frac;
+  }catch(e){ return amount + ' (raw)'; }
+}
+function decode(){
+  const raw = document.getElementById('inp').value.trim();
+  if(!raw) return;
+  const res = document.getElementById('result');
+  try{
+    let txt = raw;
+    try{ txt = atob(raw); }catch(e){ /* maybe pasted plain JSON */ }
+    const obj = JSON.parse(txt);
+    res.style.display='block';
+    document.getElementById('out').textContent = JSON.stringify(obj, null, 2);
+    let s = '';
+    const acc = (obj.accepts||[])[0] || {};
+    if(acc.amount) s += `<span class="badge">amount: ${prettyUsd(acc.amount)} (${acc.amount})</span>`;
+    if(acc.network) s += `<span class="badge">network: ${acc.network}</span>`;
+    if(acc.scheme) s += `<span class="badge">scheme: ${acc.scheme}</span>`;
+    if(acc.payTo) s += `<span class="badge">payTo: ${acc.payTo}</span>`;
+    if(acc.asset) s += `<span class="badge">asset: ${acc.asset}</span>`;
+    if(obj.x402Version) s += `<span class="badge">x402 version: ${obj.x402Version}</span>`;
+    if(obj.resource && obj.resource.url) s += `<span class="badge">resource: ${obj.resource.url}</span>`;
+    if(obj.error) s += `<span class="badge err">error: ${obj.error}</span>`;
+    document.getElementById('sum').innerHTML = s || '<span class="badge">decoded OK</span>';
+  }catch(e){
+    res.style.display='block';
+    document.getElementById('sum').innerHTML = '<span class="badge err">Could not parse — is this the raw base64 header value?</span>';
+    document.getElementById('out').textContent = String(e);
+  }
+}
+function loadLive(){
+  document.getElementById('inp').value = LIVE;
+  decode();
+  window.scrollTo({top: document.getElementById('result').offsetTop, behavior:'smooth'});
+}
+</script>
+<div style="max-width:560px;margin:1.4rem auto 0;padding:.85rem 1.1rem;border:1px solid #2a3a66;border-radius:12px;font-size:.85rem;line-height:1.8;text-align:center"><a href="https://x.com/jadedfocus" style="color:#7ea4ff;text-decoration:none">&#9654; Watch: RAEN video clips</a> &nbsp;&middot;&nbsp; <a href="https://raen.royalruby.io" style="color:#7ea4ff;text-decoration:none">Read the honest teardown</a></div>
+</body>
+</html>
