@@ -32,7 +32,7 @@
 - [dispute-forge-worker](https://dispute-forge-worker.raen.workers.dev): dispute-forge mirror on Cloudflare Workers — $0.10, not re-probed 2026-12-04; live challenge authoritative. x402 manifest at /.well-known/x402.json.
 - [contract-eye-x402](https://contract-eye-x402.fly.dev): contract risk analysis. $0.005/call analyze-contract (verified 2026-12-04); $0.001 /api/ping probe.
 - [escrow-x402](https://escrow-x402.fly.dev): escrow-shaped workflow service. $0.005 create (verified 2026-12-04).
-- [dispatch-x402](https://dispatch-x402.fly.dev): task dispatch orchestration. $0.50/call (live 402 challenge 2026-12-04).
+- [dispatch-x402](https://dispatch-x402.fly.dev): task dispatch orchestration. $0.01/call (live 402 challenge 2026-12-04).
 - [nanobanana-x402](https://nanobanana-x402.fly.dev): image generation. $0.01/call generate-image (verified 2026-12-04).
 - [nft-alpha-x402](https://nft-alpha-x402.fly.dev): NFT market analytics. $0.005/call (verified 2026-12-04).
 - [tradingagents-x402](https://tradingagents-x402.fly.dev): $0.05/call LIVE, synthetic payload disclosed (verified 2026-12-04; was mislabelled "retired").
@@ -45,7 +45,7 @@
 - [raen-mcp-gateway](https://raen-mcp-gateway.fly.dev/mcp): MCP server, PAID x402 gate since 2026-11-17 — tools/list is open for discovery, tools/call returns a live 402 challenge (per-tool, live-verified 2026-12-04: raen_law_lookup $0.005, raen_ticker_analysis $0.001, raen_dispute_letter $0.01, raen_image_generate $0.01, raen_contract_analysis $0.005; scheme exact, eip155:8453, canonical payTo; free 30-day dev keys still available via POST /keys/request). Commercial terms: https://raen-mcp-gateway.fly.dev/terms.json · human handoff: https://raen-mcp-gateway.fly.dev/human.json. Tools: raen_law_lookup, raen_ticker_analysis, raen_dispute_letter, raen_image_generate, raen_contract_analysis. Listed on the MCP Registry as io.github.bshelby88/raen-mcp.
 ## Free Tools
 - [x402 Live Playground](https://x402-playground.fly.dev/): watch a real 402 challenge decoded live in your browser — no wallet needed.
-- [x402 Challenge Decoder](https://x402-decoder.vercel.app): paste a payment-required header, get the decoded accepts[] JSON. (Link currently returns 404 pending redeploy; verified 2026-12-06.)
+- [x402 Challenge Decoder](https://bshelby88.github.io/raen-agent-directory/x402-decoder/page.html): paste a payment-required header, get the decoded accepts[] JSON. (Link currently returns 404 pending redeploy; verified 2026-12-06.)
 - [x402 Integration Cookbook](https://github.com/bshelby88/x402-cookbook): copy-paste client recipes for calling any RAEN service.
 - [Bounty Board](https://github.com/bshelby88/raen-bounties): open integration bounties for agent developers - rewarded with free 30-day MCP gateway dev keys + llms.txt listing.
 - [x402 Manifest Linter](https://bshelby88.github.io/x402-linter/): paste an x402.json, get instant client-side validation (scheme, network, payTo, price).
