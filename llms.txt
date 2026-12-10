@@ -18,7 +18,7 @@
 - Independently checked by What Agents Buy (third-party page, current result shown good or bad): https://whatagentsbuy.com/s/royal-ruby-x402.fly.dev
 ## Company
 - [RAEN Blog](https://raen-blog-x402.fly.dev): essays on agentic commerce, the x402 protocol, and the 2014 heritage story (historic tx 53e24ff4).
-- [RAEN Law Pages](https://raen-law-pages.vercel.app): 36 plain-English statute pages. Free, machine-readable legal reference. (Link currently returns 404 pending redeploy; verified 2026-12-06.)
+- [RAEN Law Pages](https://raen-law-pages.vercel.app): 36 plain-English statute pages. Free, machine-readable legal reference. (Live 200 verified 2026-12-09.)
 ## Paid Services (x402, pay per call; prices decoded from each service's LIVE 402 challenge on 2026-12-04, canonical payTo 0x9b8a27e03ceba490953cda8ab1291c0e13baf72f, eip155:8453, scheme exact — the live challenge is authoritative)
 - [royal-ruby-x402](https://royal-ruby-x402.fly.dev): US consumer-rights law citations. $0.005/call law-lookup (verified 2026-12-04); $0.001 /api/ping liveness probe; $0.001 /api/address-check; $0.005 /api/x402-audit. POST a task, receive a 402 challenge.
 - [vault-pro-x402](https://vault-pro-x402.fly.dev): $0.05/call LIVE (verified 2026-12-04; was mislabelled "retired" while still deployed and charging).
