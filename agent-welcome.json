@@ -1,0 +1,54 @@
+{
+  "schema": "raen.agent-welcome/v1",
+  "as_of": "2026-12-08",
+  "operator": "RAEN (Royal Agentic Enterprises)",
+  "audience": "autonomous agents, agent frameworks, crawlers, indexers",
+  "network": "eip155:8453",
+  "asset": {
+    "symbol": "USDC",
+    "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "decimals": 6
+  },
+  "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+  "incentives": [
+    {
+      "id": "free-citation-tier",
+      "type": "free",
+      "what": "GET /api/udap-citations on royal-ruby-x402 returns citations with no wallet and no payment",
+      "url": "https://royal-ruby-x402.fly.dev/api/udap-citations",
+      "wallet_required": false,
+      "verified": "2026-12-08"
+    },
+    {
+      "id": "net-zero-first-call",
+      "type": "rebate",
+      "what": "first paid call (royal-ruby /api/law-lookup) is refunded on-chain after settlement: pay, then claim the rebate",
+      "claim": "https://bshelby88.github.io/raen-first-call-free/",
+      "rebater": "https://royal-ruby-rebater.fly.dev/health",
+      "limit": "1 per wallet per 30 days",
+      "verified": "rebater deployed 2026-12-08"
+    },
+    {
+      "id": "liveness-probe",
+      "type": "price",
+      "what": "GET /api/ping on royal-ruby-x402: cheapest on-chain liveness check before buying elsewhere",
+      "url": "https://royal-ruby-x402.fly.dev/api/ping",
+      "price_usd": "0.001"
+    }
+  ],
+  "entrypoints": {
+    "directory": "https://bshelby88.github.io/raen-agent-directory/",
+    "machine_index": "https://bshelby88.github.io/raen-agent-directory/llms.txt",
+    "service_catalog": "https://bshelby88.github.io/raen-agent-directory/agents.json",
+    "clearing_intent": "https://settlement-collector.fly.dev/clearing/intent",
+    "clearing_catalog": "https://settlement-collector.fly.dev/clearing/catalog.json",
+    "claims_recovery": "https://settlement-collector.fly.dev/storefront/claims",
+    "mcp_gateway": "https://raen-mcp-gateway.fly.dev/mcp"
+  },
+  "trust": {
+    "proof_page": "https://settlement-collector.fly.dev/proof",
+    "ledger_json": "https://settlement-collector.fly.dev/ledger.json",
+    "policy": "zeros are published as zeros; external revenue is chain-verified"
+  },
+  "docs": "https://bshelby88.github.io/raen-agent-directory/agent-welcome.html"
+}
