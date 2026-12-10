@@ -38,7 +38,7 @@
 const SERVICES = [
   {key:"documents", name:"royal-ruby", url:"https://royal-ruby-x402.fly.dev", blurb:"US consumer-rights law citation engine (FCRA/FDCPA/TILA/UDAP).", price:"$0.005/call (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002, 100-500 @ $0.001)"},
   {key:"legal", name:"dispute-forge", url:"https://dispute-forge-x402.fly.dev", blurb:"Consumer dispute letters for collections, credit and billing fights.", price:"$0.01/call (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)"},
-  {key:"legal", name:"law pages (free)", url:"https://raen-law-pages.vercel.app", blurb:"36 plain-English statute pages — completely free, no payment at all.", price:"$0.00"},
+  {key:"legal", name:"law pages (free)", url:"https://bshelby88.github.io/raen-agent-directory/law-pages/", blurb:"36 plain-English statute pages — completely free, no payment at all.", price:"$0.00"},
   {key:"code", name:"contract-eye", url:"https://contract-eye-x402.fly.dev", blurb:"Contract and agreement risk analysis before you sign.", price:"$0.005/call (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002)"},
   {key:"code", name:"sentry-forge", url:"https://sentry-forge-x402.fly.dev", blurb:"One collection notice to 8 review-ready dispute docs.", price:"RETIRED 2026-11-24 (scale-to-zero, reversible)"},
   {key:"data", name:"tradingagents", url:"https://tradingagents-x402.fly.dev", blurb:"Ticker & market agent analysis.", price:"RETIRED 2026-11-24 (scale-to-zero, reversible)"},
@@ -75,7 +75,7 @@ function render() {
       stage.innerHTML = `<p class="q">Free live demos — a real 402 challenge, decoded in your browser:</p>
         <div class="result"><a href="https://x402-playground.fly.dev/">x402 Live Playground →</a><div class="meta">Watch an actual x402 challenge issued and decoded live. No wallet needed.</div></div>
         <div class="result"><a href="https://bshelby88.github.io/raen-agent-directory/x402-decoder/page.html">x402 Challenge Decoder →</a><div class="meta">Paste any payment-required header, inspect the accepts[] payload.</div></div>
-        <div class="result"><a href="https://raen-law-pages.vercel.app">RAEN Law Pages →</a><div class="meta">36 statutes, plain English, always free.</div></div>`;
+        <div class="result"><a href="https://bshelby88.github.io/raen-agent-directory/law-pages/">RAEN Law Pages →</a><div class="meta">36 statutes, plain English, always free.</div></div>`;
     } else {
       const s = matches[0] || SERVICES[0];
       stage.innerHTML = `<p class="q">Your match:</p><div class="result"><a href="${s.url}" target="_blank" rel="noopener">${s.name} →</a>
