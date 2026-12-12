@@ -1,9 +1,86 @@
 {
- "generated_at": "2026-12-06T13:38:39.611508+00:00",
+ "generated_at": "2026-12-12T20:02:35.365926+00:00",
  "generator": "machine-buyer-kit.py (TIFFANY INNOVATION #3)",
  "network": "eip155:8453 (Base mainnet)",
  "settlement_token": "USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
  "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+ "price_band": {
+  "observed_machine_payer_band_usd": [
+   0.001,
+   0.01
+  ],
+  "basis": "Every attributed machine payer to date settles $0.001-$0.010 per call (breadth-class dust-scatter included); the world benchmark for winning machine-buyer SKUs is $0.003-$0.01 per call.",
+  "entry_ticket": {
+   "service": "raen-mcp-gateway",
+   "sku": "raen_ticker_analysis",
+   "route": "https://raen-mcp-gateway.fly.dev/mcp",
+   "price_usdc": 0.001
+  },
+  "in_band": [
+   {
+    "service": "raen-mcp-gateway",
+    "sku": "raen_ticker_analysis",
+    "price_usd": 0.001
+   },
+   {
+    "service": "royal-ruby",
+    "sku": "ping",
+    "price_usd": 0.001
+   },
+   {
+    "service": "contract-eye",
+    "sku": "analyze-contract",
+    "price_usd": 0.005
+   },
+   {
+    "service": "raen-mcp-gateway",
+    "sku": "raen_law_lookup",
+    "price_usd": 0.005
+   },
+   {
+    "service": "raen-mcp-gateway",
+    "sku": "raen_contract_analysis",
+    "price_usd": 0.005
+   },
+   {
+    "service": "royal-ruby",
+    "sku": "law-lookup",
+    "price_usd": 0.005
+   },
+   {
+    "service": "dispute-forge",
+    "sku": "dispute-pack",
+    "price_usd": 0.01
+   },
+   {
+    "service": "nanobanana",
+    "sku": "generate-image",
+    "price_usd": 0.01
+   },
+   {
+    "service": "raen-mcp-gateway",
+    "sku": "raen_dispute_letter",
+    "price_usd": 0.01
+   },
+   {
+    "service": "raen-mcp-gateway",
+    "sku": "raen_image_generate",
+    "price_usd": 0.01
+   }
+  ],
+  "above_band_concierge": [
+   {
+    "service": "briefsnap",
+    "sku": "summarize",
+    "price_usd": 1.0
+   },
+   {
+    "service": "sentry-forge",
+    "sku": "dispute-pack",
+    "price_usd": 5.0
+   }
+  ]
+ },
  "how_to_pay": [
   "1) Send the request WITHOUT payment: you get HTTP 402 with a payment-required header (base64 JSON).",
   "2) Decode accepts[0]: {scheme, network, asset, amount, payTo, maxTimeoutSeconds, extra}.",
@@ -182,7 +259,7 @@
    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
    "canonical_payTo": true,
-   "description": "Generate an AI image from a text prompt on Base. POST the prompt and optional aspectRatio, receive a base64 PNG as JSON. $0.01 per call, Base USDC x402.",
+   "description": "Generate an AI image from a text prompt on Base. POST the prompt and optional aspectRatio, receive a base64 PNG as JSON. $0.01 per call, Base USDC x402. BULK TIER: POST {prompts: [10-100 strings], aspectRatio?} \u2014 $0.008 per image (10-image floor, 100 cap), one paid call.",
    "request_body": {
     "prompt": "a red cube on a white background"
    },

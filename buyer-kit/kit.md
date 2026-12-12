@@ -1,6 +1,6 @@
 # RAEN Machine-Buyer Onboarding Kit
 
-Generated 2026-12-06T13:38:39.611508+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
+Generated 2026-12-12T20:02:35.365926+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
 Every price below is decoded from a LIVE 402 challenge, cheapest first.
 
 ## How to pay (x402 exact, Base USDC)
@@ -82,6 +82,13 @@ python3 schemas.py --format mcp > tools.json
 | $0.010 | raen-mcp-gateway | raen_image_generate | `https://raen-mcp-gateway.fly.dev/mcp` | yes |
 | $1.000 | briefsnap | summarize | `https://briefsnap-x402.fly.dev/api/summarize` | yes |
 | $5.000 | sentry-forge | dispute-pack | `https://sentry-forge-x402.fly.dev/api/dispute-pack` | yes |
+
+## Entry ticket (inside the band real machine payers spend)
+
+- Cheapest in-band entry: **$0.001** - raen-mcp-gateway / raen_ticker_analysis `https://raen-mcp-gateway.fly.dev/mcp`
+- Observed machine-payer band: $0.001-$0.010 per call
+- Basis: Every attributed machine payer to date settles $0.001-$0.010 per call (breadth-class dust-scatter included); the world benchmark for winning machine-buyer SKUs is $0.003-$0.01 per call.
+- In band: 10 SKUs; above band (concierge): 2 - briefsnap/summarize $1.00, sentry-forge/dispute-pack $5.00
 
 ## Copy-paste probes
 
