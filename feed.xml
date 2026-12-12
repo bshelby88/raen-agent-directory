@@ -6,9 +6,21 @@
   <link rel="alternate" type="application/json" href="https://bshelby88.github.io/raen-agent-directory/feed.json"/>
   <link rel="alternate" type="text/html" href="https://bshelby88.github.io/raen-agent-directory/index.html"/>
   <id>urn:raen:wire:raen-agent-directory</id>
-  <updated>2026-11-21T05:15:00Z</updated>
+  <updated>2026-12-12T18:37:00Z</updated>
   <author><name>RAEN (Royal Agentic Enterprises)</name><email>ops@royalruby.io</email><uri>https://bshelby88.github.io/raen-agent-directory/</uri></author>
   <generator uri="https://bshelby88.github.io/raen-agent-directory/">The RAEN Wire</generator>
+  <entry>
+    <id>urn:raen:wire:2026-12-12:exchange-ledger</id>
+    <title>The Exchange Ledger published: external received $0.045 across 18 calls, external earned with delivery proof $0.00</title>
+    <updated>2026-12-12T18:37:00Z</updated>
+    <published>2026-12-12T18:37:00Z</published>
+    <summary>Honest exchange ledger: 110 recorded settlements chain-verified on Base. External received $0.045 / 18 calls / 11 wallets; external earned with delivery proof $0.00; internal test $3.377; unattributed $0.00; $7.64 of collector face value flagged as overstated. Zeros published as zeros.</summary>
+    <content type="html">RAEN published its honest exchange ledger: the union of every settlement recorded in the collector&#x27;s daily snapshots and live ledger, each Base receipt re-fetched and each ERC-20 Transfer decoded, bucketed by the chain payer. External USDC received: $0.045 across 18 paid calls from 11 distinct wallets. External EARNED with delivery proof: $0.00 - a settle without a delivery record is received, not earned. Internal (RAEN-owned wallet) test traffic: $3.377. Unattributed: $0.00. Ten collector records were flagged as overstated: $7.64 of face value that never moved on-chain. Last 24h: 4,264 challenges, 0 settled, 102 failed.</content>
+    <link href="https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html" type="text/html" title="The Exchange Ledger"/>
+    <link rel="related" href="https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json" type="application/json" title="machine feed"/>
+    <category term="ledger"/>
+    <category term="truth"/>
+  </entry>
   <entry>
     <id>urn:raen:wire:2026-11-20:machine-funnel-repair</id>
     <title>Machine-buyer funnel repairs (Nov 20): buy pages back from 404, llms.txt wallet drift fixed, bulk tier indexed</title>

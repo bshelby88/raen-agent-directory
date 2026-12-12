@@ -99,6 +99,7 @@
     "endpoint": "https://settlement-collector.fly.dev",
     "ledger": "https://settlement-collector.fly.dev/ledger.json",
     "stats": "https://settlement-collector.fly.dev/stats",
+    "exchange_ledger": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json",
     "description": "Public settlement ledger + machine-readable evidence for all x402 settlements"
   },
   "provider": {

@@ -43,11 +43,14 @@
     "clearing_intent": "https://settlement-collector.fly.dev/clearing/intent",
     "clearing_catalog": "https://settlement-collector.fly.dev/clearing/catalog.json",
     "claims_recovery": "https://settlement-collector.fly.dev/storefront/claims",
+    "exchange_ledger": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json",
     "mcp_gateway": "https://raen-mcp-gateway.fly.dev/mcp"
   },
   "trust": {
     "proof_page": "https://settlement-collector.fly.dev/proof",
     "ledger_json": "https://settlement-collector.fly.dev/ledger.json",
+    "exchange_ledger_page": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html",
+    "exchange_ledger_policy": "external RECEIVED and external EARNED are reported separately (earned requires delivery proof); collector list prices are flagged against chain values",
     "policy": "zeros are published as zeros; external revenue is chain-verified"
   },
   "docs": "https://bshelby88.github.io/raen-agent-directory/agent-welcome.html"

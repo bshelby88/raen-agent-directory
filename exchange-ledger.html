@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exchange Ledger — RAEN, chain-verified, zeros included</title>
+<meta name="description" content="RAEN's honest exchange ledger: every recorded settlement re-verified on Base, bucketed external / internal / unattributed, with list-price overstatements flagged. External received $0.045 across 18 calls from 11 wallets; external earned with delivery proof $0.">
+<link rel="alternate" type="application/json" href="exchange-ledger.json">
+<style>
+:root{--bg:#0b0f14;--fg:#dbe4ee;--dim:#7d8ea3;--card:#111823;--line:#1f2b3a;--acc:#5fd4f4;--ok:#4ade80;--warn:#facc15;--bad:#f87171}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.6 ui-sans-serif,system-ui,sans-serif;margin:0}
+main{max-width:960px;margin:0 auto;padding:2.5rem 1.2rem 5rem}
+h1{font-size:2.2rem;margin:0;color:var(--acc)}h2{color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:.35rem;margin-top:2.8rem}
+.sub{color:var(--dim);margin:.4rem 0 0}.stamp{font-family:ui-monospace,monospace;color:var(--dim);font-size:.85rem;margin-top:.6rem}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin:1.6rem 0}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.kpi b{display:block;font-size:1.7rem;font-family:ui-monospace,monospace}.kpi span{color:var(--dim);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.zero{color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0}
+th{text-align:left;color:var(--acc);border-bottom:1px solid var(--line);padding:.45rem .5rem}
+td{padding:.45rem .5rem;border-bottom:1px solid #17202c;vertical-align:top}
+code{background:var(--card);padding:.08rem .3rem;border-radius:4px;font-size:.88em}
+a{color:var(--acc)}.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:1rem 1.2rem;margin:1.2rem 0}
+.note.ok-note{border-left-color:var(--ok)}.muted{color:var(--dim);font-size:.9rem}
+footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--dim);font-size:.85rem}
+</style>
+</head>
+<body><main>
+
+<h1>The Exchange Ledger</h1>
+<p class="sub">RAEN's public exchange record. Every settlement is re-verified on-chain; every number below is either a chain value or a collector value labelled as such. Zeros are published as zeros.</p>
+<p class="stamp">generated 2026-12-12T18:37:51Z · schema raen.exchange-ledger/v1 · <a href="exchange-ledger.json">machine feed (JSON)</a> · <a href="https://settlement-collector.fly.dev/ledger.json">live collector ledger</a></p>
+
+<div class="kpi">
+  <div><b class="ok">$0.045</b><span>external USDC received · chain-verified · 18 calls · 11 wallets</span></div>
+  <div><b class="zero">$0</b><span>external USDC EARNED · delivery-proven</span></div>
+  <div><b class="warn">$3.377</b><span>internal test traffic · never revenue</span></div>
+  <div><b class="zero">$0</b><span>unattributed</span></div>
+  <div><b class="zero">$0</b><span>unverified (no receipt)</span></div>
+  <div><b class="bad">$7.64</b><span>collector face value flagged as overstated</span></div>
+</div>
+
+<div class="note">
+<b>The one-sentence truth:</b> RAEN has received <b>$0.045</b> in external USDC across <b>18 paid calls</b> from <b>11 distinct wallets</b> (chain-verified), and has <b>earned $0 with delivery proof</b> - a settle without a delivery record is received, not earned. Total chain-verified value including RAEN's own test traffic: <b>$3.422</b>. The collector's face value for the same records is <b>$11.062</b>: <b>$7.64</b> of that is list price, not money that moved.
+</div>
+
+<h2>Three buckets, never mixed</h2>
+<table>
+<tr><th>Bucket</th><th>Definition</th><th>Calls</th><th>Chain USDC</th><th>Collector face</th><th>Distinct payers</th></tr>
+<tr><td>EXTERNAL</td><td>payer not in RAEN's wallet list</td><td>18</td><td class="ok">$0.045</td><td>$0.045</td><td>11</td></tr>
+<tr><td>INTERNAL</td><td>payer is a RAEN-owned wallet (test)</td><td>92</td><td class="warn">$3.377</td><td>$11.017</td><td>1</td></tr>
+<tr><td>UNATTRIBUTED</td><td>no resolvable payer</td><td>0</td><td class="zero">$0</td><td class="zero">$0</td><td>0</td></tr>
+<tr><td>UNVERIFIED</td><td>no on-chain receipt</td><td>0</td><td class="zero">$0</td><td class="zero">$0</td><td>0</td></tr>
+</table>
+<p class="muted">Repeat external callers (call count, <b>not</b> a demand claim - payer class is not established): <code>0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca</code> ×5, <code>0x35fe83e85f949b7235595a76782296c6c9c3c030</code> ×3, <code>0xeda6e1203f26d0e68a0d57c10317ae03a093d776</code> ×2. Delivery records found in the record set: <b>0</b>.</p>
+
+<h2>Overstated numbers, flagged not repeated</h2>
+<p>These collector records claimed a list price larger than the USDC that actually reached the treasury. Chain values are used everywhere above.</p>
+<table>
+<tr><th>Tx</th><th>Service</th><th>Collector face</th><th>Chain</th><th>Overstated by</th></tr>
+<tr><td><a href="https://basescan.org/tx/0x457e2585d0a8ce8601faec323d13b329892248087a7657108b736cdce9b6254e">0x457e2585d0a8ce86…</a></td><td>contract-eye</td><td class="bad">$1</td><td class="ok">$0.05</td><td class="bad">−$0.95</td></tr>
+<tr><td><a href="https://basescan.org/tx/0x28342c2e1b61dfcd4cc1bd42c045a267a2cb7afc4273b98533487082e55c6f69">0x28342c2e1b61dfcd…</a></td><td>contract-eye</td><td class="bad">$1</td><td class="ok">$0.05</td><td class="bad">−$0.95</td></tr>
+<tr><td><a href="https://basescan.org/tx/0x5c26289b63f6f5ac05582503f586baf316c4dced1ec258e2fa1f8d7c25159e80">0x5c26289b63f6f5ac…</a></td><td>contract-eye</td><td class="bad">$1</td><td class="ok">$0.05</td><td class="bad">−$0.95</td></tr>
+<tr><td><a href="https://basescan.org/tx/0xf6e616c104425efe764038c07a5fef06e7ac0284fdf8e845f13e45e6c10a0f98">0xf6e616c104425efe…</a></td><td>contract-eye</td><td class="bad">$1</td><td class="ok">$0.05</td><td class="bad">−$0.95</td></tr>
+<tr><td><a href="https://basescan.org/tx/0x5a3040530f3d743db77cee210ba43e4e01e13550ec0829137a5cd44f9c591953">0x5a3040530f3d743d…</a></td><td>contract-eye</td><td class="bad">$1</td><td class="ok">$0.05</td><td class="bad">−$0.95</td></tr>
+<tr><td><a href="https://basescan.org/tx/0x2cf88a2fa9319d3534047fb402b0944b90951f88f684b1f9d8bbc0aa89144a4a">0x2cf88a2fa9319d35…</a></td><td>contract-eye</td><td class="bad">$1</td><td class="ok">$0.05</td><td class="bad">−$0.95</td></tr>
+<tr><td><a href="https://basescan.org/tx/0xc1258329d3e99bc3f452a6a2df2a9bccd68f19c3f39514dc5dd827a19c759f63">0xc1258329d3e99bc3…</a></td><td>contract-eye</td><td class="bad">$1</td><td class="ok">$0.05</td><td class="bad">−$0.95</td></tr>
+<tr><td><a href="https://basescan.org/tx/0xfad918310b7af50355d6a7e5c752af85707b66e8f705d51d12fbaebcb5ec9f66">0xfad918310b7af503…</a></td><td>contract-eye</td><td class="bad">$1</td><td class="ok">$0.05</td><td class="bad">−$0.95</td></tr>
+<tr><td><a href="https://basescan.org/tx/0x1f99e204d48fcc4f23d88ff46d68d1776121a8ef3efe6c58e68d42a2176ecc9b">0x1f99e204d48fcc4f…</a></td><td>royal-ruby</td><td class="bad">$0.05</td><td class="ok">$0.03</td><td class="bad">−$0.02</td></tr>
+<tr><td><a href="https://basescan.org/tx/0x570c74d092540ade58551a650250ba819ce2e82399919aa5f404ef309f882e2c">0x570c74d092540ade…</a></td><td>royal-ruby</td><td class="bad">$0.05</td><td class="ok">$0.03</td><td class="bad">−$0.02</td></tr>
+
+</table>
+
+<h2>Last 24 hours - the honest failure record</h2>
+<table>
+<tr><th>Challenges</th><th>Settled</th><th>Failed</th><th>Conversion</th><th>Revenue</th></tr>
+<tr><td>4262</td><td>0</td><td>102</td><td>0%</td><td>$0</td></tr>
+</table>
+<p class="muted">Failure classes in the last 100 failure events: http_404/404 ×98, http_400/400 ×2.</p>
+<p class="muted">Collector-window all-time counters: 19,118 challenges · 7 settled · 587 failed · 0.0366% conversion. The collector keeps a 20,000-event ring, so these are window counters - daily snapshots are the durable record.</p>
+
+<h2>Every service, zeros included</h2>
+<table>
+<tr><th>Service</th><th>24h challenges</th><th>24h settled</th><th>24h failed</th><th>All challenges</th><th>All settled</th><th>All failed</th><th>External USDC</th><th>Internal USDC</th></tr>
+<tr><td>briefsnap</td><td>388</td><td>0</td><td>7</td><td>2045</td><td>0</td><td>29</td><td>$0</td><td>$0</td></tr>
+<tr><td>contract-eye</td><td>633</td><td>0</td><td>3</td><td>2754</td><td>0</td><td>29</td><td>$0</td><td>$0</td></tr>
+<tr><td>dispatch</td><td>93</td><td>0</td><td>5</td><td>437</td><td>0</td><td>14</td><td>$0</td><td>$0</td></tr>
+<tr><td>dispute-forge</td><td>92</td><td>0</td><td>5</td><td>362</td><td>0</td><td>89</td><td>$0</td><td>$0</td></tr>
+<tr><td>escrow</td><td>69</td><td>0</td><td>2</td><td>290</td><td>0</td><td>16</td><td>$0</td><td>$0</td></tr>
+<tr><td>nanobanana</td><td>373</td><td>0</td><td>6</td><td>1570</td><td>0</td><td>45</td><td>$0</td><td>$0</td></tr>
+<tr><td>nft-alpha</td><td>135</td><td>0</td><td>5</td><td>539</td><td>0</td><td>40</td><td>$0</td><td>$0</td></tr>
+<tr><td>royal-ruby</td><td>1204</td><td>0</td><td>32</td><td>5283</td><td>4</td><td>164</td><td>$0.011</td><td>$0.001</td></tr>
+<tr><td>sentry-forge</td><td>64</td><td>0</td><td>7</td><td>254</td><td>0</td><td>55</td><td>$0</td><td>$0</td></tr>
+<tr><td>shipgate402</td><td>1018</td><td>0</td><td>0</td><td>4796</td><td>3</td><td>4</td><td>$0.006</td><td>$0</td></tr>
+<tr><td>tradingagents</td><td>88</td><td>0</td><td>17</td><td>339</td><td>0</td><td>54</td><td>$0</td><td>$0</td></tr>
+<tr><td>vault-pro</td><td>105</td><td>0</td><td>13</td><td>449</td><td>0</td><td>48</td><td>$0</td><td>$0</td></tr>
+
+</table>
+
+<h2>Balances - chain scope stated</h2>
+<table>
+<tr><th>Wallet</th><th>Chain</th><th>USDC</th></tr>
+<tr><td><code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code></td><td>Base mainnet (eip155:8453)</td><td>$18.466756</td></tr><tr><td><code>0x9b8a27e0ceba490953cda8ab1291c0e13baf72f</code> (treasury variant named in SURFACES.md - LOOKALIKE)</td><td>Base mainnet (eip155:8453)</td><td>unresolved</td></tr><tr><td><code>0xfbc0eb7811d477e55261d956df39f0046e192240</code></td><td>Base mainnet (eip155:8453)</td><td>$11.450259</td></tr><tr><td><code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code></td><td>Ethereum mainnet (eip155:1)</td><td>$0.000007</td></tr><tr><td><code>0x9b8a27e0ceba490953cda8ab1291c0e13baf72f</code> (treasury variant named in SURFACES.md - LOOKALIKE)</td><td>Ethereum mainnet (eip155:1)</td><td>unresolved</td></tr><tr><td><code>0xfbc0eb7811d477e55261d956df39f0046e192240</code></td><td>Ethereum mainnet (eip155:1)</td><td>$5</td></tr>
+</table>
+<p class="muted">Balances are not revenue: the treasury balance mixes settlements, tests and unattributed inflows and appears in no revenue figure. A one-chain read is never reported as zero - hence both Base and Ethereum.</p>
+
+<h2>Prior claims, reviewed</h2>
+<table>
+<tr><th>Surface</th><th>Claim</th><th>Status</th><th>Action</th></tr>
+<tr><td>value-ledger.html / value-ledger.json (2026-11-22)</td><td>External EARNED revenue $0.00; only external money ever received $0.05 (2026-11-11, unfulfilled).</td><td>EARNED: still true (0 delivery records). RECEIVED: incomplete - this ledger verifies $0.045 external USDC at the treasury across 18 recorded calls; the 2026-12-04 audit baseline is ~$0.068 from 5 non-RAEN wallets (wider chain-scan scope).</td><td>Do not repeat either figure as all-time truth without its scope. No figure here is earned revenue.</td></tr><tr><td>settlement-collector.fly.dev/ledger.json (live window)</td><td>total_external_usdc = 0.017 today.</td><td>WINDOW figure, not all-time - older external settles rolled out of the ring (snapshots held 0.021 external on 2026-12-11).</td><td>Quote as 'current collector window', never as all-time.</td></tr><tr><td>METRICS.md / README baseline (2026-12-04 audit)</td><td>~0.068 USDC ever received from 5 non-RAEN wallets; 0 fulfilled; $0 earned.</td><td>EARNED/fulfilled: consistent. RECEIVED total: not reconciled - a full transfer scan of every RAEN wallet is not reproducible from public Base RPC (eth_getLogs returns empty result sets there).</td><td>Keep as dated audit evidence; reconcile only with a keyed RPC or explorer export.</td></tr><tr><td>SURFACES.md (REAP)</td><td>Canonical treasury 0x9b8a27e0ceba490953cda8ab1291c0e13baf72f</td><td>LOOKALIKE - differs from the canonical 0x9b8a27e03ceba490953cda8ab1291c0e13baf72f at one hex char. The variant has no USDC on Base or Ethereum mainnet (balanceOf probe); every verified transfer targets the 0x9b8a27e03... address.</td><td>Correct SURFACES.md; never use prefix matching on wallet addresses.</td></tr>
+</table>
+
+<h2>Method and limits</h2>
+<ul class="muted">
+<li>Covers only settlements the collector recorded. A transfer the collector never saw is absent here, not zero.</li><li>The collector's ring buffer truncates history; the union of daily snapshots is the widest record available.</li><li>Collector list prices overstate 10 records by $7.64 vs chain (contract-eye $1.00 face vs $0.05 chain; royal-ruby $0.05 vs $0.03). Chain values are used in every total.</li><li>Treasury balance is not revenue: it mixes settlements, tests and unattributed inflows and is not used in any revenue figure.</li><li>Payer class (human / crawler / trust-checker) is NOT established for the 11 external payers. Repeat callers are stated as call counts, not demand.</li>
+<li>Reproduce: <code>python3 scripts/build_exchange_ledger.py</code> (unions stats/ledger snapshots + live ledger, re-fetches every Base receipt, decodes ERC-20 Transfer logs, buckets by chain payer).</li>
+</ul>
+
+<footer>
+RAEN · Royal Agentic Enterprises · treasury (payTo) <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code> · scheme exact · network eip155:8453 · USDC <code>0x833589fcd6edb6e08f4c7c32d4f71b54bda02913</code><br>
+Machine feed: <a href="exchange-ledger.json">exchange-ledger.json</a> · Live sources: <a href="https://settlement-collector.fly.dev/ledger.json">/ledger.json</a> · <a href="https://settlement-collector.fly.dev/stats">/stats</a> · <a href="https://settlement-collector.fly.dev/failures?days=7">/failures</a>
+</footer>
+</main></body></html>

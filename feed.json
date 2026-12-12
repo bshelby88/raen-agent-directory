@@ -13,6 +13,21 @@
   "language": "en",
   "items": [
     {
+      "id": "urn:raen:wire:2026-12-12:exchange-ledger",
+      "url": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html",
+      "title": "The Exchange Ledger published: external received $0.045 across 18 calls, external earned with delivery proof $0.00",
+      "content_html": "<p>RAEN published its honest exchange ledger: the union of every settlement recorded in the collector's daily snapshots and live ledger, each Base receipt re-fetched and each ERC-20 Transfer decoded, bucketed by the chain payer. External USDC received: $0.045 across 18 paid calls from 11 distinct wallets. External EARNED with delivery proof: $0.00 - a settle without a delivery record is received, not earned. Internal (RAEN-owned wallet) test traffic: $3.377. Unattributed: $0.00. Ten collector records were flagged as overstated: $7.64 of face value that never moved on-chain (contract-eye $1.00 face vs $0.05 chain; royal-ruby $0.05 vs $0.03). Last 24h: 4,264 challenges, 0 settled, 102 failed.</p>",
+      "summary": "Honest exchange ledger: 110 recorded settlements chain-verified on Base. External received $0.045 / 18 calls / 11 wallets; external earned with delivery proof $0.00; internal test $3.377; unattributed $0.00; $7.64 of collector face value flagged as overstated. Zeros published as zeros.",
+      "date_published": "2026-12-12T18:37:00Z",
+      "date_modified": "2026-12-12T18:37:00Z",
+      "tags": ["ledger", "truth", "exchange"],
+      "_raen": {
+        "links": [
+          {"href": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json", "type": "application/json", "title": "machine feed"}
+        ]
+      }
+    },
+    {
       "id": "urn:raen:wire:2026-11-20:machine-funnel-repair",
       "url": "https://bshelby88.github.io/raen-agent-directory/try-raen.html",
       "title": "Machine-buyer funnel repairs (Nov 20): buy pages back from 404, llms.txt wallet drift fixed, bulk tier indexed",
@@ -257,4 +272,5 @@
       }
     }
   ]
-}
+}
+

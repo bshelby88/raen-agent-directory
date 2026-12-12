@@ -160,6 +160,11 @@
   "verification_method": "Live HTTP 402 payment-required header decoded on every listed paid endpoint; payTo + amount read from accepts[0] (x402 v2 field `amount`; older servers may name it maxAmountRequired).",
   "clearing_catalog": "https://settlement-collector.fly.dev/clearing/catalog.json",
   "clearing_api": "POST https://settlement-collector.fly.dev/clearing/intent",
+  "exchange_ledger": {
+    "page": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html",
+    "json": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json",
+    "note": "Honest exchange ledger: every recorded settlement chain-verified on Base, bucketed external / internal / unattributed, zeros included, collector list-price overstatements flagged. External received $0.045 across 18 calls; external earned with delivery proof $0.00."
+  },
   "buyer_kit": {
     "human": "https://bshelby88.github.io/raen-agent-directory/buyer-kit/kit.md",
     "machine": "https://bshelby88.github.io/raen-agent-directory/buyer-kit/kit.json",

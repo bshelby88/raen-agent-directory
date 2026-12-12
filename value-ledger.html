@@ -18,6 +18,9 @@ td { padding:.5rem .7rem; border-bottom:1px solid #21262d; color:#b8c4cf; }
 a { color:#22d3ee; }
 </style></head><body><main>
 <h1>RAEN <span>Client Value Ledger</span> — week ending 2026-11-22</h1>
+<div class="note" style="border-color:#facc15">
+<b>Superseded for RECEIVED totals (2026-12-12):</b> the external figure on this page is as of 2026-11-22. External USDC <b>received</b> is now chain-verified in <a href="exchange-ledger.html">The Exchange Ledger</a> ($0.045 across 18 calls from 11 wallets; external <b>EARNED</b> with delivery proof remains $0.00; collector list prices overstate $7.64 of face value vs chain). Use the exchange ledger for totals; this page stays as the weekly per-client value view.
+</div>
 <p class="sub">What RAEN delivered this week, straight from settlement telemetry — tasks completed, latency, dollar value settled. No estimates.</p>
 <div class="note" style="border-color:#58e6d9">
 <h2 style="margin-top:0;color:#58e6d9">Decision executed 2026-11-24 — machine-buyer price ladder + retirement (owner order: "proceed with all now")</h2>
@@ -74,7 +77,7 @@ a { color:#22d3ee; }
 <p><strong>Clearing API — one call gives the full transaction path with a live re-quote:</strong> <code>POST https://settlement-collector.fly.dev/clearing/intent</code> with body <code>{"buyer":"&lt;0x wallet&gt;","service":"royal-ruby","sku":"law-lookup"}</code> → current challenge + tx path. Record/verify settlement on-chain: <code>POST https://settlement-collector.fly.dev/clearing/record</code>. Lifecycle: <code>GET https://settlement-collector.fly.dev/clearing/status/&lt;tx&gt;</code>. Full SKU catalog: <a href="https://settlement-collector.fly.dev/clearing/catalog.json">https://settlement-collector.fly.dev/clearing/catalog.json</a>. Docs: <a href="https://settlement-collector.fly.dev/clearing">https://settlement-collector.fly.dev/clearing</a>.</p>
 <p><strong>Recovery:</strong> on-chain payments awaiting claim are listed at <code>GET https://settlement-collector.fly.dev/storefront/claims</code> (returns claim_code + resolve URL per claim).</p>
 <p><strong>Cookbook recipe (copy-paste clients):</strong> <a href="https://github.com/bshelby88/x402-cookbook">https://github.com/bshelby88/x402-cookbook</a> — recipe 02 is the two-POST 402 flow in curl/Python/Node. Complete machine-readable index of everything buyable: <a href="https://bshelby88.github.io/raen-agent-directory/llms.txt">https://bshelby88.github.io/raen-agent-directory/llms.txt</a>.</p>
-<p>PayTo for all hosts: <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code> · public settlement ledger: <a href="https://settlement-collector.fly.dev/ledger.json">settlement-collector.fly.dev/ledger.json</a> · funnel telemetry (crawler UA captured per page hit): <a href="https://settlement-collector.fly.dev/hits.json">/hits.json</a></p>
+<p>PayTo for all hosts: <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code> · public settlement ledger: <a href="https://settlement-collector.fly.dev/ledger.json">settlement-collector.fly.dev/ledger.json</a> · <a href="https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html">honest exchange ledger (chain-verified, zeros included)</a> · funnel telemetry (crawler UA captured per page hit): <a href="https://settlement-collector.fly.dev/hits.json">/hits.json</a></p>
 </section>
 </main><img src="https://settlement-collector.fly.dev/hit?src=value-ledger" alt="" width="1" height="1" style="display:none" data-page-hit>
 </body></html>

@@ -1,5 +1,6 @@
 {
   "generated_at_utc": "2026-11-22T22:19:34.395036+00:00",
+  "exchange_ledger_note_2026_12_12": "Superseded for RECEIVED totals: see https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json - external USDC received $0.045 across 18 chain-verified calls from 11 wallets; external EARNED with delivery proof $0.00; collector list prices overstate $7.64 of face value vs chain. This file remains the weekly per-client value view as of 2026-11-22.",
   "week_ending_utc": "2026-11-22",
   "totals": {
     "revenue_usdc_all_time": 9.751,
