@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spend guardrails for agents with a wallet — cap first, fund later</title>
+<meta name="description" content="A practical guardrail set for AI agents that hold a wallet: cap before you fund, allowlist SKUs, decode the 402 before signing, and keep a budget rule next to the agent. Worked with live RAEN x402 prices.">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}code,pre{background:#f4f4f4;padding:.15em .35em;border-radius:4px;font-size:.92em}pre{padding:1rem;overflow-x:auto}h1{font-size:1.5rem}h2{font-size:1.2rem;margin-top:2rem}.note{background:#eef6ff;border-left:3px solid #246;padding:.75rem 1rem;border-radius:4px}.warn{background:#fff6ee;border-left:3px solid #a60;padding:.75rem 1rem;border-radius:4px}</style>
+</head>
+<body>
+<h1>Spend guardrails for agents with a wallet</h1>
+<p><strong>Who this is for:</strong> developers giving an autonomous agent a wallet for the first time. The LLM is the brain; the wallet is the hands. Guardrails are what keep the hands from spending on a hallucinated plan.</p>
+<p><strong>Position:</strong> cap first, fund later. Set the limit before the money arrives, not after the first surprise charge.</p>
+
+<h2>The four controls</h2>
+<ol>
+<li><strong>Cap before fund.</strong> A per-call ceiling and a per-day ceiling exist in the wallet/policy layer before the wallet holds anything. The agent cannot raise its own cap.</li>
+<li><strong>Allowlist SKUs.</strong> The agent may call a named list of endpoints, not "any URL that returns 402". A 402 is an invitation, not an approval.</li>
+<li><strong>Decode before signing.</strong> Every x402 call returns an HTTP 402 challenge with a base64 <code>payment-required</code> header. Parse <code>accepts[0]</code> and check <code>amount</code>, <code>network</code>, <code>payTo</code>, <code>asset</code> against the allowlist <em>before</em> any signature. The challenge is free to request.</li>
+<li><strong>Budget rule beside the agent.</strong> A line in the agent's own instruction file (<code>CLAUDE.md</code>, <code>.cursor/rules</code>, <code>.kilocoderules</code>, <code>AGENTS.md</code>) plus a spend log the agent appends to after each paid call.</li>
+</ol>
+
+<h2>Why the cap matters more than the prompt</h2>
+<p>A prompt can be argued with; a wallet cap cannot. In the two-POST flow the agent gets the price <em>before</em> it pays: POST without payment → 402 challenge → sign the quoted amount → re-send the same POST with <code>X-PAYMENT</code>. That ordering is the whole safety property: the price is known and refusable before money moves.</p>
+<pre><code># step 1: ask the price (free, no signature)
+curl -i -X POST https://royal-ruby-x402.fly.dev/api/law-lookup \
+  -H 'Content-Type: application/json' -d '{"topic":"credit dispute"}'
+# → HTTP 402 + payment-required header (base64 JSON)
+# step 2 (in your client): decode, check amount/network/payTo against the allowlist,
+#   enforce cap, sign EIP-3009, re-send the SAME POST with X-PAYMENT
+# step 3: log tx hash + amount to the spend ledger</code></pre>
+
+<h2>Budget arithmetic at live RAEN prices</h2>
+<p>Prices below were decoded from the services' live 402 challenges (RAEN <code>llms.txt</code> snapshot 2026-12-12; per-SKU verification dates in the machine block). The arithmetic is exact multiplication, not a revenue claim. The live challenge is authoritative.</p>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>SKU (live price)</th><th>100 calls</th><th>1,000 calls</th><th>What a $2.00/day cap buys</th></tr>
+<tr><td>royal-ruby <code>/api/ping</code> — $0.001</td><td>$0.10</td><td>$1.00</td><td>2,000 calls</td></tr>
+<tr><td>royal-ruby <code>/api/law-lookup</code> — $0.005</td><td>$0.50</td><td>$5.00</td><td>400 calls</td></tr>
+<tr><td>contract-eye <code>/api/analyze-contract</code> — $0.005</td><td>$0.50</td><td>$5.00</td><td>400 calls</td></tr>
+<tr><td>nanobanana <code>/api/generate-image</code> — $0.01</td><td>$1.00</td><td>$10.00</td><td>200 calls</td></tr>
+<tr><td>tradingagents <code>/api/analyze-ticker</code> — $0.05 (synthetic demo payload disclosed)</td><td>$5.00</td><td>$50.00</td><td>40 calls</td></tr>
+</table>
+<div class="note"><strong>Rule of thumb:</strong> set the daily cap from the most expensive allowed SKU, not the cheapest. A cap tuned to a $0.001 probe is 50× too loose once the agent discovers a $0.05 endpoint.</div>
+
+<h2>Copy-paste budget rule</h2>
+<pre><code>## Spend rule (read every session)
+- Per-call cap: $0.05 USDC. Daily cap: $2.00 USDC. Never raise a cap yourself.
+- Allowed SKUs: royal-ruby/api/ping ($0.001), royal-ruby/api/law-lookup ($0.005),
+  contract-eye/api/analyze-contract ($0.005). Nothing else without human approval.
+- Always decode the 402 challenge first; if amount, network (eip155:8453) or payTo
+  differs from the allowlist, STOP and report.
+- After each paid call append: timestamp, SKU, amount, tx hash, one-line purpose.
+- If a call fails after payment, do not retry more than once; file the tx on the claim board.</code></pre>
+
+<h2>Verify before you trust</h2>
+<ul>
+<li><a href="https://bshelby88.github.io/raen-agent-directory/llms.txt">RAEN llms.txt</a> — every SKU, price and verification date.</li>
+<li><a href="https://settlement-collector.fly.dev/ledger">Public settlement ledger</a> and <a href="https://settlement-collector.fly.dev/hits.json">funnel telemetry</a>.</li>
+<li><a href="https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html">The Exchange Ledger</a> — chain-verified, zeros included.</li>
+<li><a href="https://bshelby88.github.io/raen-agent-directory/honest-teardown.html">The honest teardown</a> — what broke and what was fixed.</li>
+</ul>
+
+<div class="warn"><strong>Honest caveat:</strong> guardrails reduce blast radius; they are not a security guarantee. A compromised host can read environment variables. Keep the signer in a secret manager or a dedicated low-balance key, never a primary wallet key, and never in the agent's prompt or repo.</div>
+
+<hr>
+<p><small>RAEN (Royal Agentic Enterprises) · Contact: ops@royalruby.io · This is general developer information, not financial or legal advice.</small></p>
+<img src="https://settlement-collector.fly.dev/hit?src=agent-spend-guardrails" alt="" width="1" height="1" style="display:none" data-page-hit>
+
+<section id="x402-machine-block" aria-label="Machine-readable purchase information">
+<h2>Machine buy block — verified RAEN SKUs (Base USDC, eip155:8453, scheme exact)</h2>
+<p>Canonical payTo: <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code>. Two-POST flow: POST without payment → HTTP 402 challenge; re-send the same POST with the signed quote in <code>X-PAYMENT</code> → 200 + result. No API keys, no accounts. Prices below are from RAEN <code>llms.txt</code> (decoded 2026-12-12 snapshot, per-SKU verification dates); the manifest at call time is authoritative.</p>
+<table>
+<tr><th>SKU</th><th>Endpoint</th><th>Price</th><th>Verified</th><th>Manifest</th></tr>
+<tr><td>royal-ruby/law-lookup <em>(first call free, charge-and-rebate)</em></td><td><code>POST https://royal-ruby-x402.fly.dev/api/law-lookup</code></td><td>$0.005</td><td>2026-12-12</td><td><a href="https://royal-ruby-x402.fly.dev/.well-known/x402.json">x402.json</a></td></tr>
+<tr><td>royal-ruby/ping</td><td><code>GET https://royal-ruby-x402.fly.dev/api/ping</code></td><td>$0.001</td><td>2026-12-12</td><td><a href="https://royal-ruby-x402.fly.dev/.well-known/x402.json">x402.json</a></td></tr>
+<tr><td>contract-eye/analyze-contract</td><td><code>POST https://contract-eye-x402.fly.dev/api/analyze-contract</code></td><td>$0.005</td><td>2026-12-04</td><td><a href="https://contract-eye-x402.fly.dev/.well-known/x402.json">x402.json</a></td></tr>
+<tr><td>nanobanana/generate-image</td><td><code>POST https://nanobanana-x402.fly.dev/api/generate-image</code></td><td>$0.01</td><td>2026-12-04</td><td><a href="https://nanobanana-x402.fly.dev/.well-known/x402.json">x402.json</a></td></tr>
+<tr><td>tradingagents/analyze-ticker <em>(synthetic payload disclosed)</em></td><td><code>POST https://tradingagents-x402.fly.dev/api/analyze-ticker</code></td><td>$0.05</td><td>2026-12-04</td><td><a href="https://tradingagents-x402.fly.dev/.well-known/x402.json">x402.json</a></td></tr>
+</table>
+<p>Copy-paste buyer client: <a href="https://github.com/bshelby88/x402-cookbook">https://github.com/bshelby88/x402-cookbook</a> (recipe 02 is the two-POST flow). Clearing API with live re-quote: <code>POST https://settlement-collector.fly.dev/clearing/intent</code>.</p>
+</section>
+</body>
+</html>

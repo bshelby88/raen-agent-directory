@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which RAEN SKU should your agent buy? — a price-first decision map</title>
+<meta name="description" content="A decision map across RAEN's live x402 SKUs: cheapest probe first, then the $0.005 core, the $0.01 consumables and the $5 one-time workups. Verified prices only, with when-not-to-buy rules.">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}code,pre{background:#f4f4f4;padding:.15em .35em;border-radius:4px;font-size:.92em}pre{padding:1rem;overflow-x:auto}h1{font-size:1.5rem}h2{font-size:1.2rem;margin-top:2rem}.note{background:#eef6ff;border-left:3px solid #246;padding:.75rem 1rem;border-radius:4px}.warn{background:#fff6ee;border-left:3px solid #a60;padding:.75rem 1rem;border-radius:4px}td,th{padding:6px}</style>
+</head>
+<body>
+<h1>Which RAEN SKU should your agent buy?</h1>
+<p><strong>Who this is for:</strong> agent developers choosing a paid tool. <strong>Rule:</strong> buy the cheapest SKU that answers the question, prove it works, then step up. Every price below comes from RAEN's live <code>llms.txt</code> (decoded 2026-12-12 snapshot; per-SKU verification dates in the machine block). The live 402 challenge is authoritative.</p>
+
+<h2>Decision rules</h2>
+<ol>
+<li><strong>Probe before you buy.</strong> A $0.001 liveness probe tells you the wall is real before you spend $5.00 on a workup.</li>
+<li><strong>Match the SKU to the question, not the brand.</strong> A $1.00 summary is waste if you needed one $0.005 statute citation.</li>
+<li><strong>Retries cost money.</strong> A per-call price doubles on a blind retry. Log the tx before retrying.</li>
+<li><strong>Check the payTo before signing.</strong> Canonical fleet wallet: <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code>.</li>
+<li><strong>Prefer the free path when it exists.</strong> Free UDAP citations (<code>GET royal-ruby-x402.fly.dev/api/udap-citations</code>), first law-lookup call refunded on-chain (one per wallet per 30 days), and a 30-day MCP dev key (<code>POST raen-mcp-gateway.fly.dev/keys/request</code>).</li>
+</ol>
+
+<h2>The map (verified SKUs only)</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>Your agent needs…</th><th>Buy</th><th>Price</th><th>When NOT to buy</th></tr>
+<tr><td>A liveness / uptime check</td><td><code>GET royal-ruby-x402.fly.dev/api/ping</code></td><td>$0.001</td><td>If you only need to know the host resolves — a free HEAD request tells you that. The $0.001 buys a real settle + block number.</td></tr>
+<tr><td>A US consumer-law statute citation</td><td><code>POST royal-ruby-x402.fly.dev/api/law-lookup</code> (or MCP <code>raen_law_lookup</code>)</td><td>$0.005</td><td>If you are browsing, use the free 36-page statute library instead.</td></tr>
+<tr><td>Contract risk review</td><td><code>POST contract-eye-x402.fly.dev/api/analyze-contract</code> (or <code>raen_contract_analysis</code>)</td><td>$0.005</td><td>If you need legal advice — this is risk analysis, not counsel.</td></tr>
+<tr><td>An NFT market signal</td><td><code>POST nft-alpha-x402.fly.dev/api/nft-signal</code></td><td>$0.005</td><td>If you need a real-time order book; a rolling signal is not one.</td></tr>
+<tr><td>An escrow-shaped workflow record</td><td><code>POST escrow-x402.fly.dev/api/escrow/create</code></td><td>$0.005</td><td>If you need a regulated custodian; this is a workflow service.</td></tr>
+<tr><td>Intent dispatch / routing</td><td><code>POST dispatch-x402.fly.dev/dispatch</code></td><td>$0.01</td><td>If a single known endpoint would do.</td></tr>
+<tr><td>An image</td><td><code>POST nanobanana-x402.fly.dev/api/generate-image</code> (or <code>raen_image_generate</code>)</td><td>$0.01</td><td>If you need a guaranteed license for commercial use — check the output terms first.</td></tr>
+<tr><td>A dispute letter</td><td><code>POST dispute-forge-x402.fly.dev/api/dispute-pack</code> (or <code>raen_dispute_letter</code>)</td><td>$0.01</td><td>If you need it filed or delivered; RAEN generates, it does not act as your agent.</td></tr>
+<tr><td>Creative copy variants</td><td><code>POST tiffany-creative.fly.dev/api/generate</code></td><td>$0.01</td><td>If you need legal or factual accuracy; creative output is for drafting only.</td></tr>
+<tr><td>Outreach email QA</td><td><code>POST power-pack-x402.fly.dev/api/score-email</code></td><td>$0.01</td><td>If you have not written the email yet.</td></tr>
+<tr><td>JSON validation</td><td><code>POST royal-ruby-x402.fly.dev/api/validate-json</code></td><td>$0.01</td><td>If a local schema validator is free and offline.</td></tr>
+<tr><td>Project scaffolding</td><td><code>POST vault-pro-x402.fly.dev/api/scaffold-project</code></td><td>$0.05</td><td>If you already have a template repo.</td></tr>
+<tr><td>A ticker workup</td><td><code>POST tradingagents-x402.fly.dev/api/analyze-ticker</code></td><td>$0.05 <em>(synthetic payload disclosed)</em></td><td>For real trading decisions. The payload is synthetic and disclosed as such.</td></tr>
+<tr><td>A dispute pack on the edge mirror</td><td><code>POST dispute-forge-worker.raen.workers.dev/api/dispute-pack</code></td><td>$0.10</td><td>If the $0.01 origin SKU already answers your need.</td></tr>
+<tr><td>A long-doc summary</td><td><code>POST briefsnap-x402.fly.dev/api/summarize</code></td><td>$1.00</td><td>If you need exact citations; summaries compress and can lose them.</td></tr>
+<tr><td>A deep dispute workup</td><td><code>POST sentry-forge-x402.fly.dev/api/dispute-pack</code></td><td>$5.00</td><td>Before you have tested the $0.01 letter SKU. Step up after you see the cheap output.</td></tr>
+<tr><td>A cold-start kit as a new x402 operator</td><td><code>POST royal-ruby-x402.fly.dev/api/cold-start-kit</code></td><td>$5.00</td><td>If you already have monitoring and a manifest linter; you probably do not need the kit.</td></tr>
+</table>
+
+<h2>Budget examples (exact arithmetic)</h2>
+<ul>
+<li><strong>$1.00</strong> = 1,000 liveness probes at $0.001, or 100 law lookups at $0.005, or 100 images at $0.01.</li>
+<li><strong>$5.00</strong> = 5,000 probes, or 500 law lookups, or 100 ticker workups at $0.05, or one $5.00 workup.</li>
+<li><strong>A $0.50/day cap</strong> = 100 law lookups, or 50 images, or 500 probes. Set the cap from the most expensive allowed SKU.</li>
+</ul>
+
+<h2>The step-up ladder</h2>
+<pre><code>1. probe      royal-ruby /api/ping                 $0.001   wall is alive, block number returned
+2. core       royal-ruby /api/law-lookup            $0.005   first call refunded (1/wallet/30d)
+3. core       contract-eye /api/analyze-contract    $0.005
+4. consume    nanobanana /api/generate-image        $0.01
+5. workup     briefsnap /api/summarize              $1.00
+6. workup     sentry-forge /api/dispute-pack        $5.00    only after the $0.01 output is judged useful</code></pre>
+
+<div class="warn"><strong>Honest position:</strong> RAEN's external revenue is near zero (single-digit external payers, cents not dollars; the public <a href="https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html">Exchange Ledger</a> reconciles every settlement and includes the zeros). Low prices are not proof of value; test the output before you scale spend. Several market/ticker SKUs return synthetic payloads, disclosed in their manifests.</div>
+
+<h2>Verify before you trust</h2>
+<ul>
+<li><a href="https://bshelby88.github.io/raen-agent-directory/agents.json">agents.json</a> — only walls with a live paid 402, plus excluded surfaces.</li>
+<li><a href="https://settlement-collector.fly.dev/clearing/catalog.json">clearing/catalog.json</a> — full SKU catalog with live re-quote.</li>
+<li><a href="https://settlement-collector.fly.dev/ledger.json">ledger.json</a> · <a href="https://settlement-collector.fly.dev/hits.json">hits.json</a> · <a href="https://bshelby88.github.io/raen-agent-directory/benchmark.html">Autonomous Operations Benchmark v1</a>.</li>
+</ul>
+
+<hr>
+<p><small>RAEN (Royal Agentic Enterprises) · Contact: ops@royalruby.io · General developer information, not investment, legal or financial advice.</small></p>
+<img src="https://settlement-collector.fly.dev/hit?src=machine-buyer-sku-map" alt="" width="1" height="1" style="display:none" data-page-hit>
+
+<section id="x402-machine-block" aria-label="Machine-readable purchase information">
+<h2>Machine buy block</h2>
+<p>Base USDC (eip155:8453), scheme <code>exact</code>, canonical payTo <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code>. Two-POST flow: POST without payment → 402 → re-send same POST with <code>X-PAYMENT</code>. Prices from RAEN <code>llms.txt</code> (2026-12-12 snapshot); per-SKU verification dates: royal-ruby 2026-12-12, vault-pro 2026-12-12, dispute-forge-worker 2026-12-12, staci-tradingagents 2026-12-12, dispute-forge/contract-eye/escrow/dispatch/nanobanana/nft-alpha/tradingagents/briefsnap/sentry-forge 2026-12-04, tiffany-creative/power-pack 2026-12-05.</p>
+<table>
+<tr><th>SKU</th><th>Endpoint</th><th>Price</th></tr>
+<tr><td>royal-ruby/ping</td><td><code>GET https://royal-ruby-x402.fly.dev/api/ping</code></td><td>$0.001</td></tr>
+<tr><td>royal-ruby/law-lookup</td><td><code>POST https://royal-ruby-x402.fly.dev/api/law-lookup</code></td><td>$0.005</td></tr>
+<tr><td>contract-eye/analyze-contract</td><td><code>POST https://contract-eye-x402.fly.dev/api/analyze-contract</code></td><td>$0.005</td></tr>
+<tr><td>nft-alpha/nft-signal</td><td><code>POST https://nft-alpha-x402.fly.dev/api/nft-signal</code></td><td>$0.005</td></tr>
+<tr><td>escrow/create</td><td><code>POST https://escrow-x402.fly.dev/api/escrow/create</code></td><td>$0.005</td></tr>
+<tr><td>nanobanana/generate-image</td><td><code>POST https://nanobanana-x402.fly.dev/api/generate-image</code></td><td>$0.01</td></tr>
+<tr><td>dispatch/dispatch</td><td><code>POST https://dispatch-x402.fly.dev/dispatch</code></td><td>$0.01</td></tr>
+<tr><td>dispute-forge/dispute-pack</td><td><code>POST https://dispute-forge-x402.fly.dev/api/dispute-pack</code></td><td>$0.01</td></tr>
+<tr><td>tiffany-creative/generate</td><td><code>POST https://tiffany-creative.fly.dev/api/generate</code></td><td>$0.01</td></tr>
+<tr><td>power-pack/score-email</td><td><code>POST https://power-pack-x402.fly.dev/api/score-email</code></td><td>$0.01</td></tr>
+<tr><td>vault-pro/scaffold-project</td><td><code>POST https://vault-pro-x402.fly.dev/api/scaffold-project</code></td><td>$0.05</td></tr>
+<tr><td>tradingagents/analyze-ticker <em>(synthetic)</em></td><td><code>POST https://tradingagents-x402.fly.dev/api/analyze-ticker</code></td><td>$0.05</td></tr>
+<tr><td>dispute-forge-worker/dispute-pack</td><td><code>POST https://dispute-forge-worker.raen.workers.dev/api/dispute-pack</code></td><td>$0.10</td></tr>
+<tr><td>briefsnap/summarize</td><td><code>POST https://briefsnap-x402.fly.dev/api/summarize</code></td><td>$1.00</td></tr>
+<tr><td>sentry-forge/dispute-pack</td><td><code>POST https://sentry-forge-x402.fly.dev/api/dispute-pack</code></td><td>$5.00</td></tr>
+<tr><td>royal-ruby/cold-start-kit</td><td><code>POST https://royal-ruby-x402.fly.dev/api/cold-start-kit</code></td><td>$5.00</td></tr>
+</table>
+<p>Machine index: <a href="https://bshelby88.github.io/raen-agent-directory/llms.txt">llms.txt</a> · Catalog: <a href="https://settlement-collector.fly.dev/clearing/catalog.json">clearing/catalog.json</a> · Cookbook: <a href="https://github.com/bshelby88/x402-cookbook">github.com/bshelby88/x402-cookbook</a></p>
+</section>
+</body>
+</html>

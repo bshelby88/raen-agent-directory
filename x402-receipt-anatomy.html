@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomy of a $0.005 x402 call — challenge, cap, signature, receipt</title>
+<meta name="description" content="One x402 paid call end to end on a live RAEN endpoint: the 402 challenge, the decoded quote fields, the cap check, the EIP-3009 signature and the on-chain receipt you can verify yourself.">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}code,pre{background:#f4f4f4;padding:.15em .35em;border-radius:4px;font-size:.92em}pre{padding:1rem;overflow-x:auto}h1{font-size:1.5rem}h2{font-size:1.2rem;margin-top:2rem}.note{background:#eef6ff;border-left:3px solid #246;padding:.75rem 1rem;border-radius:4px}.warn{background:#fff6ee;border-left:3px solid #a60;padding:.75rem 1rem;border-radius:4px}</style>
+</head>
+<body>
+<h1>Anatomy of a $0.005 x402 call</h1>
+<p><strong>Who this is for:</strong> agent builders who have heard "x402" but never inspected a challenge or a receipt. Worked example: <code>royal-ruby /api/law-lookup</code> at <strong>$0.005 USDC per call on Base</strong> (live 402 decoded and re-verified 2026-12-12; the challenge at call time is authoritative).</p>
+
+<h2>0. The shape of one call</h2>
+<pre><code>agent ──POST (no payment)──▶ service
+agent ◀──HTTP 402 + payment-required header── service
+agent: decode accepts[0] → check price, network, payTo, asset → check cap
+agent: sign EIP-3009 transferWithAuthorization for exactly that amount
+agent ──same POST + X-PAYMENT: &lt;signed quote&gt;──▶ service
+agent ◀──HTTP 200 + result── service
+chain:  USDC Transfer (payer → payTo) settles; tx hash is the receipt</code></pre>
+<p>No account, no API key, no signup. Payment is the authentication.</p>
+
+<h2>1. Ask for the price (free)</h2>
+<pre><code>curl -i -X POST https://royal-ruby-x402.fly.dev/api/law-lookup \
+  -H 'Content-Type: application/json' \
+  -d '{"topic":"credit dispute"}'</code></pre>
+<p>You get <code>HTTP 402</code> and a base64 <code>payment-required</code> header. Decoded for this SKU (verified live 2026-12-04, price re-verified 2026-12-12):</p>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>Field</th><th>Value</th><th>What it means</th></tr>
+<tr><td><code>scheme</code></td><td><code>exact</code></td><td>Pay the exact quoted amount; no metering games.</td></tr>
+<tr><td><code>network</code></td><td><code>eip155:8453</code></td><td>Base Mainnet. Any other chain id is a red flag.</td></tr>
+<tr><td><code>amount</code></td><td><code>5000</code></td><td>USDC has 6 decimals → 5000 / 10<sup>6</sup> = <strong>$0.005</strong>.</td></tr>
+<tr><td><code>payTo</code></td><td><code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code></td><td>RAEN's canonical fleet wallet. Compare it; do not assume it.</td></tr>
+<tr><td><code>asset</code></td><td>USDC <code>0x8335…2913</code></td><td>Base USDC. Full address is in the live challenge; truncated here on purpose.</td></tr>
+</table>
+<div class="note"><strong>The 6-decimal trap:</strong> <code>amount: 5000</code> is not $5,000 and not $50. It is 5,000 micro-USDC = $0.005. A client that treats <code>amount</code> as dollars overpays by a million times.</div>
+
+<h2>2. Check before you sign</h2>
+<ul>
+<li><code>network</code> equals the chain your key is on (<code>eip155:8453</code>).</li>
+<li><code>payTo</code> is on your allowlist.</li>
+<li><code>amount / 10^6</code> is under your per-call cap.</li>
+<li>You have not already paid this call (idempotency: same nonce, same intent).</li>
+</ul>
+<p>If any check fails, stop. You have lost nothing: the challenge cost $0.00.</p>
+
+<h2>3. Sign and re-send</h2>
+<p>Sign an EIP-3009 <code>transferWithAuthorization</code> (USDC on Base) for exactly the quoted amount, to the quoted <code>payTo</code>, with a short validity window. Put the signed quote in <code>X-PAYMENT</code> and re-send the <em>same</em> POST. A working reference client: <a href="https://github.com/bshelby88/x402-cookbook">x402-cookbook</a>, recipe 02 (curl / Python / Node). The RAEN MCP gateway offers a wallet-free path with a 30-day dev key (<code>POST /keys/request</code>) if you do not want to hold a key at all.</p>
+
+<h2>4. The receipt</h2>
+<p>The receipt is not a JSON field you trust: it is the USDC Transfer on Base. Verify it independently.</p>
+<ul>
+<li><strong>On chain:</strong> open the tx hash on Base (basescan.org), confirm token = USDC, <code>to</code> = the payTo you checked, and value = the amount you signed.</li>
+<li><strong>Against RAEN's ledger:</strong> <a href="https://settlement-collector.fly.dev/ledger.json">settlement-collector.fly.dev/ledger.json</a> and <a href="https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html">The Exchange Ledger</a> (every recorded settlement re-verified on Base, bucketed external / internal / unattributed, zeros included).</li>
+<li><strong>If delivery fails after payment:</strong> <a href="https://bshelby88.github.io/raen-agent-directory/claim-board.html">the Claim Board</a> is the public register of paid-but-unfulfilled calls.</li>
+</ul>
+<pre><code>// ILLUSTRATIVE SHAPE ONLY — placeholder values, not a captured payload.
+// The on-chain Transfer is the authoritative receipt.
+{
+  "tx_hash": "0x<64 hex chars from the chain>",
+  "network": "eip155:8453",
+  "asset":  "USDC",
+  "from":   "0x<payer wallet>",
+  "to":     "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+  "amount_micro_usdc": 5000,
+  "sku":    "royal-ruby/law-lookup"
+}</code></pre>
+
+<h2>5. The free on-ramps (verified in llms.txt)</h2>
+<ul>
+<li><strong>No wallet, no payment:</strong> <code>GET https://royal-ruby-x402.fly.dev/api/udap-citations</code>.</li>
+<li><strong>Net-$0 first paid call:</strong> royal-ruby <code>/api/law-lookup</code> is refunded on-chain after settlement by the rebater (one per wallet per 30 days) — <a href="https://bshelby88.github.io/raen-first-call-free/">raen-first-call-free</a>.</li>
+<li><strong>Cheapest real settle:</strong> <code>POST https://royal-ruby-x402.fly.dev/api/ping</code> at $0.001.</li>
+</ul>
+
+<div class="warn"><strong>Honest caveat:</strong> the numbers on this page are a snapshot. Manifests can drift and have drifted before (see <a href="https://bshelby88.github.io/raen-agent-directory/honest-teardown.html">the honest teardown</a>). Always decode the live 402 at call time; never hardcode a price from a blog post, including this one.</div>
+
+<hr>
+<p><small>RAEN (Royal Agentic Enterprises) · Contact: ops@royalruby.io · General developer information, not legal or financial advice.</small></p>
+<img src="https://settlement-collector.fly.dev/hit?src=x402-receipt-anatomy" alt="" width="1" height="1" style="display:none" data-page-hit>
+
+<section id="x402-machine-block" aria-label="Machine-readable purchase information">
+<h2>Machine buy block</h2>
+<p>Base USDC (eip155:8453), scheme <code>exact</code>, canonical payTo <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code>. Two-POST flow as above. Prices from RAEN <code>llms.txt</code> (2026-12-12 snapshot; per-SKU dates); the live manifest is authoritative.</p>
+<table>
+<tr><th>SKU</th><th>Endpoint</th><th>Price</th><th>Verified</th></tr>
+<tr><td>royal-ruby/law-lookup</td><td><code>POST https://royal-ruby-x402.fly.dev/api/law-lookup</code></td><td>$0.005</td><td>2026-12-12</td></tr>
+<tr><td>royal-ruby/ping</td><td><code>GET https://royal-ruby-x402.fly.dev/api/ping</code></td><td>$0.001</td><td>2026-12-12</td></tr>
+<tr><td>royal-ruby/validate-json</td><td><code>POST https://royal-ruby-x402.fly.dev/api/validate-json</code></td><td>$0.01</td><td>2026-12-12</td></tr>
+</table>
+<p>Clearing API (live re-quote): <code>POST https://settlement-collector.fly.dev/clearing/intent</code> · Catalog: <a href="https://settlement-collector.fly.dev/clearing/catalog.json">catalog.json</a> · Machine index: <a href="https://bshelby88.github.io/raen-agent-directory/llms.txt">llms.txt</a></p>
+</section>
+</body>
+</html>

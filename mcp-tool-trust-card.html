@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP tool trust card — five checks before your agent connects</title>
+<meta name="description" content="A five-question trust card for MCP tools in a permissionless registry: publisher, manifest, price disclosure, spend behavior, and what the tool does not guarantee. Worked example: the RAEN MCP gateway.">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}code,pre{background:#f4f4f4;padding:.15em .35em;border-radius:4px;font-size:.92em}pre{padding:1rem;overflow-x:auto}h1{font-size:1.5rem}h2{font-size:1.2rem;margin-top:2rem}.note{background:#eef6ff;border-left:3px solid #246;padding:.75rem 1rem;border-radius:4px}.warn{background:#fff6ee;border-left:3px solid #a60;padding:.75rem 1rem;border-radius:4px}</style>
+</head>
+<body>
+<h1>MCP tool trust card — five checks before your agent connects</h1>
+<p><strong>Who this is for:</strong> people running agents that discover tools over MCP. Tool discovery is open; that is a feature and a risk. The registry is a phone book, not a safety inspection.</p>
+<p><strong>Rule:</strong> surface candidates for human review; do not auto-install them. A tool that was worth finding overnight is worth five minutes before it gets your agent's wallet.</p>
+
+<h2>The five questions</h2>
+<ol>
+<li><strong>Who published it?</strong> Named operator, reachable contact, public repo or site. Anonymous publisher = default no.</li>
+<li><strong>What exactly is registered?</strong> A manifest hash and an access predicate (ERC-8257-style), not vibes. Read the manifest, not the marketplace blurb.</li>
+<li><strong>Is the price disclosed before the call?</strong> A paid tool should return a standards-compliant HTTP 402 challenge with <code>amount</code>, <code>network</code>, <code>payTo</code> and <code>asset</code> decodable <em>before</em> payment. A tool that charges without a pre-payment quote is unusable.</li>
+<li><strong>What does discovery cost?</strong> <code>tools/list</code> should be free to read; only <code>tools/call</code> should demand payment. Verify that, not the marketing.</li>
+<li><strong>What does it NOT guarantee?</strong> Registry presence ≠ safety review. A 402 = price disclosure, not quality. A listed tool can still be wrong, down, or overpriced.</li>
+</ol>
+
+<h2>Worked example: the RAEN MCP gateway</h2>
+<p>Not a recommendation to buy; a worked card with verifiable facts so you can see what a filled-in card looks like.</p>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>Check</th><th>Verified answer (2026-12-12)</th></tr>
+<tr><td>Publisher</td><td>RAEN / bshelby88 (Royal Agentic Enterprises). Contact: ops@royalruby.io. Listed on the MCP Registry as <code>io.github.bshelby88/raen-mcp</code>.</td></tr>
+<tr><td>Endpoint + registered artifact</td><td><code>https://raen-mcp-gateway.fly.dev/mcp</code>. An ERC-8257-format tool manifest is live for one RAEN tool: <a href="https://royal-ruby-x402.fly.dev/.well-known/ai-tool/raen-law-lookup.json">royal-ruby …/.well-known/ai-tool/raen-law-lookup.json</a>.</td></tr>
+<tr><td>Registry status</td><td><strong>Not registered in OpenSea's tool registry.</strong> A search for "raen" returned 0 results (onchain and x402 Bazaar) on 2026-12-12. The manifest exists; the registry entry does not.</td></tr>
+<tr><td>Price disclosure</td><td><code>tools/list</code> is open. <code>tools/call</code> returns a live 402. Per-tool prices decoded 2026-12-04: <code>raen_law_lookup</code> $0.005 · <code>raen_ticker_analysis</code> $0.001 · <code>raen_dispute_letter</code> $0.01 · <code>raen_image_generate</code> $0.01 · <code>raen_contract_analysis</code> $0.005. Scheme exact, eip155:8453, canonical payTo.</td></tr>
+<tr><td>Not guaranteed</td><td>Output quality beyond what you test; uptime; that the registry ever lists it; that the synthetic market payloads are real market data (the trading tools disclose synthetic payloads in their manifests).</td></tr>
+</table>
+<div class="note"><strong>Free path:</strong> a 30-day MCP gateway dev key is available via <code>POST https://raen-mcp-gateway.fly.dev/keys/request</code> (no wallet needed). Terms: <a href="https://raen-mcp-gateway.fly.dev/terms.json">terms.json</a> · human handoff: <a href="https://raen-mcp-gateway.fly.dev/human.json">human.json</a>.</div>
+
+<h2>Copy-paste trust card template</h2>
+<pre><code># MCP trust card: &lt;tool name&gt;
+- Publisher:            &lt;name / org / contact&gt;
+- Endpoint:             &lt;https://...&gt;
+- Registered artifact:  &lt;manifest URL or registry id&gt;
+- Registry status:      &lt;listed / not listed / unclaimed&gt;  checked &lt;date&gt;
+- Discovery cost:       tools/list = &lt;free / paid&gt;
+- Call price (decoded): &lt;tool → $x.xx&gt;  from &lt;live 402 on date&gt;
+- Network / payTo:      &lt;eip155:8453 / 0x...&gt;
+- Spend guardrails:     &lt;per-call cap / daily cap / allowlist&gt;
+- Known caveats:        &lt;synthetic data, degraded mode, uptime...&gt;
+- Verdict:              &lt;use / watch / reject&gt;  by &lt;reviewer&gt; &lt;date&gt;</code></pre>
+
+<h2>Red flags</h2>
+<ul>
+<li>A price on a listing page that does not match the 402 at call time (or no 402 at all).</li>
+<li>Payment requested to a <code>payTo</code> that differs from the one in the published manifest.</li>
+<li><code>tools/list</code> itself demanding payment.</li>
+<li>No contact, no repo, no way to file a failed-delivery claim.</li>
+<li>"Registered" used as a synonym for "safe".</li>
+</ul>
+
+<hr>
+<p><small>RAEN (Royal Agentic Enterprises) · Contact: ops@royalruby.io · General developer information, not legal or financial advice.</small></p>
+<img src="https://settlement-collector.fly.dev/hit?src=mcp-tool-trust-card" alt="" width="1" height="1" style="display:none" data-page-hit>
+
+<section id="x402-machine-block" aria-label="Machine-readable purchase information">
+<h2>Machine buy block — RAEN MCP gateway (Base USDC, eip155:8453, scheme exact)</h2>
+<p>MCP endpoint: <code>https://raen-mcp-gateway.fly.dev/mcp</code>. <code>tools/list</code> open; <code>tools/call</code> returns a live 402. Per-tool prices decoded 2026-12-04; the live challenge is authoritative. Canonical payTo <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code>.</p>
+<table>
+<tr><th>Tool</th><th>Price</th><th>Verified</th></tr>
+<tr><td><code>raen_law_lookup</code></td><td>$0.005</td><td>2026-12-04</td></tr>
+<tr><td><code>raen_ticker_analysis</code> <em>(synthetic market payload disclosed)</em></td><td>$0.001</td><td>2026-12-04</td></tr>
+<tr><td><code>raen_dispute_letter</code></td><td>$0.01</td><td>2026-12-04</td></tr>
+<tr><td><code>raen_image_generate</code></td><td>$0.01</td><td>2026-12-04</td></tr>
+<tr><td><code>raen_contract_analysis</code></td><td>$0.005</td><td>2026-12-04</td></tr>
+</table>
+<p>Free 30-day dev key: <code>POST https://raen-mcp-gateway.fly.dev/keys/request</code> · Terms: <a href="https://raen-mcp-gateway.fly.dev/terms.json">terms.json</a> · Machine index: <a href="https://bshelby88.github.io/raen-agent-directory/llms.txt">llms.txt</a></p>
+</section>
+</body>
+</html>
