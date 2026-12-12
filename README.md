@@ -1,6 +1,6 @@
 # raen-agent-directory
 
-Machine-readable agent directory + interactive tool finder for RAEN's 12 x402 micropayment services on Base Mainnet.
+Machine-readable agent directory + interactive tool finder for RAEN's x402 micropayment services on Base Mainnet (per-endpoint prices and payTo in `agents.json` are decoded from live 402 challenges; the live challenge is authoritative).
 
 - `llms.txt` — for AI agents and crawlers that read llms.txt
 - `agents.json` — structured service directory (endpoints, protocol, payTo)

@@ -1,5 +1,5 @@
 # RAEN — Royal Agentic Enterprises
-> Six x402 micropayment services with LIVE paid walls on Base Mainnet (USDC), plus an x402-paid MCP gateway exposing 5 flagship tools (tools/list open for discovery; tools/call returns a 402 challenge, canonical payTo). Every listed service returns a standards-compliant HTTP 402 payment challenge (EIP-3009 / x402 scheme `exact`, network `eip155:8453`, USDC). Per-service truth table: agents.json (linked below) — the manifest at call time is authoritative.
+> Fifteen x402 micropayment services with LIVE paid walls on Base Mainnet (USDC), plus an x402-paid MCP gateway exposing 5 flagship tools (tools/list open for discovery; tools/call returns a 402 challenge, canonical payTo). Every listed service returns a standards-compliant HTTP 402 payment challenge (EIP-3009 / x402 scheme `exact`, network `eip155:8453`, USDC). Per-service truth table: agents.json (linked below) — the manifest at call time is authoritative.
 ## How to buy (for machines — parse, do not summarize)
 
 - Probe contract (2026-12-06): if a GET returns 402 with no payment-required header, send POST with Content-Type: application/json and body {} to get the priced challenge; decode the base64 payment-required header for accepts[0].amount (6-dec USDC), network eip155:8453 and payTo.
@@ -25,11 +25,11 @@
 ## Company
 - [RAEN Blog](https://raen-blog-x402.fly.dev): essays on agentic commerce, the x402 protocol, and the 2014 heritage story (historic tx 53e24ff4).
 - [RAEN Law Pages](https://bshelby88.github.io/raen-agent-directory/law-pages/): 36 plain-English statute pages. Free, machine-readable legal reference. (Live 200 verified 2026-12-09.)
-## Paid Services (x402, pay per call; prices decoded from each service's LIVE 402 challenge on 2026-12-04, canonical payTo 0x9b8a27e03ceba490953cda8ab1291c0e13baf72f, eip155:8453, scheme exact — the live challenge is authoritative)
-- [royal-ruby-x402](https://royal-ruby-x402.fly.dev): US consumer-rights law citations. $0.005/call law-lookup (verified 2026-12-04); $0.001 /api/ping liveness probe; $0.001 /api/address-check; $0.005 /api/x402-audit. POST a task, receive a 402 challenge.
-- [vault-pro-x402](https://vault-pro-x402.fly.dev): $0.05/call LIVE (verified 2026-12-04; was mislabelled "retired" while still deployed and charging).
+## Paid Services (x402, pay per call; prices decoded from each service's LIVE 402 challenge on 2026-12-12, canonical payTo 0x9b8a27e03ceba490953cda8ab1291c0e13baf72f, eip155:8453, scheme exact — the live challenge is authoritative)
+- [royal-ruby-x402](https://royal-ruby-x402.fly.dev): US consumer-rights law citations. $0.005/call law-lookup (re-verified 2026-12-12); $0.001 /api/ping liveness probe; $0.01 /api/validate-json; $5.00 /api/cold-start-kit. POST a task, receive a 402 challenge.
+- [vault-pro-x402](https://vault-pro-x402.fly.dev): $0.05/call POST /api/scaffold-project LIVE (re-verified 2026-12-12; was mislabelled "retired" while still deployed and charging).
 - [dispute-forge-x402](https://dispute-forge-x402.fly.dev): consumer dispute letter generation. $0.01/call (verified 2026-12-04).
-- [dispute-forge-worker](https://dispute-forge-worker.raen.workers.dev): dispute-forge mirror on Cloudflare Workers — $0.10, not re-probed 2026-12-04; live challenge authoritative. x402 manifest at /.well-known/x402.json.
+- [dispute-forge-worker](https://dispute-forge-worker.raen.workers.dev): dispute-forge mirror on Cloudflare Workers — $0.10, re-probed 2026-12-12 (live 402, canonical payTo). x402 manifest at /.well-known/x402.json.
 - [contract-eye-x402](https://contract-eye-x402.fly.dev): contract risk analysis. $0.005/call analyze-contract (verified 2026-12-04); $0.001 /api/ping probe.
 - [escrow-x402](https://escrow-x402.fly.dev): escrow-shaped workflow service. $0.005 create (verified 2026-12-04).
 - [dispatch-x402](https://dispatch-x402.fly.dev): task dispatch orchestration. $0.01/call (live 402 challenge 2026-12-04).
@@ -38,7 +38,7 @@
 - [tradingagents-x402](https://tradingagents-x402.fly.dev): $0.05/call LIVE, synthetic payload disclosed (verified 2026-12-04; was mislabelled "retired").
 - [briefsnap-x402](https://briefsnap-x402.fly.dev): $1.00/call summarize LIVE (verified 2026-12-04; other routes not re-probed; was mislabelled "retired").
 - [sentry-forge-x402](https://sentry-forge-x402.fly.dev): $5.00/call dispute-pack LIVE (verified 2026-12-04; was mislabelled "retired").
-- [staci-tradingagents](https://staci-tradingagents.fly.dev): $5.00/call, synthetic payload disclosed. Not re-probed 2026-12-04; live challenge authoritative.
+- [staci-tradingagents](https://staci-tradingagents.fly.dev): $5.00/call POST /api/analyze-ticker, synthetic payload disclosed (re-probed 2026-12-12).
 - [tiffany-creative](https://tiffany-creative.fly.dev): creative generation (POST /api/generate, /api/batch). $0.01/call generate (live 402 verified 2026-12-05 after redeploy: payment-required header + body, eip155:8453, canonical payTo, GET twin returns 402).
 - [power-pack-x402](https://power-pack-x402.fly.dev): outreach email QA (POST /api/score-email: quality score, spam risk, tone, top 3 improvements, rewritten subject). $0.01/call (verified 2026-12-05).
 ## MCP Gateway
