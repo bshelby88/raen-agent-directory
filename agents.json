@@ -238,5 +238,6 @@
       "tradingagents /api/analyze-arbitrage": 0.05,
       "staci-tradingagents /api/analyze-ticker": 5.0
     }
-  }
+  },
+  "ai_tools": "https://bshelby88.github.io/raen-agent-directory/ai-tools.json"
 }

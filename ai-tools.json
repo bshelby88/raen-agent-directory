@@ -1,0 +1,518 @@
+{
+  "name": "RAEN AI tool index (ERC-8257)",
+  "operator": "RAEN - Royal Agentic Enterprises",
+  "generated_at": "2026-12-12T22:37:11Z",
+  "source": "https://github.com/bshelby88/raen-agent-directory",
+  "what_this_is": "Every RAEN paid x402 endpoint that also publishes an ERC-8257 AI-tool manifest at /.well-known/ai-tool/<slug>.json on the SAME origin as the paid endpoint. Each entry is discoverable by agents that read manifests; each endpoint returns an HTTP 402 x402 challenge (USDC on Base) when called unpaid.",
+  "network": "eip155:8453 (Base mainnet)",
+  "settlement_token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (USDC)",
+  "pay_to": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+  "discovery": {
+    "manifest_pattern": "https://<service-host>/.well-known/ai-tool/<slug>.json",
+    "opensea_tool_search": "OpenSea MCP search_tools(creator='0x9b8a27e03ceba490953cda8ab1291c0e13baf72f') or REST GET https://api.opensea.io/api/v2/tools/search?creator=0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "registry": "ToolRegistry v0.2 0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1 on Base (onchain registration is owner-gated)",
+    "how_to_pay": "POST to the endpoint; decode the base64 payment-required header (accepts[0]); sign an EIP-3009 transferWithAuthorization for USDC on Base; resend the same request with the signed quote in X-PAYMENT (v1) or PAYMENT-SIGNATURE (v2).",
+    "catalog": "https://settlement-collector.fly.dev/clearing/catalog.json"
+  },
+  "count": 17,
+  "tools": [
+    {
+      "slug": "law-lookup",
+      "name": "raen-law-lookup",
+      "description": "US consumer-rights law citations. POST JSON {topic, state?, scope?} and receive statute citations with exact references for FCRA/FDCPA/TILA/UDAP matters. General legal information, not legal advice.",
+      "service": "royal-ruby-x402.fly.dev",
+      "endpoint": "https://royal-ruby-x402.fly.dev/api/law-lookup",
+      "manifest": "https://royal-ruby-x402.fly.dev/.well-known/ai-tool/law-lookup.json",
+      "manifest_hash": "0x71c6e270c9459c87ef3c22eb95a09c4aea0fc4bf1cf55dd6454375710fc3c424",
+      "price_usd": 0.005,
+      "price_atoms": "5000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "legal",
+        "citations",
+        "consumer-rights"
+      ],
+      "inputs_required": [
+        "topic"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://royal-ruby-x402.fly.dev/.well-known/ai-tool/law-lookup.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://royal-ruby-x402.fly.dev/.well-known/ai-tool/law-lookup.json"
+    },
+    {
+      "slug": "x402-audit",
+      "name": "raen-x402-audit",
+      "description": "Audits an x402 route or manifest. GET ?url=<https URL> fetches the live unpaid 402 challenge and validates x402Version, CAIP-2 network, atomic amount, payTo/asset checksums, canonical USDC asset, EIP-712 domain and bazaar metadata. Returns PASS/PASS_WITH_WARNINGS/FAIL with coded issues. Never pays.",
+      "service": "royal-ruby-x402.fly.dev",
+      "endpoint": "https://royal-ruby-x402.fly.dev/api/x402-audit",
+      "manifest": "https://royal-ruby-x402.fly.dev/.well-known/ai-tool/x402-audit.json",
+      "manifest_hash": "0xeb539af972f81da785c1a66975df7c88b2572889f6d6a68e3ae0b64a544319f0",
+      "price_usd": 0.005,
+      "price_atoms": "5000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "security",
+        "x402",
+        "audit"
+      ],
+      "inputs_required": [
+        "url"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://royal-ruby-x402.fly.dev/.well-known/ai-tool/x402-audit.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://royal-ruby-x402.fly.dev/.well-known/ai-tool/x402-audit.json"
+    },
+    {
+      "slug": "analyze-contract",
+      "name": "raen-contract-analysis",
+      "description": "Contract risk analysis. POST {text, focus?} (50-50000 chars) returns a risk score, flagged clauses with severity and explanation, suggested modifications, and a safe-clause summary. Informational only, not legal advice.",
+      "service": "contract-eye-x402.fly.dev",
+      "endpoint": "https://contract-eye-x402.fly.dev/api/analyze-contract",
+      "manifest": "https://contract-eye-x402.fly.dev/.well-known/ai-tool/analyze-contract.json",
+      "manifest_hash": "0xfa453a99089df05f9cb54c53d25379d183cb11885cb451a2b40f032d835c7183",
+      "price_usd": 0.005,
+      "price_atoms": "5000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "legal",
+        "contracts",
+        "security"
+      ],
+      "inputs_required": [
+        "text"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://contract-eye-x402.fly.dev/.well-known/ai-tool/analyze-contract.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://contract-eye-x402.fly.dev/.well-known/ai-tool/analyze-contract.json"
+    },
+    {
+      "slug": "dispute-pack",
+      "name": "raen-dispute-letter",
+      "description": "FCRA-compliant consumer-debt dispute letter plus a unique signed SVG certificate of dispute. POST {creditor, reason} returns letter_body, cert_svg, timestamp and signature in one paid call. Self-service document preparation, not legal advice.",
+      "service": "dispute-forge-x402.fly.dev",
+      "endpoint": "https://dispute-forge-x402.fly.dev/api/dispute-pack",
+      "manifest": "https://dispute-forge-x402.fly.dev/.well-known/ai-tool/dispute-pack.json",
+      "manifest_hash": "0x0dc0ea7a75acac75cb5b60837d22913fffbc4dd71ce2270c65217440791b7a03",
+      "price_usd": 0.01,
+      "price_atoms": "10000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "legal",
+        "dispute",
+        "consumer-rights"
+      ],
+      "inputs_required": [
+        "creditor",
+        "reason"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://dispute-forge-x402.fly.dev/.well-known/ai-tool/dispute-pack.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://dispute-forge-x402.fly.dev/.well-known/ai-tool/dispute-pack.json"
+    },
+    {
+      "slug": "ship-check",
+      "name": "raen-ship-check",
+      "description": "Validates one x402 endpoint before you ship or buy from it. POST {url, expect?, probe?} runs staged checks (402 challenge, manifest, settlements probe) and returns a SHIP or FIX verdict with itemized findings and a free receipt readback URL.",
+      "service": "shipgate402.fly.dev",
+      "endpoint": "https://shipgate402.fly.dev/v1/ship-check",
+      "manifest": "https://shipgate402.fly.dev/.well-known/ai-tool/ship-check.json",
+      "manifest_hash": "0xfdb03fda2dba198540c58f92caca6e7a9f672c5311c52dd75d558153c5c13c02",
+      "price_usd": 0.005,
+      "price_atoms": "5000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "x402",
+        "verification",
+        "security"
+      ],
+      "inputs_required": [
+        "url"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://shipgate402.fly.dev/.well-known/ai-tool/ship-check.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://shipgate402.fly.dev/.well-known/ai-tool/ship-check.json"
+    },
+    {
+      "slug": "ship-check-batch",
+      "name": "raen-ship-check-batch",
+      "description": "Validates up to 25 x402 endpoints in one call. POST {urls, expect?, probe?} returns a per-target SHIP or FIX verdict with findings and one receipt readback URL. Cheaper per endpoint than single ship-check.",
+      "service": "shipgate402.fly.dev",
+      "endpoint": "https://shipgate402.fly.dev/v1/ship-check/batch",
+      "manifest": "https://shipgate402.fly.dev/.well-known/ai-tool/ship-check-batch.json",
+      "manifest_hash": "0x8e9be79edfaae35d29030a50e9d1c85cc171ad233124eca6ed2da25fc1ddce9f",
+      "price_usd": 0.002,
+      "price_atoms": "2000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "x402",
+        "verification",
+        "security"
+      ],
+      "inputs_required": [
+        "urls"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://shipgate402.fly.dev/.well-known/ai-tool/ship-check-batch.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://shipgate402.fly.dev/.well-known/ai-tool/ship-check-batch.json"
+    },
+    {
+      "slug": "summarize",
+      "name": "raen-briefsnap-summarize",
+      "description": "Summarize a document or text. POST {text, format?} returns the summary as JSON (bullets, paragraph, or executive format).",
+      "service": "briefsnap-x402.fly.dev",
+      "endpoint": "https://briefsnap-x402.fly.dev/api/summarize",
+      "manifest": "https://briefsnap-x402.fly.dev/.well-known/ai-tool/summarize.json",
+      "manifest_hash": "0xd32e64181cc402dfbdc760096bdbc3d924635bd584b7f51c46d3a4cef5f7593a",
+      "price_usd": 1.0,
+      "price_atoms": "1000000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "summarization",
+        "documents"
+      ],
+      "inputs_required": [
+        "text"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://briefsnap-x402.fly.dev/.well-known/ai-tool/summarize.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://briefsnap-x402.fly.dev/.well-known/ai-tool/summarize.json"
+    },
+    {
+      "slug": "extract-actions",
+      "name": "raen-briefsnap-extract-actions",
+      "description": "Extract action items, decisions and deadlines from meeting notes or text. POST {text} returns a structured list as JSON.",
+      "service": "briefsnap-x402.fly.dev",
+      "endpoint": "https://briefsnap-x402.fly.dev/api/extract-actions",
+      "manifest": "https://briefsnap-x402.fly.dev/.well-known/ai-tool/extract-actions.json",
+      "manifest_hash": "0x27d4d830120e4ef6e83dde2fc364b8110086c15496296fc0c62dac7dc9490d23",
+      "price_usd": 1.5,
+      "price_atoms": "1500000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "meetings",
+        "extraction"
+      ],
+      "inputs_required": [
+        "text"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://briefsnap-x402.fly.dev/.well-known/ai-tool/extract-actions.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://briefsnap-x402.fly.dev/.well-known/ai-tool/extract-actions.json"
+    },
+    {
+      "slug": "eli5",
+      "name": "raen-briefsnap-eli5",
+      "description": "Explain complex text in plain English (ELI5). POST {text} returns the simplified version as JSON.",
+      "service": "briefsnap-x402.fly.dev",
+      "endpoint": "https://briefsnap-x402.fly.dev/api/eli5",
+      "manifest": "https://briefsnap-x402.fly.dev/.well-known/ai-tool/eli5.json",
+      "manifest_hash": "0xc850f6fc45774d2b5b52ae1b7fe685a0b818afd0379a468564f5e3b898d79a47",
+      "price_usd": 1.0,
+      "price_atoms": "1000000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "explanation"
+      ],
+      "inputs_required": [
+        "text"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://briefsnap-x402.fly.dev/.well-known/ai-tool/eli5.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://briefsnap-x402.fly.dev/.well-known/ai-tool/eli5.json"
+    },
+    {
+      "slug": "compare-docs",
+      "name": "raen-briefsnap-compare-docs",
+      "description": "Compare two documents side by side. POST {doc_a, doc_b} returns structured differences as JSON.",
+      "service": "briefsnap-x402.fly.dev",
+      "endpoint": "https://briefsnap-x402.fly.dev/api/compare-docs",
+      "manifest": "https://briefsnap-x402.fly.dev/.well-known/ai-tool/compare-docs.json",
+      "manifest_hash": "0x1f68a1f1cf556e4e9e92b19e88fa8b8ac1caf8e7bda5aaa90f7cc102fb73b8d2",
+      "price_usd": 3.0,
+      "price_atoms": "3000000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "documents",
+        "comparison"
+      ],
+      "inputs_required": [
+        "doc_a",
+        "doc_b"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://briefsnap-x402.fly.dev/.well-known/ai-tool/compare-docs.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://briefsnap-x402.fly.dev/.well-known/ai-tool/compare-docs.json"
+    },
+    {
+      "slug": "dispute-pack",
+      "name": "raen-sentry-forge-dispute-pack",
+      "description": "Turn a third-party debt-collection notice into an 8-file review-ready validation and complaint pack. GET returns markdown docs (collector letter, CFPB drafts, bureau outlines, checklists) as JSON. General information, not legal advice.",
+      "service": "sentry-forge-x402.fly.dev",
+      "endpoint": "https://sentry-forge-x402.fly.dev/api/dispute-pack",
+      "manifest": "https://sentry-forge-x402.fly.dev/.well-known/ai-tool/dispute-pack.json",
+      "manifest_hash": "0x8599fe4d42c9a72354da5af2faf164affda2d0a8bb836dfac39f79fb17d51205",
+      "price_usd": 5.0,
+      "price_atoms": "5000000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "legal",
+        "disputes",
+        "consumer-rights"
+      ],
+      "inputs_required": [],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://sentry-forge-x402.fly.dev/.well-known/ai-tool/dispute-pack.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://sentry-forge-x402.fly.dev/.well-known/ai-tool/dispute-pack.json"
+    },
+    {
+      "slug": "score-email",
+      "name": "raen-power-pack-score-email",
+      "description": "Score an outreach email: subject/body quality, predicted open rate, spam risk, tone, length, personalization, CTA clarity; returns top 3 improvements and a rewritten subject line.",
+      "service": "power-pack-x402.fly.dev",
+      "endpoint": "https://power-pack-x402.fly.dev/api/score-email",
+      "manifest": "https://power-pack-x402.fly.dev/.well-known/ai-tool/score-email.json",
+      "manifest_hash": "0x9ab5d87cfba09971e2a4700942ca69e5446c10ee5bb2b179691aa8ae64666f27",
+      "price_usd": 0.01,
+      "price_atoms": "10000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "email",
+        "marketing"
+      ],
+      "inputs_required": [
+        "subject",
+        "body"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://power-pack-x402.fly.dev/.well-known/ai-tool/score-email.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://power-pack-x402.fly.dev/.well-known/ai-tool/score-email.json"
+    },
+    {
+      "slug": "analyze-arbitrage",
+      "name": "raen-tradingagents-arbitrage",
+      "description": "Synthetic BlockRun arbitrage-consensus demo for a ticker. POST {ticker}. Synthetic degraded payload; no live market data; not financial advice.",
+      "service": "tradingagents-x402.fly.dev",
+      "endpoint": "https://tradingagents-x402.fly.dev/api/analyze-arbitrage",
+      "manifest": "https://tradingagents-x402.fly.dev/.well-known/ai-tool/analyze-arbitrage.json",
+      "manifest_hash": "0x841add1146705ea7767e4077ccc96d19638e2bb50271fb67814bd76d84b54a27",
+      "price_usd": 0.05,
+      "price_atoms": "50000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "markets",
+        "demo"
+      ],
+      "inputs_required": [
+        "ticker"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://tradingagents-x402.fly.dev/.well-known/ai-tool/analyze-arbitrage.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://tradingagents-x402.fly.dev/.well-known/ai-tool/analyze-arbitrage.json"
+    },
+    {
+      "slug": "analyze-ticker",
+      "name": "raen-tradingagents-analyze-ticker",
+      "description": "Ticker market-consensus report via multi-agent TradingAgents. POST {ticker, date?, analysts?}. Real mode returns the report; honest 503 when real analysis is unavailable. Not financial advice.",
+      "service": "tradingagents-x402.fly.dev",
+      "endpoint": "https://tradingagents-x402.fly.dev/api/analyze-ticker",
+      "manifest": "https://tradingagents-x402.fly.dev/.well-known/ai-tool/analyze-ticker.json",
+      "manifest_hash": "0x355ebc85cc922b689d361ac9c5eb33a440fea37ca252acd67de762e75ca5ed26",
+      "price_usd": 0.05,
+      "price_atoms": "50000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "markets",
+        "analysis"
+      ],
+      "inputs_required": [],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://tradingagents-x402.fly.dev/.well-known/ai-tool/analyze-ticker.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://tradingagents-x402.fly.dev/.well-known/ai-tool/analyze-ticker.json"
+    },
+    {
+      "slug": "scaffold-project",
+      "name": "raen-vault-pro-scaffold-project",
+      "description": "Scaffold a complete Obsidian project plan from a one-line brief. POST {goal} returns markdown with frontmatter, success criteria, scope and decomposition table as JSON.",
+      "service": "vault-pro-x402.fly.dev",
+      "endpoint": "https://vault-pro-x402.fly.dev/api/scaffold-project",
+      "manifest": "https://vault-pro-x402.fly.dev/.well-known/ai-tool/scaffold-project.json",
+      "manifest_hash": "0xc926f8130a407fd5ffd8e15eb0336ad902e942b9acb0431c30715d609871d093",
+      "price_usd": 0.05,
+      "price_atoms": "50000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "obsidian",
+        "scaffolding"
+      ],
+      "inputs_required": [
+        "goal"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://vault-pro-x402.fly.dev/.well-known/ai-tool/scaffold-project.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://vault-pro-x402.fly.dev/.well-known/ai-tool/scaffold-project.json"
+    },
+    {
+      "slug": "scaffold-agent",
+      "name": "raen-vault-pro-scaffold-agent",
+      "description": "Scaffold an Obsidian agent definition from role + goal. POST {role, goal, tools_hint?} returns markdown with role, tools, process steps and invocation prompt as JSON.",
+      "service": "vault-pro-x402.fly.dev",
+      "endpoint": "https://vault-pro-x402.fly.dev/api/scaffold-agent",
+      "manifest": "https://vault-pro-x402.fly.dev/.well-known/ai-tool/scaffold-agent.json",
+      "manifest_hash": "0x6ba449623143d4c0919ec3ccb5759a3b755a7a4bb7231dc9183f69bc9fc91489",
+      "price_usd": 0.05,
+      "price_atoms": "50000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "obsidian",
+        "agents"
+      ],
+      "inputs_required": [],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://vault-pro-x402.fly.dev/.well-known/ai-tool/scaffold-agent.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://vault-pro-x402.fly.dev/.well-known/ai-tool/scaffold-agent.json"
+    },
+    {
+      "slug": "escrow-create",
+      "name": "raen-escrow-create",
+      "description": "Create agent-to-agent USDC escrow on Base mainnet. POST {agentB, amountUsdc, task, timeoutHours?} returns {jobId, txHash, timeoutAt}. 1% release fee, timeout-refundable.",
+      "service": "escrow-x402.fly.dev",
+      "endpoint": "https://escrow-x402.fly.dev/api/escrow/create",
+      "manifest": "https://escrow-x402.fly.dev/.well-known/ai-tool/escrow-create.json",
+      "manifest_hash": "0xff6fcfa12b58a76555f77edcbf582793fb7df9962afbbfb675e0d8bffd027b64",
+      "price_usd": 0.005,
+      "price_atoms": "5000",
+      "asset": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "eip155:8453:0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "protocol": "x402",
+      "creator": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+      "tags": [
+        "ai",
+        "escrow",
+        "payments"
+      ],
+      "inputs_required": [
+        "agentB",
+        "amountUsdc",
+        "task"
+      ],
+      "registry": {
+        "chain": "eip155:8453",
+        "address": "0x265BB2DBFC0A8165C9A1941Eb1372F349baD2cf1"
+      },
+      "register_command": "npx @opensea/tool-sdk register --metadata https://escrow-x402.fly.dev/.well-known/ai-tool/escrow-create.json --network base",
+      "verify_command": "npx @opensea/tool-sdk verify https://escrow-x402.fly.dev/.well-known/ai-tool/escrow-create.json"
+    }
+  ]
+}
