@@ -126,6 +126,21 @@
         }
       ],
       "manifest_url": "https://sentry-forge-x402.fly.dev/.well-known/x402.json"
+    },
+    {
+      "name": "opensea-swap",
+      "endpoint": "https://opensea-swap-x402.fly.dev",
+      "status": "live",
+      "skus": [
+        {
+          "name": "swap-quote",
+          "route": "/api/swap-quote",
+          "price_usd": 0.002,
+          "verified_402": "2026-12-12",
+          "price_note": "$0.002 USDC on Base (2000 atomic); free /swap/chains, /sample, /openapi.json, /pricing.md, /llms.txt, /about, /health, /.well-known/x402.json"
+        }
+      ],
+      "manifest_url": "https://opensea-swap-x402.fly.dev/.well-known/x402.json"
     }
   ],
   "how_to_pay": "POST your request; read the HTTP 402 'payment-required' header, pay accepts[].amount USDC (x402 v2; older servers use maxAmountRequired) to payTo on Base, retry with an X-PAYMENT header.",
