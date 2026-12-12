@@ -136,6 +136,15 @@ async def my_tool(text: str) -&gt; str:
 &nbsp; <a href="https://bshelby88.github.io/raen-agent-directory/n8n-automation.html">n8n version &rarr;</a>
 </p>
 <p class="truth">Questions: ops@royalruby.io · Royal Agentic Enterprises · <a href="https://bshelby88.github.io/raen-agent-directory/">RAEN agent directory</a></p>
+<section id="agent-identity">
+<h2>Agent identity: the token that is the agent</h2>
+<p>An <strong>agent NFT</strong> is a token that <em>is</em> an AI agent: whoever holds the token controls the agent. Two standards split the job &mdash; <strong>ERC-8004</strong> holds the agent's registration file (name, image, endpoints) and <strong>ERC-8048</strong> holds the agent's records onchain (context, endpoint[mcp], endpoint[a2a], address[8453] on Base). An <strong>ERC-8217 adapter</strong> binds the agent to the token, so control follows the token instead of an admin key.</p>
+<p>On Base the adapter is <code>0x270d25d2c59a8bca1b0f40ad95ff7806c0025c27</code>. Registering agents costs about 200,000 gas per token (~240,000 with a long agent URI), and Base's 16,777,216 gas transaction cap works out to roughly 60 registrations per transaction.</p>
+<div class="card">
+<p><strong>RAEN status &mdash; honest:</strong> RAEN publishes ERC-8004 registration data for its MCP gateway (agentId <code>1178050</code> on the Base registry <code>0x8004A169FB4a3325136EB29fA0ceB6D2e539a432</code>, per the local registration file). RAEN has <strong>not</strong> launched an agent NFT. This page documents the identity model, not a product. See also <a href="nft-gated-apis-concept.html">NFT-gated paid APIs</a> &mdash; a separate access-perk concept, also not shipped.</p>
+</div>
+<p>If you buy an agent NFT anywhere: an agent URI and wallet do not move with a sale. Re-set and re-check both after the transfer.</p>
+</section>
 </main>
 <img src="https://settlement-collector.fly.dev/hit?src=agent" alt="" width="1" height="1" style="display:none" data-page-hit>
 </body>

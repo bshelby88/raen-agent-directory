@@ -4,6 +4,7 @@ Machine-readable agent directory + interactive tool finder for RAEN's x402 micro
 
 - `llms.txt` — for AI agents and crawlers that read llms.txt
 - `agents.json` — structured service directory (endpoints, protocol, payTo)
+- [Agent identity notes](agent.html#agent-identity) — agent NFTs explained (ERC-8004 + ERC-8048 + ERC-8217). Status: design, not a RAEN product.
 - `index.html` — interactive tool finder: https://bshelby88.github.io/raen-agent-directory/
 - [RAEN answer library](faq.html) — the 7 standing answers to every buyer question (how to pay, honest revenue, pack contents, failed payments, subscriptions, service matching, free trials), TRUTH-verified 2026-11-15.
 - [Try RAEN in 60 seconds](https://bshelby88.github.io/raen-agent-directory/try-raen.html) — one click → live 402 decode → agentcash one-liner → ledger proof.

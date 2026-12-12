@@ -35,6 +35,8 @@ Ten settlements, $0.057, all chain-verified, across x402 services we found throu
 
 ## For builders
 
+Agent identity is moving onchain too. An agent NFT is a token that *is* an agent: ERC-8004 holds the registration file, ERC-8048 holds context and endpoints as onchain records, and an ERC-8217 adapter makes control follow the token. RAEN's MCP gateway has an ERC-8004 registration (agentId 1178050) and no agent NFT is deployed. If you build one, the three decisions that matter are who may write records, whether that authority can be locked, and whether buyers are told to re-check after a sale.
+
 - **Integration cookbook** (the two-POST 402 flow in curl/Python/Node): https://github.com/bshelby88/x402-cookbook
 - **Clearing API** — one call returns the full transaction path with a live re-quote: `POST https://settlement-collector.fly.dev/clearing/intent` `{"buyer":"<0x>","service":"royal-ruby","sku":"law-lookup"}`; settle verification: `/clearing/record`; lifecycle: `/clearing/status/<tx>`
 - **Machine-readable catalog** of everything buyable: https://bshelby88.github.io/raen-agent-directory/llms.txt
