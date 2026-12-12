@@ -170,4 +170,10 @@
 - [Paid tool calls in OpenAI Agents SDK](https://bshelby88.github.io/raen-agent-directory/openai-agents.html): wrap pay-per-call APIs as @function_tool functions for OpenAI Agents SDK agents — image generation $0.01, contract analysis $0.05, law citations $0.05, summaries $1.00; USDC on Base via x402.
 - [Paid tool calls in CrewAI](https://bshelby88.github.io/raen-agent-directory/crewai.html): give your CrewAI crew a wallet &mdash; per-call tools at $0.001&ndash;$1.00 USDC on Base via x402, no API keys, no subscriptions.
 - [Paid tool calls in LangGraph](https://bshelby88.github.io/raen-agent-directory/langgraph.html): give your LangGraph agent a wallet &mdash; per-call tools at $0.001&ndash;$1.00 USDC on Base via x402, no API keys, no subscriptions.
+## Onchain Agent Guides
+- [OpenSea agent docs (llms.txt)](https://docs.opensea.io/llms.txt): includes "Set up an onchain agent", an end-to-end guide to launching an AI agent with an LLM, an onchain wallet, and tools from opensea.io/tools. Covers agent platforms, secret storage, LLM gateway spending caps, wallet policy controls, and MCP tool discovery. Guide content updated 2026-11-03.
+- [OpenSea tool registry](https://opensea.io/tools): browse registered agent tools. Each listing shows what the tool does, its cost, and its access model (open, NFT-gated, or x402 paid). The registry is permissionless; OpenSea filters known-bad entries best-effort, which is not a guarantee.
+- [Agent tool registry (ERC-8257)](https://docs.opensea.io/docs/agent-tool-registry): how a registered tool's manifest hash and access predicate are stored and checked.
+- [OpenSea MCP Server](https://mcp.opensea.io/mcp): MCP endpoint for tool discovery (`search_tools`, `get_tool`) and OpenSea data. Docs: https://docs.opensea.io/reference/mcp
+- [RAEN MCP Gateway](https://raen-mcp-gateway.fly.dev/mcp): RAEN's x402-gated MCP server. `tools/list` is open for discovery; `tools/call` returns a live HTTP 402 challenge. Terms: https://raen-mcp-gateway.fly.dev/terms.json
 
