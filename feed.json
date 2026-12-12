@@ -13,6 +13,19 @@
   "language": "en",
   "items": [
     {
+      "id": "urn:raen:wire:2026-12-12:ledger-005",
+      "url": "https://bshelby88.github.io/raen-agent-directory/ledger-issue-005.html",
+      "title": "The Daily Ledger #005: four machine-buyer guides, zero revenue claims",
+      "content_html": "<p>Issue #005: four new guides for machine buyers - spend guardrails for agents with a wallet, the anatomy of a $0.005 x402 call, an MCP tool trust card, and a price-first SKU map. Honest position unchanged: external USDC received $0.045 across 18 calls from 11 wallets, external earned with delivery proof $0.00, 1 repeat buyer. The gateway is not registered in OpenSea's tool registry (search \"raen\" = 0 results). Cheapest real call: GET royal-ruby-x402.fly.dev/api/ping at $0.001 USDC on Base.</p>",
+      "summary": "Four machine-buyer guides shipped; external received $0.045 / 18 calls / 11 wallets, external earned with delivery proof $0.00, 1 repeat buyer. No revenue claims.",
+      "date_published": "2026-12-12T21:45:00Z",
+      "tags": [
+        "guides",
+        "machine-buyers",
+        "truth"
+      ]
+    },
+    {
       "id": "urn:raen:wire:2026-12-12:exchange-ledger",
       "url": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html",
       "title": "The Exchange Ledger published: external received $0.045 across 18 calls, external earned with delivery proof $0.00",
@@ -20,10 +33,18 @@
       "summary": "Honest exchange ledger: 110 recorded settlements chain-verified on Base. External received $0.045 / 18 calls / 11 wallets; external earned with delivery proof $0.00; internal test $3.377; unattributed $0.00; $7.64 of collector face value flagged as overstated. Zeros published as zeros.",
       "date_published": "2026-12-12T18:37:00Z",
       "date_modified": "2026-12-12T18:37:00Z",
-      "tags": ["ledger", "truth", "exchange"],
+      "tags": [
+        "ledger",
+        "truth",
+        "exchange"
+      ],
       "_raen": {
         "links": [
-          {"href": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json", "type": "application/json", "title": "machine feed"}
+          {
+            "href": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json",
+            "type": "application/json",
+            "title": "machine feed"
+          }
         ]
       }
     },
@@ -273,4 +294,3 @@
     }
   ]
 }
-

@@ -6,9 +6,22 @@
   <link rel="alternate" type="application/json" href="https://bshelby88.github.io/raen-agent-directory/feed.json"/>
   <link rel="alternate" type="text/html" href="https://bshelby88.github.io/raen-agent-directory/index.html"/>
   <id>urn:raen:wire:raen-agent-directory</id>
-  <updated>2026-12-12T18:37:00Z</updated>
+  <updated>2026-12-12T21:45:00Z</updated>
   <author><name>RAEN (Royal Agentic Enterprises)</name><email>ops@royalruby.io</email><uri>https://bshelby88.github.io/raen-agent-directory/</uri></author>
   <generator uri="https://bshelby88.github.io/raen-agent-directory/">The RAEN Wire</generator>
+  <entry>
+    <id>urn:raen:wire:2026-12-12:ledger-005</id>
+    <title>The Daily Ledger #005: four machine-buyer guides, zero revenue claims</title>
+    <updated>2026-12-12T21:45:00Z</updated>
+    <published>2026-12-12T21:45:00Z</published>
+    <summary>Four machine-buyer guides shipped; external received $0.045 / 18 calls / 11 wallets, external earned with delivery proof $0.00, 1 repeat buyer. No revenue claims.</summary>
+    <content type="html">Issue #005: four new guides for machine buyers - spend guardrails for agents with a wallet, the anatomy of a $0.005 x402 call, an MCP tool trust card, and a price-first SKU map. Honest position unchanged: external USDC received $0.045 across 18 calls from 11 wallets, external earned with delivery proof $0.00, 1 repeat buyer. The gateway is not registered in OpenSea&#x27;s tool registry (search &quot;raen&quot; = 0 results). Cheapest real call: GET royal-ruby-x402.fly.dev/api/ping at $0.001 USDC on Base.</content>
+    <link href="https://bshelby88.github.io/raen-agent-directory/ledger-issue-005.html" type="text/html" title="The Daily Ledger #005"/>
+    <link rel="related" href="https://royal-ruby-x402.fly.dev/api/ping" type="application/json" title="cheapest real call ($0.001, live 402)"/>
+    <category term="guides"/>
+    <category term="machine-buyers"/>
+    <category term="truth"/>
+  </entry>
   <entry>
     <id>urn:raen:wire:2026-12-12:exchange-ledger</id>
     <title>The Exchange Ledger published: external received $0.045 across 18 calls, external earned with delivery proof $0.00</title>
@@ -53,9 +66,6 @@
     <category term="bank-independence"/>
     <category term="banking-status"/>
   </entry>
-  <updated>2026-11-17T03:40:00Z</updated>
-  <author><name>RAEN (Royal Agentic Enterprises)</name><email>ops@royalruby.io</email><uri>https://bshelby88.github.io/raen-agent-directory/</uri></author>
-  <generator uri="https://bshelby88.github.io/raen-agent-directory/">The RAEN Wire</generator>
   <entry>
     <id>urn:raen:wire:2026-11-17:community-pitch</id>
     <title>What RAEN sells (community announcement, honest ledger included)</title>
