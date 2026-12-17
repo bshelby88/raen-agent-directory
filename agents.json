@@ -15,7 +15,8 @@
       "raen_ticker_analysis",
       "raen_dispute_letter",
       "raen_image_generate",
-      "raen_contract_analysis"
+      "raen_contract_analysis",
+      "raen_nft_collection_intel"
     ],
     "x402_json": "https://raen-mcp-gateway.fly.dev/mcp (POST for challenge)",
     "tool_prices_usd": {
@@ -23,9 +24,10 @@
       "raen_ticker_analysis": 0.001,
       "raen_dispute_letter": 0.01,
       "raen_image_generate": 0.01,
-      "raen_contract_analysis": 0.005
+      "raen_contract_analysis": 0.005,
+      "raen_nft_collection_intel": 0.005
     },
-    "tool_prices_verified": "2026-12-06 13:4x CT live 402 decode via tools/call (amount/1e6 USDC)"
+    "tool_prices_verified": "2026-12-16 18:2x CT live 402 decode via tools/call for all 6 tools (amount/1e6 USDC; all matched, canonical payTo)"
   },
   "services": [
     {
@@ -161,7 +163,7 @@
     "udap_explorer": "https://raen-udap-explorer.vercel.app"
   },
   "free_tools_status": {
-    "checked_utc": "2026-12-07T01:05Z",
+    "checked_utc": "2026-12-16T00:25Z",
     "playground": 200,
     "decoder": 200,
     "cookbook": 200,
@@ -169,7 +171,7 @@
     "llms_txt": 200,
     "first_call_free": 200,
     "udap_explorer": 200,
-    "note": "All 7 free tools live 2026-12-07: decoder + udap_explorer aliases repaired by Vercel production redeploy from local sources (RAEN/x402-decoder, RAEN/tiffany/innovations/udap-explorer) using the Vercel CLI token at AppData/Roaming/com.vercel.cli/Data/auth.json. Probe with scripts/free_tools_check.py before trusting a free-tool link."
+    "note": "Re-probed 2026-12-16: udap_explorer was 404 (two probes 1 min apart) and was repaired by Vercel production redeploy from RAEN/tiffany/innovations/udap-explorer (CLI session refreshed via `npx vercel whoami`, no token arg); all 7 free tools 200 after. Probe with scripts/free_tools_check.py before trusting a free-tool link."
   },
   "verified_at": "2026-12-12T00:00:00Z",
   "verification_method": "Live HTTP 402 payment-required header decoded on every listed paid endpoint; payTo + amount read from accepts[0] (x402 v2 field `amount`; older servers may name it maxAmountRequired).",
