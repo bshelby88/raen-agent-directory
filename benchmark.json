@@ -3,6 +3,11 @@
  "publisher": "RAEN (Royal Agentic Enterprises)",
  "published": "2026-11-12",
  "page": "https://bshelby88.github.io/raen-agent-directory/benchmark.html",
+ "dated_update": {
+  "added": "2026-12-25",
+  "note": "Every metric in this file is the 2026-11-12 publication snapshot. Current external-payment scope is in exchange-ledger.json (generated 2026-12-12T18:37:51Z): external_received_usdc_chain_verified 0.045 across external_paid_calls 18 from external_payers_distinct 11; external_earned_usdc_delivery_proven 0 with 0 delivery records; payer class (human / crawler / trust-checker) is not established.",
+  "current_ledger": "https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json"
+ },
  "measurement_rules": [
   "revenue = tx-verified settlements read from Base (eip155:8453); internal transfers are testing, never revenue; unattributed never counts as external",
   "endpoint integrity = decode the live 402 challenge per endpoint, compare scheme/network/payTo/asset against canon (exact / eip155:8453 / 0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f / USDC)",

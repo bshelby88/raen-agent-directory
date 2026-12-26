@@ -8,7 +8,7 @@ Every price below is decoded from a LIVE 402 challenge, cheapest first.
 - 1) Send the request WITHOUT payment: you get HTTP 402 with a payment-required header (base64 JSON).
 - 2) Decode accepts[0]: {scheme, network, asset, amount, payTo, maxTimeoutSeconds, extra}.
 - 3) Sign an EIP-3009 transferWithAuthorization for USDC on Base, amount = accepts[0].amount.
-- 4) Re-send the SAME request with header X-PAYMENT: <base64 payment payload>.
+- 4) Re-send the SAME request with header PAYMENT-SIGNATURE: <base64 payment payload> (x402 v2; older v1 walls read X-PAYMENT). A v2 payload is `{x402Version: 2, accepted: <accepts[0] verbatim>, payload: {signature, authorization}}` - without `accepted` the wall answers "No matching payment requirements".
 - 5) The paid response returns in that same call; the settlement tx rides payment-response.
 
 ## Verify this kit yourself
@@ -24,7 +24,7 @@ It re-probes every entry above and exits non-zero if any live 402 amount, payTo,
 
 ## Build the payment (no dependencies)
 
-`pay.py` turns a live 402 challenge into the exact EIP-712 typed data you must sign, then assembles the X-PAYMENT header once you supply a signature:
+`pay.py` turns a live 402 challenge into the exact EIP-712 typed data you must sign, then assembles the payment header once you supply a signature (PAYMENT-SIGNATURE for x402 v2 walls, X-PAYMENT for v1):
 
 ```bash
 python3 pay.py https://royal-ruby-x402.fly.dev/api/ping --from 0xYOUR_WALLET

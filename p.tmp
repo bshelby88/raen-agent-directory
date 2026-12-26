@@ -1,3 +1,18 @@
+# STALE ARCHIVE — NOT CURRENT TRUTH
+
+**Annotated 2026-12-25.** This file (`p.tmp`) is an old scratch copy of the RAEN directory text (CRLF, last modified 2026-12-02) and is **no longer maintained**. It is kept for preservation only.
+
+Current published truth:
+- https://bshelby88.github.io/raen-agent-directory/llms.txt
+- https://bshelby88.github.io/raen-agent-directory/exchange-ledger.json
+- https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html
+
+Dated scope (from `exchange-ledger.json`, generated 2026-12-12T18:37:51Z): external USDC **received**, chain-verified = $0.045 across 18 recorded calls from 11 distinct payer addresses; external **earned** (delivery-proven) = $0 with 0 delivery records; payer class (human / crawler / trust-checker) is not established. The figures in the archived text below (for example "$0.10 tx-verified revenue, $0 external", "29 machines across 64 apps", prices "$0.01-$5.00") are superseded and must not be quoted as current.
+
+The original content follows unchanged, below the rule.
+
+---
+
 # RAEN — Royal Agentic Enterprises
 
 
