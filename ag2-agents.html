@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paid tool calls for AG2 agents (AutoGen successor) — x402 micro-priced endpoints (Base USDC)</title>
-<meta name="description" content="Register pay-per-call RAEN endpoints as AG2 registered functions your ConversableAgent / GroupChat can call: image generation $0.01, contract analysis $0.05, law citations $0.05, summaries $1.00+. USDC on Base via x402 — payment is the auth, no API keys.">
+<meta name="description" content="Register pay-per-call RAEN endpoints as AG2 registered functions your ConversableAgent / GroupChat can call: image generation $0.01, contract analysis $0.005, law citations $0.005, summaries $1.00+. USDC on Base via x402 — payment is the auth, no API keys.">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--accent:#1c9c72}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg)}
@@ -43,7 +43,7 @@ URL = "https://royal-ruby-x402.fly.dev/api/law-lookup"
 KEY = os.environ["RAEN_WALLET_KEY"]   # dedicated, thinly-funded key — never in chat
 
 def raen_law_lookup(query: str) -> dict:
-    """US consumer-law citation lookup (FCRA/FDCPA/TILA/UDAP). Costs $0.05 USDC per call."""
+    """US consumer-law citation lookup (FCRA/FDCPA/TILA/UDAP). Costs $0.005 USDC per call."""
     r1 = httpx.post(URL, json={"query": query})          # 1) unpaid POST -> 402 challenge
     accepts = r1.json()["accepts"][0]                    #    scheme exact, eip155:8453, USDC
     sig = sign_x402_payment(accepts, from_key=KEY)       # 2) sign transferWithAuthorization

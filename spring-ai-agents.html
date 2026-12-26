@@ -39,7 +39,7 @@ record LawResult(boolean ok, Object data) {}
 public FunctionCallback lawLookup() {
     return FunctionCallback.builder()
         .function("lawLookup", LawLookup.class)
-        .description("Look up a US statute citation. Costs $0.05 USDC on Base via x402.")
+        .description("Look up a US statute citation. Costs $0.005 USDC on Base via x402.")
         .func((req) -&gt; {
             HttpRequest first = HttpRequest.newBuilder(
                 URI.create("https://royal-ruby-x402.fly.dev/api/law-lookup"))

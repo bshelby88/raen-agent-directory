@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paid tool calls in OpenAI Agents SDK — x402 micro-priced endpoints (Base USDC)</title>
-<meta name="description" content="Wrap pay-per-call APIs as @function_tool functions for OpenAI Agents SDK agents: image generation $0.01, contract analysis $0.05, law citations $0.05, document summaries $1.00. USDC on Base via x402 — no API keys, no subscriptions.">
+<meta name="description" content="Wrap pay-per-call APIs as @function_tool functions for OpenAI Agents SDK agents: image generation $0.01, contract analysis $0.005, law citations $0.005, document summaries $1.00. USDC on Base via x402 — no API keys, no subscriptions.">
 <style>
 
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--accent:#1c9c72;--ok:#3fb950}
@@ -25,7 +25,7 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);pad
 <main>
 <p class="kicker">RAEN · x402 paid APIs on Base</p>
 <h1 id="ab-h1">Give your OpenAI Agents SDK a wallet: per-call tools, priced in cents</h1>
-<p id="ab-lede">Wrap pay-per-call APIs as @function_tool functions for OpenAI Agents SDK agents: image generation $0.01, contract analysis $0.05, law citations $0.05, document summaries $1.00. USDC on Base via x402 — no API keys, no subscriptions.</p>
+<p id="ab-lede">Wrap pay-per-call APIs as @function_tool functions for OpenAI Agents SDK agents: image generation $0.01, contract analysis $0.005, law citations $0.005, document summaries $1.00. USDC on Base via x402 — no API keys, no subscriptions.</p>
 
 (function(){var k='raen-ab-openai-agents', v=null;
 try{v=localStorage.getItem(k);}catch(e){}
@@ -81,7 +81,7 @@ import httpx, json, base64
 
 @function_tool
 async def my_tool(text: str) -&gt; str:
-    &quot;&quot;&quot;Call a paid endpoint. Costs $0.05 USDC per call.&quot;&quot;&quot;
+    &quot;&quot;&quot;Call a paid endpoint. Costs $0.005 USDC per call.&quot;&quot;&quot;
     url = &quot;https://contract-eye-x402.fly.dev/api/analyze-contract&quot;
     body = {&quot;text&quot;: text}
     # 1) First POST &mdash; read the 402 challenge

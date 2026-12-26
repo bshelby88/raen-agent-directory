@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paid tool calls in CrewAI — x402 micro-priced endpoints (Base USDC)</title>
-<meta name="description" content="Wrap pay-per-call APIs as CrewAI tools your crews call on demand: image generation $0.01, contract analysis $0.05, law citations $0.05, document summaries $1.00. USDC on Base via x402 — no API keys, no subscriptions.">
+<meta name="description" content="Wrap pay-per-call APIs as CrewAI tools your crews call on demand: image generation $0.01, contract analysis $0.005, law citations $0.005, document summaries $1.00. USDC on Base via x402 — no API keys, no subscriptions.">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--accent:#1c9c72;--ok:#3fb950}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg)}
@@ -114,7 +114,7 @@ class ContractRiskTool(BaseTool):
     name: str = "analyze_contract"
     description: str = ("Analyze contract text for risky or one-sided clauses. "
                         "Returns risk score, flagged clauses with severity and suggested edits. "
-                        "Costs $0.05 USDC per call.")
+                        "Costs $0.005 USDC per call.")
     args_schema: type = ContractInput
 
     def _run(self, text: str, focus: list[str] = []) -> dict:
@@ -192,7 +192,7 @@ class ContractRiskTool(BaseTool):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paid tool calls in CrewAI — x402 micro-priced endpoints (Base USDC)</title>
-<meta name="description" content="Wrap pay-per-call APIs as CrewAI tools your crews call on demand: image generation $0.01, contract analysis $0.05, law citations $0.05, document summaries $1.00. USDC on Base via x402 — no API keys, no subscriptions.">
+<meta name="description" content="Wrap pay-per-call APIs as CrewAI tools your crews call on demand: image generation $0.01, contract analysis $0.005, law citations $0.005, document summaries $1.00. USDC on Base via x402 — no API keys, no subscriptions.">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--accent:#1c9c72;--ok:#3fb950}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg)}
@@ -311,7 +311,7 @@ class ContractRiskTool(BaseTool):
     name: str = "analyze_contract"
     description: str = ("Analyze contract text for risky or one-sided clauses. "
                         "Returns risk score, flagged clauses with severity and suggested edits. "
-                        "Costs $0.05 USDC per call.")
+                        "Costs $0.005 USDC per call.")
     args_schema: type = ContractInput
 
     def _run(self, text: str, focus: list[str] = []) -> dict:

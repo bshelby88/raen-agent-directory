@@ -51,7 +51,7 @@ from llama_index.llms.openai import OpenAI
 
 async def law_lookup(topic: str) -> str:
     """Look up US consumer-law citations (FCRA/FDCPA/TILA/UDAP) on a topic.
-    Costs $0.05 USDC per call."""
+    Costs $0.005 USDC per call."""
     url = "https://royal-ruby-x402.fly.dev/api/law-lookup"
     body = {"topic": topic}
 

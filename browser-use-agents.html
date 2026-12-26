@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paid tool calls for Browser-Use agents — x402 micro-priced endpoints (Base USDC)</title>
-<meta name="description" content="Give browser-use agents custom controller actions that buy per-call APIs on demand: image generation $0.01, contract analysis $0.05, law citations $0.05, summaries $1.00+. USDC on Base via x402 — payment is the auth, no API keys.">
+<meta name="description" content="Give browser-use agents custom controller actions that buy per-call APIs on demand: image generation $0.01, contract analysis $0.005, law citations $0.005, summaries $1.00+. USDC on Base via x402 — payment is the auth, no API keys.">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--accent:#1c9c72}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--fg)}
@@ -42,7 +42,7 @@ from browser_use.browser import BrowserSession
 
 controller = Controller(exclude_actions=["done"])
 
-@controller.action("Look up a US consumer-law citation (FCRA/FDCPA/TILA/UDAP). Costs $0.05 USDC per call.")
+@controller.action("Look up a US consumer-law citation (FCRA/FDCPA/TILA/UDAP). Costs $0.005 USDC per call.")
 def raen_law_lookup(query: str) -> str:
     URL = "https://royal-ruby-x402.fly.dev/api/law-lookup"
     r1 = httpx.post(URL, json={"query": query})          # 1) unpaid POST -> 402 challenge

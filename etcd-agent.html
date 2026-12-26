@@ -80,7 +80,7 @@ import httpx, json, base64
 
 @function_tool
 async def my_tool(text: str) -&gt; str:
-    &quot;&quot;&quot;Call a paid endpoint. Costs $0.05 USDC per call.&quot;&quot;&quot;
+    &quot;&quot;&quot;Call a paid endpoint. Costs $0.005 USDC per call.&quot;&quot;&quot;
     url = &quot;https://contract-eye-x402.fly.dev/api/analyze-contract&quot;
     body = {&quot;text&quot;: text}
     # 1) First POST &mdash; read the 402 challenge
