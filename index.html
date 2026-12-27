@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAEN Tool Finder — which x402 service do you need?</title>
-<meta name="description" content="Answer one question and get matched to a live RAEN x402 micropayment service on Base. Every result links to a real, running endpoint with a live 402 challenge.">
+<meta name="description" content="Answer one question and get matched to a live RAEN x402 micropayment service on Base. Prices are generated from the canonical machine-buyer-kit/kit.json (data date 2026-12-12): 12 priced SKUs across 7 services at $0.001–$5.00 per call, plus 7 services marked 'not in kit (no verified price)'.">
 <style>
   :root { color-scheme: dark; }
   body { background:#0d1117; color:#e6edf3; font-family:ui-sans-serif,system-ui,sans-serif; max-width:760px; margin:0 auto; padding:2.5rem 1.25rem; }
@@ -18,27 +18,69 @@
   .meta { color:#8b949e; font-size:.85rem; margin-top:.6rem; white-space:pre-wrap; }
   .back { color:#58e6d9; cursor:pointer; margin-top:1.5rem; display:inline-block; }
   code { background:#161b22; padding:.1rem .35rem; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; margin-top:1rem; font-size:.9rem; }
+  th,td { border-bottom:1px solid #30363d; padding:.5rem; text-align:left; vertical-align:top; }
+  th { color:#8b949e; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .stamp { color:#6e7681; font-size:.8rem; margin-top:2rem; }
+  a.inline { color:#58e6d9; }
 </style>
 </head>
 <body>
 <h1>RAEN Tool Finder</h1>
-<p class="sub">Pick a problem. Get matched to a live x402 service on Base Mainnet — pay per call in USDC, no subscriptions, no signups.</p>
+<p class="sub">Pick a problem. Get matched to a live x402 service on Base Mainnet — pay per call in USDC, no subscriptions, no signups. 12 priced SKUs across 7 services ($0.001–$5.00/call) plus 7 services marked "not in kit (no verified price)".</p>
 <div id="stage"></div>
+
+<h2 class="q" style="margin-top:2.5rem">MCP gateway tools</h2>
+<p class="sub" id="gateway-sub"></p>
+<table>
+  <thead><tr><th>Tool</th><th class="num">Price</th><th>What it does</th></tr></thead>
+  <tbody id="gateway-body"></tbody>
+</table>
+
+<p class="stamp" id="stamp"></p>
 <script>
+// BEGIN GENERATED TOOL-FINDER SERVICES (build_from_kit.py)
+// source: RAEN/ops/growth/machine-buyer-kit/kit.json
+// sha256: 32526ed7cb7f7f6e12ea870246780d2dcf062aa4a33539b5eaf07376e740d3d0
+// data date: 2026-12-12T20:02:35.365926+00:00 (kit.json generated_at)
+// generation date: 2026-12-26
+const KIT_META = {"source": "RAEN/ops/growth/machine-buyer-kit/kit.json", "sha256": "32526ed7cb7f7f6e12ea870246780d2dcf062aa4a33539b5eaf07376e740d3d0", "data_date": "2026-12-12T20:02:35.365926+00:00", "data_date_day": "2026-12-12", "generated": "2026-12-26", "network": "eip155:8453 (Base mainnet)", "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f", "price_usd_min": 0.001, "price_usd_max": 5.0, "not_in_kit": "not in kit (no verified price)", "gateway_endpoint": "https://raen-mcp-gateway.fly.dev/mcp", "gateway_registry_id": "io.github.bshelby88/raen-mcp"};
 const SERVICES = [
-  {key:"documents", name:"royal-ruby", url:"https://royal-ruby-x402.fly.dev", blurb:"Flagship document & letter engine — professional output from a one-line task.", price:"$1.00–$5.00/call"},
-  {key:"legal", name:"dispute-forge", url:"https://dispute-forge-x402.fly.dev", blurb:"Consumer dispute letters for collections, credit and billing fights.", price:"$1.00/call"},
-  {key:"legal", name:"law pages (free)", url:"https://raen-law-pages.vercel.app", blurb:"36 plain-English statute pages — completely free, no payment at all.", price:"$0.00"},
-  {key:"code", name:"contract-eye", url:"https://contract-eye-x402.fly.dev", blurb:"Contract and agreement risk analysis before you sign.", price:"$1.00/call"},
-  {key:"code", name:"sentry-forge", url:"https://sentry-forge-x402.fly.dev", blurb:"Monitoring and alerting tooling for your stack.", price:"$0.50/call"},
-  {key:"data", name:"tradingagents", url:"https://tradingagents-x402.fly.dev", blurb:"Ticker & market agent analysis.", price:"$0.50–$1.00/call"},
-  {key:"data", name:"nft-alpha", url:"https://nft-alpha-x402.fly.dev", blurb:"NFT market analytics and alpha signals.", price:"$0.50/call"},
-  {key:"media", name:"nanobanana", url:"https://nanobanana-x402.fly.dev", blurb:"AI image generation on demand.", price:"$0.25/call"},
-  {key:"media", name:"briefsnap", url:"https://briefsnap-x402.fly.dev", blurb:"Instant briefs and summaries of anything you paste.", price:"$0.25/call"},
-  {key:"workflows", name:"dispatch", url:"https://dispatch-x402.fly.dev", blurb:"Task dispatch and orchestration across agents.", price:"$0.50/call"},
-  {key:"workflows", name:"escrow", url:"https://escrow-x402.fly.dev", blurb:"Escrow-shaped workflows with on-chain settlement.", price:"$1.00/call"},
-  {key:"workflows", name:"vault-pro", url:"https://vault-pro-x402.fly.dev", blurb:"Secret and vault operations service.", price:"$0.50/call"}
+  {"key": "documents", "service": "royal-ruby", "sku": "ping", "name": "royal-ruby · ping", "url": "https://royal-ruby-x402.fly.dev", "route": "https://royal-ruby-x402.fly.dev/api/ping", "price": "$0.001/call", "price_usdc": 0.001, "blurb": "Royal Ruby entry point and the cheapest liveness check in the x402 ecosystem: /api/ping returns status, the current Base block, latency and the manifest URL. The flagship document/letter task route is not in kit.json (no verified price) — probe its 402 challenge before paying."},
+  {"key": "code", "service": "contract-eye", "sku": "analyze-contract", "name": "contract-eye · analyze-contract", "url": "https://contract-eye-x402.fly.dev", "route": "https://contract-eye-x402.fly.dev/api/analyze-contract", "price": "$0.005/call", "price_usdc": 0.005, "blurb": "Contract and agreement risk analysis before you sign: risk score, flagged clauses with severity, explanation and suggested edits."},
+  {"key": "legal", "service": "royal-ruby", "sku": "law-lookup", "name": "royal-ruby · law-lookup", "url": "https://royal-ruby-x402.fly.dev", "route": "https://royal-ruby-x402.fly.dev/api/law-lookup", "price": "$0.005/call", "price_usdc": 0.005, "blurb": "US federal and state consumer-protection law citations (FCRA / FDCPA / TILA / state UDAP) with formal citations and plain-English summaries. Information only — not legal advice."},
+  {"key": "legal", "service": "dispute-forge", "sku": "dispute-pack", "name": "dispute-forge · dispute-pack", "url": "https://dispute-forge-x402.fly.dev", "route": "https://dispute-forge-x402.fly.dev/api/dispute-pack", "price": "$0.01/call", "price_usdc": 0.01, "blurb": "FCRA-compliant dispute letter and on-chain certificate on Base."},
+  {"key": "media", "service": "nanobanana", "sku": "generate-image", "name": "nanobanana · generate-image", "url": "https://nanobanana-x402.fly.dev", "route": "https://nanobanana-x402.fly.dev/api/generate-image", "price": "$0.01/call", "price_usdc": 0.01, "blurb": "AI image generation from a text prompt (bulk tier available)."},
+  {"key": "media", "service": "briefsnap", "sku": "summarize", "name": "briefsnap · summarize", "url": "https://briefsnap-x402.fly.dev", "route": "https://briefsnap-x402.fly.dev/api/summarize", "price": "$1.00/call", "price_usdc": 1.0, "blurb": "Summarize a document or text in bullets, paragraph or executive format."},
+  {"key": "code", "service": "sentry-forge", "sku": "dispute-pack", "name": "sentry-forge · dispute-pack", "url": "https://sentry-forge-x402.fly.dev", "route": "https://sentry-forge-x402.fly.dev/api/dispute-pack", "price": "$5.00/call", "price_usdc": 5.0, "blurb": "Turn a third-party debt-collection notice into an 8-file review-ready validation and complaint pack."},
+  {"key": "data", "service": "nft-alpha", "sku": null, "name": "nft-alpha", "url": "https://nft-alpha-x402.fly.dev", "route": "https://nft-alpha-x402.fly.dev", "price": "not in kit (no verified price)", "price_usdc": null, "blurb": "NFT market analytics and alpha signals."},
+  {"key": "data", "service": "staci-tradingagents", "sku": null, "name": "staci-tradingagents", "url": "https://staci-tradingagents.fly.dev", "route": "https://staci-tradingagents.fly.dev", "price": "not in kit (no verified price)", "price_usdc": null, "blurb": "Trading agent service (bare host)."},
+  {"key": "data", "service": "tradingagents", "sku": null, "name": "tradingagents", "url": "https://tradingagents-x402.fly.dev", "route": "https://tradingagents-x402.fly.dev", "price": "not in kit (no verified price)", "price_usdc": null, "blurb": "Ticker & market agent analysis."},
+  {"key": "legal", "service": "dispute-forge-worker", "sku": null, "name": "dispute-forge-worker", "url": "https://dispute-forge-worker.raen.workers.dev", "route": "https://dispute-forge-worker.raen.workers.dev", "price": "not in kit (no verified price)", "price_usdc": null, "blurb": "dispute-forge on Cloudflare Workers — FCRA dispute letter + certificate."},
+  {"key": "workflows", "service": "dispatch", "sku": null, "name": "dispatch", "url": "https://dispatch-x402.fly.dev", "route": "https://dispatch-x402.fly.dev", "price": "not in kit (no verified price)", "price_usdc": null, "blurb": "Task dispatch and orchestration across agents."},
+  {"key": "workflows", "service": "escrow", "sku": null, "name": "escrow", "url": "https://escrow-x402.fly.dev", "route": "https://escrow-x402.fly.dev", "price": "not in kit (no verified price)", "price_usdc": null, "blurb": "Escrow-shaped workflows with on-chain settlement."},
+  {"key": "workflows", "service": "vault-pro", "sku": null, "name": "vault-pro", "url": "https://vault-pro-x402.fly.dev", "route": "https://vault-pro-x402.fly.dev", "price": "not in kit (no verified price)", "price_usdc": null, "blurb": "Secret and vault operations service."}
 ];
+const GATEWAY_TOOLS = [
+  {"name": "raen_law_lookup", "price_usdc": 0.005, "price": "$0.005/call", "endpoint": "https://raen-mcp-gateway.fly.dev/mcp", "blurb": "Look up US federal and state consumer-protection law citations (FCRA / FDCPA / TILA / state UDAP)."},
+  {"name": "raen_ticker_analysis", "price_usdc": 0.001, "price": "$0.001/call", "endpoint": "https://raen-mcp-gateway.fly.dev/mcp", "blurb": "Ticker and market analysis via the RAEN MCP gateway."},
+  {"name": "raen_dispute_letter", "price_usdc": 0.01, "price": "$0.01/call", "endpoint": "https://raen-mcp-gateway.fly.dev/mcp", "blurb": "Draft an FCRA dispute letter."},
+  {"name": "raen_image_generate", "price_usdc": 0.01, "price": "$0.01/call", "endpoint": "https://raen-mcp-gateway.fly.dev/mcp", "blurb": "Generate an AI image from a text prompt."},
+  {"name": "raen_contract_analysis", "price_usdc": 0.005, "price": "$0.005/call", "endpoint": "https://raen-mcp-gateway.fly.dev/mcp", "blurb": "Analyze a contract for risky, one-sided or unusual clauses."}
+];
+// END GENERATED TOOL-FINDER SERVICES
+const stage = document.getElementById("stage");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("gateway-sub").innerHTML =
+  "Bearer-gated MCP server at <a class='inline' href='" + KIT_META.gateway_endpoint + "'>" + KIT_META.gateway_endpoint + "</a> — per-tool prices from kit.json (identical to TOOL_PRICES_USD in raen-mcp/src/http.js, checked by build_from_kit.py). Registry id: <code>" + KIT_META.gateway_registry_id + "</code>.";
+document.getElementById("gateway-body").innerHTML = GATEWAY_TOOLS.map(t =>
+  "<tr><td><code>" + esc(t.name) + "</code></td><td class='num'>" + esc(t.price) + "</td><td>" + esc(t.blurb) + "</td></tr>"
+).join("");
+document.getElementById("stamp").textContent =
+  "Price data: " + KIT_META.source + " · sha256 " + KIT_META.sha256 + " · data date " + KIT_META.data_date + " · page generated " + KIT_META.generated + ". Prices are raw HTTP 402 amounts embedded at build time, not fetched when this page loads.";
+
 const QUESTIONS = [
   {q:"What does your agent need right now?", opts:[
     ["documents","Professional documents or letters"],
@@ -46,33 +88,51 @@ const QUESTIONS = [
     ["code","Code, contracts or monitoring"],
     ["data","Market or NFT data"],
     ["media","Images or summaries"],
+    ["gateway","MCP gateway tools"],
     ["workflows","Multi-step agent workflows"]]},
   {q:"Free demo first, or straight to the paid call?", opts:[
     ["free","Show me a free live demo"],
     ["paid","Take me to the service"]]}
 ];
 let step = 0, picked = null;
-const stage = document.getElementById("stage");
+function card(s) {
+  return `<div class="result"><a href="${s.route}" target="_blank" rel="noopener">${esc(s.name)} →</a>
+  <p>${esc(s.blurb)}</p>
+  <div class="meta">Price: ${esc(s.price)}
+Endpoint: <code>${esc(s.route)}</code>
+Protocol: x402 / eip155:8453 (Base, USDC)
+POST your request → get HTTP 402 challenge → pay → retry with X-PAYMENT header.</div></div>`;
+}
+function gatewayCards() {
+  return `<p class="q">MCP gateway tools (${GATEWAY_TOOLS.length}):</p>` + GATEWAY_TOOLS.map(t =>
+    `<div class="result"><a href="${KIT_META.gateway_endpoint}" target="_blank" rel="noopener">${esc(t.name)} →</a>
+    <p>${esc(t.blurb)}</p>
+    <div class="meta">Price: ${esc(t.price)}
+Endpoint: <code>${KIT_META.gateway_endpoint}</code>
+Protocol: x402 / eip155:8453 (Base, USDC) — Bearer-gated MCP Streamable HTTP
+POST JSON-RPC tools/call → get HTTP 402 challenge → pay → retry with X-PAYMENT header.</div></div>`).join("");
+}
 function render() {
   if (step === 0) {
-    stage.innerHTML = QUESTIONS[0].q ? `<p class="q">${QUESTIONS[0].q}</p>` + QUESTIONS[0].opts.map(o=>`<button onclick="pick('${o[0]}',${1})">${o[1]}</button>`).join("") : "";
+    stage.innerHTML = `<p class="q">${QUESTIONS[0].q}</p>` + QUESTIONS[0].opts.map(o => `<button onclick="pick('${o[0]}',1)">${o[1]}</button>`).join("");
   } else if (step === 1) {
-    const matches = SERVICES.filter(s=>s.key===picked);
     if (picked === "free") {
       stage.innerHTML = `<p class="q">Free live demos — a real 402 challenge, decoded in your browser:</p>
         <div class="result"><a href="https://x402-playground.fly.dev/">x402 Live Playground →</a><div class="meta">Watch an actual x402 challenge issued and decoded live. No wallet needed.</div></div>
         <div class="result"><a href="https://x402-decoder.vercel.app">x402 Challenge Decoder →</a><div class="meta">Paste any payment-required header, inspect the accepts[] payload.</div></div>
         <div class="result"><a href="https://raen-law-pages.vercel.app">RAEN Law Pages →</a><div class="meta">36 statutes, plain English, always free.</div></div>`;
+    } else if (picked === "gateway") {
+      stage.innerHTML = gatewayCards();
     } else {
-      const s = matches[0] || SERVICES[0];
-      stage.innerHTML = `<p class="q">Your match:</p><div class="result"><a href="${s.url}" target="_blank" rel="noopener">${s.name} →</a>
-        <p>${s.blurb}</p><div class="meta">Price tier: ${s.price}\nEndpoint: <code>${s.url}</code>\nProtocol: x402 / eip155:8453 (Base, USDC)\nPOST your request → get HTTP 402 challenge → pay → retry with X-PAYMENT header.</div></div>
-        <p class="sub">Want to see the challenge format first? <a style="color:#58e6d9" href="https://x402-playground.fly.dev/">Try the free playground</a> or the <a style="color:#58e6d9" href="https://github.com/bshelby88/x402-cookbook">integration cookbook</a>.</p>`;
+      const matches = SERVICES.filter(s => s.key === picked);
+      stage.innerHTML = matches.length
+        ? matches.map(card).join("")
+        : `<p class="q">No service in the kit for this category yet.</p>`;
     }
-    const back = document.createElement("span"); back.className="back"; back.textContent="← start over"; back.onclick=()=>{step=0;render();}; stage.appendChild(back);
+    const back = document.createElement("span"); back.className = "back"; back.textContent = "← start over"; back.onclick = () => { step = 0; render(); }; stage.appendChild(back);
   }
 }
-function pick(k, nextStep){ picked = (step===0)?k:picked; step = nextStep; render(); }
+function pick(k, nextStep) { picked = (step === 0) ? k : picked; step = nextStep; render(); }
 render();
 </script>
 </body>

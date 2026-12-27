@@ -1,30 +1,235 @@
 {
+  "_generated": {
+    "generator": "build_from_kit.py",
+    "source": "RAEN/ops/growth/machine-buyer-kit/kit.json",
+    "sha256": "32526ed7cb7f7f6e12ea870246780d2dcf062aa4a33539b5eaf07376e740d3d0",
+    "kit_generated_at": "2026-12-12T20:02:35.365926+00:00",
+    "data_date": "2026-12-12",
+    "generated_on": "2026-12-26",
+    "note": "Every price_usdc is the raw HTTP 402 amount from kit.json. Entries without a kit price carry price_usdc: null and price_note \"not in kit (no verified price)\"."
+  },
   "name": "RAEN — Royal Agentic Enterprises",
   "url": "https://raen.royalruby.io",
-  "description": "Twelve production x402 micropayment services on Base Mainnet plus a Bearer-gated MCP gateway.",
+  "description": "14 x402 services on Base Mainnet: 12 priced SKUs across 7 services verified in kit.json (data date 2026-12-12; $0.001–$5.00 per call) plus 7 services marked \"not in kit (no verified price)\", including a Bearer-gated MCP gateway exposing 5 tools.",
   "protocol": "x402",
   "network": "eip155:8453",
   "settlement_token": "USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)",
   "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+  "price_usd_range": {
+    "min": 0.001,
+    "max": 5.0,
+    "observed_machine_payer_band": [
+      0.001,
+      0.01
+    ]
+  },
   "mcp_gateway": {
     "endpoint": "https://raen-mcp-gateway.fly.dev/mcp",
     "auth": "Bearer token required",
     "registry_id": "io.github.bshelby88/raen-mcp",
-    "tools": ["raen_law_lookup", "raen_ticker_analysis", "raen_dispute_letter", "raen_image_generate", "raen_contract_analysis"]
+    "tools": [
+      "raen_law_lookup",
+      "raen_ticker_analysis",
+      "raen_dispute_letter",
+      "raen_image_generate",
+      "raen_contract_analysis"
+    ],
+    "tools_priced": [
+      {
+        "name": "raen_law_lookup",
+        "price_usdc": 0.005
+      },
+      {
+        "name": "raen_ticker_analysis",
+        "price_usdc": 0.001
+      },
+      {
+        "name": "raen_dispute_letter",
+        "price_usdc": 0.01
+      },
+      {
+        "name": "raen_image_generate",
+        "price_usdc": 0.01
+      },
+      {
+        "name": "raen_contract_analysis",
+        "price_usdc": 0.005
+      }
+    ]
   },
   "services": [
-    {"name": "royal-ruby", "endpoint": "https://royal-ruby-x402.fly.dev", "tier": "flagship"},
-    {"name": "vault-pro", "endpoint": "https://vault-pro-x402.fly.dev"},
-    {"name": "dispute-forge", "endpoint": "https://dispute-forge-x402.fly.dev"},
-    {"name": "contract-eye", "endpoint": "https://contract-eye-x402.fly.dev"},
-    {"name": "escrow", "endpoint": "https://escrow-x402.fly.dev"},
-    {"name": "dispatch", "endpoint": "https://dispatch-x402.fly.dev"},
-    {"name": "nanobanana", "endpoint": "https://nanobanana-x402.fly.dev"},
-    {"name": "nft-alpha", "endpoint": "https://nft-alpha-x402.fly.dev"},
-    {"name": "tradingagents", "endpoint": "https://tradingagents-x402.fly.dev"},
-    {"name": "briefsnap", "endpoint": "https://briefsnap-x402.fly.dev"},
-    {"name": "sentry-forge", "endpoint": "https://sentry-forge-x402.fly.dev"},
-    {"name": "staci-tradingagents", "endpoint": "https://staci-tradingagents.fly.dev"}
+    {
+      "name": "raen-mcp-gateway",
+      "endpoint": "https://raen-mcp-gateway.fly.dev/mcp",
+      "price_usdc_min": 0.001,
+      "price_usdc_max": 0.01,
+      "skus": [
+        {
+          "sku": "raen_ticker_analysis",
+          "method": "POST",
+          "route": "https://raen-mcp-gateway.fly.dev/mcp",
+          "price_usdc": 0.001
+        },
+        {
+          "sku": "raen_contract_analysis",
+          "method": "POST",
+          "route": "https://raen-mcp-gateway.fly.dev/mcp",
+          "price_usdc": 0.005
+        },
+        {
+          "sku": "raen_law_lookup",
+          "method": "POST",
+          "route": "https://raen-mcp-gateway.fly.dev/mcp",
+          "price_usdc": 0.005
+        },
+        {
+          "sku": "raen_dispute_letter",
+          "method": "POST",
+          "route": "https://raen-mcp-gateway.fly.dev/mcp",
+          "price_usdc": 0.01
+        },
+        {
+          "sku": "raen_image_generate",
+          "method": "POST",
+          "route": "https://raen-mcp-gateway.fly.dev/mcp",
+          "price_usdc": 0.01
+        }
+      ],
+      "tier": "gateway"
+    },
+    {
+      "name": "royal-ruby",
+      "endpoint": "https://royal-ruby-x402.fly.dev",
+      "price_usdc_min": 0.001,
+      "price_usdc_max": 0.005,
+      "skus": [
+        {
+          "sku": "ping",
+          "method": "POST",
+          "route": "https://royal-ruby-x402.fly.dev/api/ping",
+          "price_usdc": 0.001
+        },
+        {
+          "sku": "law-lookup",
+          "method": "POST",
+          "route": "https://royal-ruby-x402.fly.dev/api/law-lookup",
+          "price_usdc": 0.005
+        }
+      ],
+      "tier": "flagship"
+    },
+    {
+      "name": "contract-eye",
+      "endpoint": "https://contract-eye-x402.fly.dev",
+      "price_usdc_min": 0.005,
+      "price_usdc_max": 0.005,
+      "skus": [
+        {
+          "sku": "analyze-contract",
+          "method": "POST",
+          "route": "https://contract-eye-x402.fly.dev/api/analyze-contract",
+          "price_usdc": 0.005
+        }
+      ]
+    },
+    {
+      "name": "dispute-forge",
+      "endpoint": "https://dispute-forge-x402.fly.dev",
+      "price_usdc_min": 0.01,
+      "price_usdc_max": 0.01,
+      "skus": [
+        {
+          "sku": "dispute-pack",
+          "method": "POST",
+          "route": "https://dispute-forge-x402.fly.dev/api/dispute-pack",
+          "price_usdc": 0.01
+        }
+      ]
+    },
+    {
+      "name": "nanobanana",
+      "endpoint": "https://nanobanana-x402.fly.dev",
+      "price_usdc_min": 0.01,
+      "price_usdc_max": 0.01,
+      "skus": [
+        {
+          "sku": "generate-image",
+          "method": "POST",
+          "route": "https://nanobanana-x402.fly.dev/api/generate-image",
+          "price_usdc": 0.01
+        }
+      ]
+    },
+    {
+      "name": "briefsnap",
+      "endpoint": "https://briefsnap-x402.fly.dev",
+      "price_usdc_min": 1.0,
+      "price_usdc_max": 1.0,
+      "skus": [
+        {
+          "sku": "summarize",
+          "method": "POST",
+          "route": "https://briefsnap-x402.fly.dev/api/summarize",
+          "price_usdc": 1.0
+        }
+      ]
+    },
+    {
+      "name": "sentry-forge",
+      "endpoint": "https://sentry-forge-x402.fly.dev",
+      "price_usdc_min": 5.0,
+      "price_usdc_max": 5.0,
+      "skus": [
+        {
+          "sku": "dispute-pack",
+          "method": "POST",
+          "route": "https://sentry-forge-x402.fly.dev/api/dispute-pack",
+          "price_usdc": 5.0
+        }
+      ]
+    },
+    {
+      "name": "nft-alpha",
+      "endpoint": "https://nft-alpha-x402.fly.dev",
+      "price_usdc": null,
+      "price_note": "not in kit (no verified price)"
+    },
+    {
+      "name": "tradingagents",
+      "endpoint": "https://tradingagents-x402.fly.dev",
+      "price_usdc": null,
+      "price_note": "not in kit (no verified price)"
+    },
+    {
+      "name": "staci-tradingagents",
+      "endpoint": "https://staci-tradingagents.fly.dev",
+      "price_usdc": null,
+      "price_note": "not in kit (no verified price)"
+    },
+    {
+      "name": "escrow",
+      "endpoint": "https://escrow-x402.fly.dev",
+      "price_usdc": null,
+      "price_note": "not in kit (no verified price)"
+    },
+    {
+      "name": "vault-pro",
+      "endpoint": "https://vault-pro-x402.fly.dev",
+      "price_usdc": null,
+      "price_note": "not in kit (no verified price)"
+    },
+    {
+      "name": "dispatch",
+      "endpoint": "https://dispatch-x402.fly.dev",
+      "price_usdc": null,
+      "price_note": "not in kit (no verified price)"
+    },
+    {
+      "name": "dispute-forge-worker",
+      "endpoint": "https://dispute-forge-worker.raen.workers.dev",
+      "price_usdc": null,
+      "price_note": "not in kit (no verified price)"
+    }
   ],
   "how_to_pay": "POST your request; read the HTTP 402 'payment-required' header, pay accepts[].maxAmountRequired USDC to payTo on Base, retry with an X-PAYMENT header.",
   "free_tools": {
