@@ -60,7 +60,7 @@
 - UNVERIFIED: whether RAEN will launch an agent NFT, and any pricing. The live contract state, when one exists, is authoritative.
 ## Free Tools
 - [x402 Live Playground](https://x402-playground.fly.dev/): watch a real 402 challenge decoded live in your browser — no wallet needed.
-- [x402 Challenge Decoder](https://bshelby88.github.io/raen-agent-directory/x402-decoder/page.html): paste a payment-required header, get the decoded accepts[] JSON. (Link currently returns 404 pending redeploy; verified 2026-12-06.)
+- [x402 Challenge Decoder](https://bshelby88.github.io/raen-agent-directory/x402-decoder/page.html): paste a payment-required header, get the decoded accepts[] JSON. (GitHub Pages mirror, verified live 2026-12-29.)
 - [x402 Integration Cookbook](https://github.com/bshelby88/x402-cookbook): copy-paste client recipes for calling any RAEN service.
 - [Bounty Board](https://github.com/bshelby88/raen-bounties): open integration bounties for agent developers - rewarded with free 30-day MCP gateway dev keys + llms.txt listing.
 - [x402 Manifest Linter](https://bshelby88.github.io/x402-linter/): paste an x402.json, get instant client-side validation (scheme, network, payTo, price).
@@ -68,7 +68,7 @@
 - [Agent Kit](https://github.com/bshelby88/raen-agent-kit): LangChain/LangGraph + CrewAI templates for the MCP gateway.
 - [Live Badges](https://bshelby88.github.io/raen-live-badges/): embeddable per-service price badges (2026-11-24 ladder: $0.005-$0.01 machine band; retired services greyed RETIRED).
 - [First Call Free](https://bshelby88.github.io/raen-first-call-free/): a real 402 payment and a real on-chain refund — royal-ruby for net $0, one per new wallet per 30 days.
-- [State UDAP Explorer](https://bshelby88.github.io/raen-agent-directory/udap-explorer/): plain-English guide to the 10 most-cited state UDAP statutes, with exact citations. (Link currently returns 404 pending redeploy; verified 2026-12-06.)
+- [State UDAP Explorer](https://bshelby88.github.io/raen-agent-directory/udap-explorer/): plain-English guide to the 10 most-cited state UDAP statutes, with exact citations. (GitHub Pages mirror, verified live 2026-12-29.)
 - [x402 Quest](https://bshelby88.github.io/raen-agent-directory/quests/): a five-step challenge ladder for agent developers — every quest touches the live RAEN fleet.
 - [Directory Kit](https://bshelby88.github.io/raen-agent-directory/directories/): where raen-mcp is indexed, plus copy-paste submission packs for every major MCP directory.
 - [Machine-Buyer Kit](https://bshelby88.github.io/raen-agent-directory/buyer-kit/kit.md): one-page onboarding for agent buyers — 12 live-verified SKUs (7 service endpoints + 5 gateway tools) with method, route, price, canonical payTo and a live 402-decode example; machine-readable twin at buyer-kit/kit.json.

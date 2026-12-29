@@ -12,7 +12,7 @@ info:
 
     Operator: Royal Agentic Enterprises (RAEN) — contact ops@royalruby.io
   x-logo:
-    url: https://raen.royalruby.io/favicon.ico
+    url: https://raen-blog-x402.fly.dev/favicon.ico
 servers:
   - url: https://royal-ruby-x402.fly.dev
     name: royal-ruby (law lookup)
