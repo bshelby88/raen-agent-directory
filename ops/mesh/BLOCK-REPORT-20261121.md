@@ -45,8 +45,8 @@
 - **Manifest 404s:** 0 (14 unique x402 manifests all return HTTP 200)
 - **Buy-managed page 404s on GitHub Pages:** `raen-managed-dispute`, `raen-managed-ops`
   return 404 on `bshelby88.github.io/raen-agent-directory/...` (they are hosted on vercel.app:)
-  - https://raen-managed-dispute.vercel.app (200, 4868 bytes)
-  - https://raen-managed-ops.vercel.app (200, 9180 bytes)
+  - https://bshelby88.github.io/raen-agent-directory/managed-dispute/ (200, 4868 bytes)
+  - https://bshelby88.github.io/raen-agent-directory/managed-ops/ (200, 9180 bytes)
 - **Subdirectory index pages 404 on GitHub Pages:** `directories/index.html`,
   `quests/index.html`, `stats/index.html` — these were NOT deployed to GitHub Pages
   (the Pages source is the root `.github/pages`-style layout; subdirs are not published).

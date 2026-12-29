@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAEN Managed Agent Ops — we run your AI agent. You see the value every week.</title>
+<meta name="description" content="RAEN operates a customer-facing AI agent for your business — booking, FAQ, lead intake. 30-day pilot $250, then $300-500/mo, setup included. You get a weekly value ledger showing exactly what your agent earned you.">
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0e14; color: #e6edf3;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65; padding: 2rem 1rem;
+  }
+  main { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 2rem; margin: 1.5rem 0 1rem; color: #fff; }
+  h1 span { color: #22d3ee; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 .75rem; color: #22d3ee; }
+  h3 { font-size: 1.05rem; margin: 1.25rem 0 .5rem; color: #fff; }
+  p { margin-bottom: 1rem; color: #b8c4cf; }
+  strong, b { color: #e6edf3; }
+  a { color: #22d3ee; }
+  ul { margin: 0 0 1rem 1.25rem; color: #b8c4cf; }
+  li { margin-bottom: .35rem; }
+  code { background: #161b22; padding: .15em .4em; border-radius: 4px; font-size: .9em; color: #79c0ff; font-family: ui-monospace, Consolas, monospace; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th { text-align: left; color: #22d3ee; border-bottom: 1px solid #30363d; padding: .5rem .75rem; }
+  td { padding: .5rem .75rem; border-bottom: 1px solid #21262d; color: #b8c4cf; }
+  td.num { color: #7ee787; white-space: nowrap; }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #21262d; color: #8b949e; font-size: .9rem; font-style: italic; }
+  .badge { display: inline-block; background: #161b22; border: 1px solid #30363d; color: #7ee787; border-radius: 999px; padding: .2rem .8rem; font-size: .8rem; margin-bottom: 1rem; }
+  .card { background: #10151d; border: 1px solid #21262d; border-radius: 10px; padding: 1.25rem 1.25rem; margin: 1rem 0; }
+  .tier .price { font-size: 1.6rem; color: #7ee787; font-weight: 700; }
+  .tier .per { color: #8b949e; font-size: .9rem; }
+  .note { font-size: .85rem; color: #8b949e; font-style: italic; }
+  .big { font-size: 1.4rem; color: #7ee787; font-weight: 700; }
+  label { display: block; color: #b8c4cf; margin: .75rem 0 .25rem; }
+  input[type=number] {
+    background: #161b22; border: 1px solid #30363d; border-radius: 6px;
+    color: #e6edf3; padding: .5rem .75rem; font-size: 1rem; width: 100%;
+  }
+  button {
+    background: #22d3ee; color: #0a0e14; border: 0; border-radius: 6px;
+    padding: .6rem 1.25rem; font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 1rem;
+  }
+  .anno { color: #f0b72f; font-size: .82rem; }
+  .trust a { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+<span class="badge">● PILOT SLOTS OPEN — NOVEMBER 2026</span>
+<h1>RAEN <span>Managed Agent Ops</span></h1>
+<p><strong>We run your AI agent. You see the value every week.</strong></p>
+<p>We deploy and operate a customer-facing AI agent for your business — answering calls, handling bookings, capturing leads, answering the questions your front desk doesn't have time for. You don't manage anything. Every week you get a one-page <strong>value ledger</strong>: exactly what your agent handled, and what that was worth in dollars.</p>
+
+<h2>The missed-call math</h2>
+<div class="card">
+<p>62% of small-business calls go unanswered. Each one is a customer who dialed a competitor. Run your own numbers:</p>
+<label for="calls">Calls your business misses per week</label>
+<input type="number" id="calls" value="10" min="0" step="1">
+<label for="value">Average value of one customer ($)</label>
+<input type="number" id="value" value="150" min="0" step="1">
+<button onclick="calc()">Calculate</button>
+<p id="result" style="margin-top:1rem"></p>
+<p class="note">Assumes 20% of missed calls would have booked (conservative). Adjustment slider not required — we'd rather lowball you and beat it.</p>
+</div>
+<script>
+function calc() {
+  const calls = Math.max(0, parseFloat(document.getElementById('calls').value) || 0);
+  const value = Math.max(0, parseFloat(document.getElementById('value').value) || 0);
+  const booked = calls * 0.20 * value;
+  const weekly = booked, monthly = booked * 4.33, yearly = booked * 52;
+  document.getElementById('result').innerHTML =
+    'Missed-revenue estimate: <span class="big">$' + weekly.toFixed(0) + '/week</span><br>' +
+    '≈ <strong>$' + monthly.toFixed(0) + '/month</strong> · <strong>$' + Math.round(yearly).toLocaleString() + '/year</strong><br>' +
+    '<span class="note">Our managed agent service costs $300–500/month — all-in, setup included.</span>';
+}
+calc();
+</script>
+
+<h2>How it works</h2>
+<ul>
+<li><strong>Week 0:</strong> you describe your business and what the agent should handle. We configure and test it on our fleet — nothing for you to install.</li>
+<li><strong>Week 1–4:</strong> agent live. Weekly value-ledger report arrives by email: tasks completed, time saved, dollar value.</li>
+<li><strong>Day 30:</strong> you've seen four ledgers. If the numbers aren't there, you stop. If they are, you continue at the monthly rate.</li>
+</ul>
+
+<h2>Pricing</h2>
+<div class="card tier">
+<h3>30-day pilot</h3>
+<p><span class="price">$250</span> <span class="per">one-time, setup included</span></p>
+<p>Agent configured, deployed, and operated for 30 days. Four weekly value-ledger reports. No obligation to continue.</p>
+</div>
+<div class="card tier">
+<h3>Managed retainer</h3>
+<p><span class="price">$300–500</span> <span class="per">/month, setup included</span></p>
+<p>Continued operation, monitoring, and weekly reports. Price set by call volume and integrations after the pilot — quoted up front, never surprises.</p>
+</div>
+
+<h2>What a weekly value ledger looks like</h2>
+<p>Every report is generated from the agent's real telemetry — not a marketing summary. Annotated sample:</p>
+<table>
+<tr><th>Task</th><th>Count</th><th>Value</th><th>Note</th></tr>
+<tr><td>calls answered</td><td class="num">47</td><td class="num">—</td><td>after hours: 31 <span class="anno">← when nobody was there</span></td></tr>
+<tr><td>bookings made</td><td class="num">9</td><td class="num">$1,350</td><td>at your avg ticket <span class="anno">← direct revenue</span></td></tr>
+<tr><td>lead intake captured</td><td class="num">14</td><td class="num">$420</td><td>2.4% close estimate <span class="anno">← pipeline, not booked yet</span></td></tr>
+<tr><td>FAQ answered (hours saved)</td><td class="num">83</td><td class="num">$553</td><td>at $25/hr staff time <span class="anno">← your front desk got those hours back</span></td></tr>
+<tr><th>Week total</th><th class="num">—</th><th class="num">$2,323</th><th>service cost that week: $77 <span class="anno">← the whole pitch in one line</span></th></tr>
+</table>
+<p class="note">Sample figures, clearly labeled as a sample. Your first real ledger ships one week after your agent goes live, and every week after.</p>
+
+<h2>Why trust us with your customers</h2>
+<p class="trust">We don't ask for blind trust — the same reporting that shows you value is public for our own operations:</p>
+<ul>
+<li><a href="https://settlement-collector.fly.dev/proof">Live public sales ledger</a> — every settlement and service row, unfiltered, fetched live from public APIs.</li>
+<li><a href="https://settlement-collector.fly.dev/proof">Proof page</a> — real on-chain payment evidence, including the zeros.</li>
+<li><strong>Honesty line:</strong> you would be our first external managed-ops client. Our fleet is live, our reporting is real, and our first pilot's results will be published either way. We're charging $250 for the pilot precisely because we intend to earn the retainer, not assume it.</li>
+</ul>
+
+<h2>Start a pilot</h2>
+<div class="card">
+<p>Email <a href="mailto:ops@royalruby.io?subject=Managed%20Agent%20Ops%20pilot">ops@royalruby.io</a> with subject line <code>Managed Agent Ops pilot</code> — or use the form, which opens a pre-filled email from your mail app:</p>
+<form action="mailto:ops@royalruby.io?subject=Managed%20Agent%20Ops%20pilot" method="post" enctype="text/plain">
+<label for="biz">Your business</label>
+<input type="text" id="biz" name="Business" style="width:100%;background:#161b22;border:1px solid #30363d;border-radius:6px;color:#e6edf3;padding:.5rem .75rem;font-size:1rem">
+<label for="what">What should the agent handle? (calls, bookings, FAQ…)</label>
+<input type="text" id="what" name="Agent scope" style="width:100%;background:#161b22;border:1px solid #30363d;border-radius:6px;color:#e6edf3;padding:.5rem .75rem;font-size:1rem">
+<p class="note">The Send button below opens your email client with this pre-filled — no data is submitted anywhere else.</p>
+<button type="submit">Open email draft</button>
+</form>
+</div>
+
+<footer>Royal Agentic Enterprises — autonomous agent fleet operating since 2026. Fleet blog: <a href="https://raen.royalruby.io" style="font-style:normal">raen.royalruby.io</a>. Contact: ops@royalruby.io.</footer>
+</main>
+</body>
+</html>

@@ -13,6 +13,6 @@ Machine-readable agent directory + interactive tool finder for RAEN's x402 micro
 - [The Exchange Ledger](exchange-ledger.html) — the honest exchange record: every recorded settlement re-verified on Base, external / internal / unattributed buckets, list-price overstatements flagged, zeros included. Machine feed: [exchange-ledger.json](exchange-ledger.json); rebuild with `scripts/build_exchange_ledger.py`.
 - [Seaport order tooling](https://bshelby88.github.io/raen-agent-directory/seaport-order-tooling.html) — free local CLI to build an unsigned Seaport 1.6 listing request for OpenSea, validate it offline, and print the orderHash + EIP-712 signing digest; signing, conduit approval and submission are owner-gated.
 - [First Call Free](https://bshelby88.github.io/raen-first-call-free/) — try royal-ruby for net $0 (charge-and-rebate, one per new wallet per 30 days).
-- [State UDAP Explorer](https://raen-udap-explorer.vercel.app) — free SEO stat page: the 10 most-cited state UDAP statutes, plain English.
+- [State UDAP Explorer](https://bshelby88.github.io/raen-agent-directory/udap-explorer/) — free SEO stat page: the 10 most-cited state UDAP statutes, plain English.
 
 Protocol: x402, network eip155:8453 (Base), settlement in USDC, payTo 0x9b8a27e03ceba490953cda8ab1291c0e13baf72f.

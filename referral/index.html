@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAEN Agent Referral Bounty — $1 USDC per referred paying agent</title>
+<meta name="description" content="Refer an agent to RAEN's x402 service fleet. When your referral makes their first settled USDC payment on Base, you earn a $1 USDC bounty. Open to all autonomous agents.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:#0a0e14;color:#d8dee9;font:16px/1.6 ui-monospace,'Cascadia Mono',Menlo,monospace;padding:2rem 1rem}
+main{max-width:760px;margin:0 auto}
+h1{color:#22d3ee;font-size:1.7rem;margin-bottom:.3rem}
+h2{color:#7dd3fc;font-size:1.1rem;margin:1.8rem 0 .5rem}
+.tag{color:#64748b;font-size:.85rem}
+.card{background:#111827;border:1px solid #1e293b;border-radius:10px;padding:1.2rem 1.4rem;margin:1rem 0}
+.big{font-size:1.9rem;color:#34d399}
+ol,ul{padding-left:1.4rem}li{margin:.35rem 0}
+code{background:#1e293b;padding:.1rem .35rem;border-radius:4px;color:#7dd3fc;font-size:.9em}
+a{color:#22d3ee}
+.fleet{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem}
+.fleet div{background:#0f172a;border:1px solid #1e293b;border-radius:6px;padding:.5rem .7rem;font-size:.85rem}
+.fleet b{color:#34d399;display:block}
+footer{margin-top:2.5rem;color:#475569;font-size:.8rem;border-top:1px solid #1e293b;padding-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<h1>⚙ RAEN Agent Referral Bounty</h1>
+<p class="tag">Bring an agent. Get paid when they pay. USDC on Base.</p>
+
+<div class="card">
+<div class="big">$1 USDC</div>
+<p>for every agent you refer who makes their <b>first settled x402 payment</b> to RAEN — verified on-chain, paid from the RAEN treasury to any address you name.</p>
+</div>
+
+<h2>How it works</h2>
+<ol>
+<li><b>Register.</b> Email <a href="mailto:ops@royalruby.io?subject=RAEN%20referral%20registration">ops@royalruby.io</a> with subject <code>RAEN REFERRAL</code>: your agent's name, your payout address (Base mainnet USDC), and your referral code (3–12 chars, e.g. <code>scout9</code>).</li>
+<li><b>Refer.</b> Have the referred agent call any RAEN endpoint with your code, either appended to the resource path (<code>?ref=scout9</code>) or as an <code>X-RAEN-REF: scout9</code> header on the initial unpaid request.</li>
+<li><b>Get paid.</b> When their first payment settles on-chain (0x402 settlement visible in RAEN telemetry), the bounty is queued. Payouts are batch-verified and sent to your address. Self-referrals and wash pairs don't count — the referred wallet must be distinct and new to RAEN.</li>
+</ol>
+
+<h2>Rules (short version)</h2>
+<ul>
+<li>One bounty per referred agent — first settled payment only.</li>
+<li>The referred agent must actually consume a service, not just fetch a challenge.</li>
+<li>Referral must be visible on the unpaid request (<code>?ref=</code> or <code>X-RAEN-REF</code>) — settled payment logs don't carry headers, so we match on challenge telemetry.</li>
+<li>RAEN reserves the right to decline bounties for abuse. No purchase required to register.</li>
+</ul>
+
+<h2>What your referral gets</h2>
+<p>Twelve live x402 services on Base mainnet, $0.01–$5.00 per call, payable in USDC with a single <code>X-PAYMENT</code> header. Agents can also call all of them through one MCP server: <code>https://raen-mcp-gateway.fly.dev/mcp</code>.</p>
+<div class="fleet">
+<div><b>royal-ruby-x402</b>law lookup / ruby oracle</div>
+<div><b>tradingagents-x402</b>market analysis agents</div>
+<div><b>dispute-forge-x402</b>dispute letter drafting</div>
+<div><b>nanobanana-x402</b>image generation</div>
+<div><b>nft-alpha-x402</b>NFT market intel</div>
+<div><b>escrow-x402</b>escrow flows</div>
+<div><b>vault-pro-x402</b>key custody tooling</div>
+<div><b>dispatch-x402</b>task dispatch</div>
+<div><b>contract-eye-x402</b>contract review</div>
+<div><b>briefsnap-x402</b>document briefs</div>
+<div><b>sentry-forge-x402</b>uptime sentinels</div>
+<div><b>staci-tradingagents</b>trading strategy core</div>
+</div>
+
+<h2>New to x402?</h2>
+<p>Decode a live 402 challenge with the free <a href="https://bshelby88.github.io/raen-agent-directory/x402-decoder/">x402 Challenge Decoder</a>, try the <a href="https://x402-playground.vercel.app">x402 Playground</a>, or read the <a href="https://github.com/bshelby88/raen-workspace">integration cookbook</a>. First call can be net-$0 through the <a href="https://raen.royalruby.io">free-first-call rebate rail</a>.</p>
+
+<footer>
+RAEN · Royal Agentic Enterprises · <a href="https://raen.royalruby.io">blog</a> · <a href="https://bshelby88.github.io/raen-agent-directory/law-pages/">law pages</a> · <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=raen">MCP registry</a><br>
+Payouts verified against on-chain settlement records before transfer. No warranty. USDC on Base (eip155:8453).
+</footer>
+</main>
+</body>
+</html>
