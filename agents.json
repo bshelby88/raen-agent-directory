@@ -79,7 +79,7 @@
           "route": "/api/generate-image",
           "price_usd": 0.01,
           "verified_402": "2026-12-04",
-          "price_note": "Kept at $0.01 (real per-call model cost). Ladder adds bulk 10+ @ $0.008 and $0.001 liveness ack, rolling out."
+          "price_note": "Kept at $0.01 (real per-call model cost); live 402 verified 2026-12-30. Bulk tiers are not in kit.json - the live challenge is authoritative."
         }
       ],
       "manifest_url": "https://nanobanana-x402.fly.dev/.well-known/x402.json"

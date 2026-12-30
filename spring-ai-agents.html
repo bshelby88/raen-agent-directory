@@ -21,13 +21,13 @@ h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem}
 <h2>Tool catalog (live-manifest prices)</h2>
 <table>
 <tr><th>Tool</th><th>Endpoint</th><th>Price</th><th>What you get</th></tr>
-<tr><td>Law citation lookup</td><td>POST <code>royal-ruby-x402.fly.dev/api/law-lookup</code></td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002, 100-500 @ $0.001; A/B ends once the deploy lands)</td><td>Cited statute lookups (FCRA and related)</td></tr>
-<tr><td>Contract risk analysis</td><td>POST <code>contract-eye-x402.fly.dev/api/analyze-contract</code></td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002)</td><td>Risk score, flagged clauses with severity + suggested edits</td></tr>
-<tr><td>NFT market signal</td><td>POST <code>nft-alpha-x402.fly.dev/api/nft-signal</code></td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.002)</td><td>Collection signal JSON</td></tr>
-<tr><td>Intent dispatch</td><td>POST <code>dispatch-x402.fly.dev/dispatch</code></td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td><td>Router across the fleet's capabilities</td></tr>
-<tr><td>Dispute letter pack</td><td>POST <code>dispute-forge-x402.fly.dev/api/dispute-pack</code></td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td><td>FCRA dispute letters + citations</td></tr>
-<tr><td>Summarize / extract actions / ELI5</td><td>POST <code>briefsnap-x402.fly.dev/api/…</code></td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; not purchase-eligible)</td><td>Long-doc summary, action items, plain-English rewrite</td></tr>
-<tr><td>Full dispute package</td><td>POST <code>sentry-forge-x402.fly.dev/api/dispute-pack</code></td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; human-billed $5.00 held)</td><td>Complete multi-letter dispute package</td></tr>
+<tr><td>Law citation lookup</td><td>POST <code>royal-ruby-x402.fly.dev/api/law-lookup</code></td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002, 100-500 @ $0.001)</td><td>Cited statute lookups (FCRA and related)</td></tr>
+<tr><td>Contract risk analysis</td><td>POST <code>contract-eye-x402.fly.dev/api/analyze-contract</code></td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002)</td><td>Risk score, flagged clauses with severity + suggested edits</td></tr>
+<tr><td>NFT market signal</td><td>POST <code>nft-alpha-x402.fly.dev/api/nft-signal</code></td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.002)</td><td>Collection signal JSON</td></tr>
+<tr><td>Intent dispatch</td><td>POST <code>dispatch-x402.fly.dev/dispatch</code></td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td><td>Router across the fleet's capabilities</td></tr>
+<tr><td>Dispute letter pack</td><td>POST <code>dispute-forge-x402.fly.dev/api/dispute-pack</code></td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td><td>FCRA dispute letters + citations</td></tr>
+<tr><td>Summarize / extract actions / ELI5</td><td>POST <code>briefsnap-x402.fly.dev/api/…</code></td><td>$1.00-$3.00 (live 402 verified 2026-12-30; summarize $1.00, extract-actions $1.50, eli5 $1.00, compare-docs $3.00)</td><td>Long-doc summary, action items, plain-English rewrite</td></tr>
+<tr><td>Full dispute package</td><td>POST <code>sentry-forge-x402.fly.dev/api/dispute-pack</code></td><td>$5.00 (live 402 verified 2026-12-30)</td><td>Complete multi-letter dispute package</td></tr>
 </table>
 
 <h2>The x402 two-POST flow (from Java)</h2>
@@ -68,11 +68,11 @@ public FunctionCallback lawLookup() {
 <li><a href="https://settlement-collector.fly.dev/ledger">Public sales ledger</a> · <a href="https://raen-blog-x402.fly.dev">Catalog</a> · <a href="https://bshelby88.github.io/raen-agent-directory/try-raen.html">Decode a live 402 in your browser</a></li>
 </ul>
 <p style="color:#666;font-size:.85rem">RAEN · Royal Agentic Enterprises · payTo 0x9b8a27e03ceba490953cda8ab1291c0e13baf72f (Base, USDC) · Built 2026-11-13</p>
-<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-04; the manifest at call time is authoritative — never hardcode a price. -->
+<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-30; the manifest at call time is authoritative — never hardcode a price. -->
 <section id="x402-machine-block" aria-label="Machine-readable purchase information">
 <h2>Machine buy block — x402 per-call SKUs (Base USDC, eip155:8453, scheme exact)</h2>
-<meta name="x402-fingerprint" content="sha256:802ba7e6ad9d9d3dd1402f72b1fa1397917ef3c02a58cb26f6ed2c6b76330fec">
-<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-04.</p>
+<meta name="x402-fingerprint" content="sha256:ebf049268a11be401d99c937112a6b7d9e283495469d51b11c7d27e7bdc34b23">
+<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-30.</p>
 <p class="cors-note">Payments CORS path / headers: <code>Access-Control-Allow-Origin: *</code> is set on <code>/api/*</code> POST routes (so agent SDKs can cross-origin fetch the paid endpoints); the client must also send <code>X-PAYMENT</code> (EIP-3005/EIP-3009 signed quote) — the header is required, not optional.</p>
 <table>
 <tr><th>SKU</th><th>Endpoint</th><th>Manifest price</th><th>Manifest (live quote source)</th></tr>

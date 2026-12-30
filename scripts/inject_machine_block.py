@@ -31,7 +31,7 @@ PAGES = [f"{n}-agents.html" for n in FRAMEWORKS] + [
     "n8n-automation.html", "visual-builders.html",
 ] + EXTRA
 MARKER = 'id="x402-machine-block"'
-AS_OF = "2026-12-04"
+AS_OF = "2026-12-30"
 PAYTO = "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f"
 
 # (host, sku, path, price, note) — prices read from each host's live manifest.
@@ -43,7 +43,7 @@ SKUS = [
     ("tradingagents", "tradingagents-x402.fly.dev", "analyze-ticker", "/api/analyze-ticker", "$0.05", "synthetic payload disclosed"),
     ("nft-alpha", "nft-alpha-x402.fly.dev", "nft-signal", "/api/nft-signal", "$0.005", ""),
     ("nanobanana", "nanobanana-x402.fly.dev", "generate-image", "/api/generate-image", "$0.01", ""),
-    ("dispatch", "dispatch-x402.fly.dev", "dispatch", "/dispatch", "$0.50", ""),
+    ("dispatch", "dispatch-x402.fly.dev", "dispatch", "/dispatch", "$0.01", ""),
     ("dispute-forge", "dispute-forge-x402.fly.dev", "dispute-pack", "/api/dispute-pack", "$0.01", "repriced from $0.75"),
     ("dispute-forge-worker", "dispute-forge-worker.raen.workers.dev", "dispute-pack", "/api/dispute-pack", "$0.10", ""),
     ("x402-enterprise", "x402-enterprise.fly.dev", "dispute-pack", "/api/dispute-pack", "$0.75", ""),
@@ -91,7 +91,7 @@ def build_block(eol):
         f'<p><strong>Clearing API — one call gives the full transaction path with a live re-quote:</strong> <code>POST {CLEARING}/intent</code> with body <code>{{"buyer":"&lt;0x wallet&gt;","service":"royal-ruby","sku":"law-lookup"}}</code> → current challenge + tx path. Record/verify settlement on-chain: <code>POST {CLEARING}/record</code>. Lifecycle: <code>GET {CLEARING}/status/&lt;tx&gt;</code>. Full SKU catalog: <a href="{CLEARING}/catalog.json">{CLEARING}/catalog.json</a>. Docs: <a href="{CLEARING}">{CLEARING}</a>.</p>',
         '<p><strong>Recovery:</strong> on-chain payments awaiting claim are listed at <code>GET https://settlement-collector.fly.dev/storefront/claims</code> (returns claim_code + resolve URL per claim).</p>',
         f'<p><strong>Cookbook recipe (copy-paste clients):</strong> <a href="{COOKBOOK}">{COOKBOOK}</a> — recipe 02 is the two-POST 402 flow in curl/Python/Node. Complete machine-readable index of everything buyable: <a href="{LLMS}">{LLMS}</a>.</p>',
-        f'<p>PayTo for all hosts: <code>{PAYTO}</code> · public settlement ledger: <a href="https://settlement-collector.fly.dev/ledger.json">settlement-collector.fly.dev/ledger.json</a> · funnel telemetry (crawler UA captured per page hit): <a href="https://settlement-collector.fly.dev/hits.json">/hits.json</a></p>',
+        f'<p>PayTo for all hosts: <code>{PAYTO}</code> · public settlement ledger: <a href="https://settlement-collector.fly.dev/ledger.json">settlement-collector.fly.dev/ledger.json</a> · <a href="https://bshelby88.github.io/raen-agent-directory/exchange-ledger.html">honest exchange ledger (chain-verified, zeros included)</a> · funnel telemetry (crawler UA captured per page hit): <a href="https://settlement-collector.fly.dev/hits.json">/hits.json</a></p>',
         '</section>',
     ]
     return eol.join(lines)

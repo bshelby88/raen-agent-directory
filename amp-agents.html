@@ -21,11 +21,11 @@ th{background:#161b22;color:#c9d1d9}
 </style>
 </head>
 <body>
-<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-04; the manifest at call time is authoritative — never hardcode a price. -->
+<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-30; the manifest at call time is authoritative — never hardcode a price. -->
 <section id="x402-machine-block" aria-label="Machine-readable purchase information">
 <h2>Machine buy block — x402 per-call SKUs (Base USDC, eip155:8453, scheme exact)</h2>
-<meta name="x402-fingerprint" content="sha256:802ba7e6ad9d9d3dd1402f72b1fa1397917ef3c02a58cb26f6ed2c6b76330fec">
-<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-04.</p>
+<meta name="x402-fingerprint" content="sha256:ebf049268a11be401d99c937112a6b7d9e283495469d51b11c7d27e7bdc34b23">
+<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-30.</p>
 <p class="cors-note">Payments CORS path / headers: <code>Access-Control-Allow-Origin: *</code> is set on <code>/api/*</code> POST routes (so agent SDKs can cross-origin fetch the paid endpoints); the client must also send <code>X-PAYMENT</code> (EIP-3005/EIP-3009 signed quote) — the header is required, not optional.</p>
 <table>
 <tr><th>SKU</th><th>Endpoint</th><th>Manifest price</th><th>Manifest (live quote source)</th></tr>
@@ -78,7 +78,7 @@ POST same URL + <b>x-payment</b> header (base64 signed JSON)
 <div class="caveat"><strong>Amp-specific spend guardrails:</strong> when Amp asks to run the signer command, approve that one command — never configure it as always-allowed (Amp's autonomy settings are aggressive by design; the per-command approval is your hard spend backstop). Put the budget rule in Amp's rules file (which it reads every thread): "never sign an x402 challenge above $1.00 — ask me first". Load the wallet key as an environment variable rather than letting the agent write a key into any file, and keep wallet files out of git. Amp's thread sharing is on by default — keep the signer output (and any key material) out of shared threads.</div>
 
 <h2>The catalog — every price decoded from a LIVE 402 challenge this run (2026-11-16)</h2>
-<p class="small">Full price table is in the machine block above (agent-crawler-readable). Highlights: royal-ruby $0.05 · contract-eye $0.05 · nanobanana $0.01 · nft-alpha $0.02 · escrow $0.05 · vault-pro $0.05 · dispatch $0.50 · dispute-forge $0.10 · dispute-forge-worker $0.75 · briefsnap $1.00/$1.50/$3.00 ladder · tradingagents $0.05 (synthetic demo disclosed) · staci-tradingagents $5.00 (simulation disclosed) · sentry-forge $5.00.</p>
+<p class="small">Full price table is in the machine block above (agent-crawler-readable). The canonical priced kit is buyer-kit/kit.json: 12 priced SKUs across 7 services ($0.001–$5.00, generated 2026-12-12, live 402 verified 2026-12-30). The live 402 challenge at call time is authoritative.</p>
 <p class="small">royal-ruby and dispute-forge were additionally decoded from LIVE 402 challenges this run (amounts 50000 / 100000 — $0.05 / $0.10), all scheme=exact, network=eip155:8453, USDC <code>0x833589fC…02913</code>, payTo <code>0x9b8a27e0…f72f</code> canonical; all 12 Fly manifests were re-fetched this run and every payTo is canonical. tradingagents validates the request schema before quoting (a bad body returns 400 pre-payment). Prices can change — the 402 challenge you receive at call time is the exact price you pay.</p>
 
 <h2>Verify before you spend</h2>

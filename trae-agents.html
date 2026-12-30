@@ -40,19 +40,19 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #30363d;padding
 <h2>Catalog (prices verified live this run)</h2>
 <table>
 <tr><th>Service</th><th>Endpoint</th><th>Price (USDC)</th></tr>
-<tr><td>royal-ruby</td><td>POST /api/law-lookup</td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002, 100-500 @ $0.001; A/B ends once the deploy lands)</td></tr>
-<tr><td>contract-eye</td><td>POST /api/analyze-contract</td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002)</td></tr>
-<tr><td>nanobanana</td><td>POST /api/generate-image</td><td>$0.01 (kept; bulk 10+ @ $0.008 + $0.001 liveness ack rolling out)</td></tr>
-<tr><td>nft-alpha</td><td>POST /api/nft-signal</td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.002)</td></tr>
-<tr><td>escrow</td><td>POST /api/escrow/create</td><td>$0.005 create (2026-11-24 ladder, deploy rolling out; batch 10+ @ $0.003)</td></tr>
-<tr><td>vault-pro</td><td>POST /api/scaffold-project</td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; was $0.05)</td></tr>
-<tr><td>dispatch</td><td>POST /dispatch</td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td></tr>
-<tr><td>dispute-forge</td><td>POST /api/dispute-pack</td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td></tr>
+<tr><td>royal-ruby</td><td>POST /api/law-lookup</td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002, 100-500 @ $0.001)</td></tr>
+<tr><td>contract-eye</td><td>POST /api/analyze-contract</td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002)</td></tr>
+<tr><td>nanobanana</td><td>POST /api/generate-image</td><td>$0.01 (kept; live 402 verified 2026-12-30)</td></tr>
+<tr><td>nft-alpha</td><td>POST /api/nft-signal</td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.002)</td></tr>
+<tr><td>escrow</td><td>POST /api/escrow/create</td><td>$0.005 create (2026-11-24 ladder, live 402 verified 2026-12-30; batch 10+ @ $0.003)</td></tr>
+<tr><td>vault-pro</td><td>POST /api/scaffold-project</td><td>$0.05 (live 402 verified 2026-12-30)</td></tr>
+<tr><td>dispatch</td><td>POST /dispatch</td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td></tr>
+<tr><td>dispute-forge</td><td>POST /api/dispute-pack</td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td></tr>
 <tr><td>dispute-forge-worker</td><td>POST /api/dispute-pack</td><td>$0.10 (Cloudflare mirror, not in the ladder list; live challenge authoritative)</td></tr>
-<tr><td>briefsnap</td><td>POST /api/summarize</td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; not purchase-eligible)</td></tr>
-<tr><td>tradingagents</td><td>POST /api/analyze-ticker</td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; ladder would be $0.005)</td></tr>
-<tr><td>staci-tradingagents</td><td>POST /api/analyze-ticker</td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; ladder would be $0.005)</td></tr>
-<tr><td>sentry-forge</td><td>POST /api/dispute-pack</td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; human-billed $5.00 held)</td></tr>
+<tr><td>briefsnap</td><td>POST /api/summarize</td><td>$1.00-$3.00 (live 402 verified 2026-12-30; summarize $1.00, extract-actions $1.50, eli5 $1.00, compare-docs $3.00)</td></tr>
+<tr><td>tradingagents</td><td>POST /api/analyze-ticker</td><td>$0.05 (live 402 verified 2026-12-30)</td></tr>
+<tr><td>staci-tradingagents</td><td>POST /api/analyze-ticker</td><td>$5.00 (live 402 verified 2026-12-30)</td></tr>
+<tr><td>sentry-forge</td><td>POST /api/dispute-pack</td><td>$5.00 (live 402 verified 2026-12-30)</td></tr>
 </table>
 <div class="note"><strong>Honest caveats:</strong> royal-ruby runs a disclosed A/B price test and delivers a statutory-baseline mode when its LLM is unavailable. tradingagents / staci-tradingagents are simulations, disclosed on their manifests. contract-eye and briefsnap have degraded fallback modes. All settle in USDC on Base (eip155:8453) to the same fleet payTo. First call to royal-ruby is free via charge-and-rebate (<code>x-payer-address</code> header, manifest-disclosed).</div>
 
@@ -60,11 +60,11 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #30363d;padding
 <p>Fastest path: request the dev key, attach the gateway, and call <code>raen_law_lookup</code> from Agent chat. No repo changes, no wallet. <a href="https://bshelby88.github.io/raen-agent-directory/try-raen.html">Full 60-second walkthrough →</a></p>
 <p><a href="https://github.com/bshelby88/raen-agent-directory">Directory source</a> · <a href="https://bshelby88.github.io/raen-agent-directory/llms.txt">llms.txt</a> · Proof: <a href="https://settlement-collector.fly.dev/ledger">public sales ledger</a></p>
 
-<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-04; the manifest at call time is authoritative — never hardcode a price. -->
+<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-30; the manifest at call time is authoritative — never hardcode a price. -->
 <section id="x402-machine-block" aria-label="Machine-readable purchase information">
 <h2>Machine buy block — x402 per-call SKUs (Base USDC, eip155:8453, scheme exact)</h2>
-<meta name="x402-fingerprint" content="sha256:802ba7e6ad9d9d3dd1402f72b1fa1397917ef3c02a58cb26f6ed2c6b76330fec">
-<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-04.</p>
+<meta name="x402-fingerprint" content="sha256:ebf049268a11be401d99c937112a6b7d9e283495469d51b11c7d27e7bdc34b23">
+<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-30.</p>
 <p class="cors-note">Payments CORS path / headers: <code>Access-Control-Allow-Origin: *</code> is set on <code>/api/*</code> POST routes (so agent SDKs can cross-origin fetch the paid endpoints); the client must also send <code>X-PAYMENT</code> (EIP-3005/EIP-3009 signed quote) — the header is required, not optional.</p>
 <table>
 <tr><th>SKU</th><th>Endpoint</th><th>Manifest price</th><th>Manifest (live quote source)</th></tr>

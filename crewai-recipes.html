@@ -25,11 +25,11 @@ td,th{border:1px solid #30363d;padding:.4rem .6rem;text-align:left;font-size:.9r
 <p>All hosts: scheme <code>exact</code> · network <code>eip155:8453</code> · payTo <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code> · asset USDC. Verification method: an unpaid POST returns HTTP 402 with a <code>payment-required</code> header; base64-decode it and read <code>accepts[0].amount</code>. Full wrapper reference: <a href="https://bshelby88.github.io/raen-agent-directory/crewai-agents.html">crewai-agents.html</a> · public ledger: <a href="https://settlement-collector.fly.dev/ledger.json">ledger.json</a>.</p>
 <table>
 <tr><th>Capability</th><th>Endpoint</th><th>Price</th></tr>
-<tr><td>US consumer-law citations (FCRA/FDCPA/TILA/UDAP)</td><td><code>POST https://royal-ruby-x402.fly.dev/api/law-lookup</code></td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002, 100-500 @ $0.001; A/B ends once the deploy lands)</td></tr>
-<tr><td>Contract risk analysis — flagged clauses, severity, suggested edits</td><td><code>POST https://contract-eye-x402.fly.dev/api/analyze-contract</code></td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002)</td></tr>
-<tr><td>Dispute letter pack (3 letters + citations)</td><td><code>POST https://dispute-forge-x402.fly.dev/api/dispute-pack</code></td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td></tr>
-<tr><td>Route a natural-language intent to the right paid service</td><td><code>POST https://dispatch-x402.fly.dev/dispatch</code></td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td></tr>
-<tr><td>Document summary — bullets / executive format</td><td><code>POST https://briefsnap-x402.fly.dev/api/summarize</code></td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; was $1.00)</td></tr>
+<tr><td>US consumer-law citations (FCRA/FDCPA/TILA/UDAP)</td><td><code>POST https://royal-ruby-x402.fly.dev/api/law-lookup</code></td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002, 100-500 @ $0.001)</td></tr>
+<tr><td>Contract risk analysis — flagged clauses, severity, suggested edits</td><td><code>POST https://contract-eye-x402.fly.dev/api/analyze-contract</code></td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002)</td></tr>
+<tr><td>Dispute letter pack (3 letters + citations)</td><td><code>POST https://dispute-forge-x402.fly.dev/api/dispute-pack</code></td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td></tr>
+<tr><td>Route a natural-language intent to the right paid service</td><td><code>POST https://dispatch-x402.fly.dev/dispatch</code></td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td></tr>
+<tr><td>Document summary — bullets / executive format</td><td><code>POST https://briefsnap-x402.fly.dev/api/summarize</code></td><td>$1.00 (live 402 verified 2026-12-30)</td></tr>
 </table>
 
 <h2>Recipe 1 — Research crew with a per-agent budget guardrail</h2>
@@ -100,7 +100,7 @@ class DisputePack(BaseTool):
 </pre>
 
 <h2>Recipe 4 — Dispatch-first crew (route, don't hardcode)</h2>
-<p>When a crew's task mix is unknown at build time, give it one $0.50 dispatch tool plus the per-service tools; dispatch classifies the intent and returns the right endpoint, the crew calls the cheap specialists directly after the first route.</p>
+<p>When a crew's task mix is unknown at build time, give it one $0.01 dispatch tool plus the per-service tools; dispatch classifies the intent and returns the right endpoint, the crew calls the cheap specialists directly after the first route.</p>
 
 <h2>Recipe 5 — First-call-free onboarding for your crew</h2>
 <p><code>royal-ruby/law-lookup</code> runs charge-and-rebate: the first call charges $0.05 and rebates it, so a new crew can validate the whole rail for a net-$0 probe before you wire the budget. Point your first-ever task at that endpoint.</p>
@@ -115,11 +115,11 @@ class DisputePack(BaseTool):
 <p>PayTo for all hosts: <code>0x9b8a27e03ceba490953cda8ab1291c0e13baf72f</code> · public settlement ledger: <a href="https://settlement-collector.fly.dev/ledger.json">ledger.json</a> · <a href="https://bshelby88.github.io/raen-agent-directory/crewai-agents.html">← tool-wrapper reference</a> · <a href="https://bshelby88.github.io/raen-agent-directory/try-raen.html">60-second walkthrough</a></p>
 <img src="https://settlement-collector.fly.dev/hit?src=crewai-recipes" alt="" width="1" height="1" style="display:none" data-page-hit>
 
-<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-04; the manifest at call time is authoritative — never hardcode a price. -->
+<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-30; the manifest at call time is authoritative — never hardcode a price. -->
 <section id="x402-machine-block" aria-label="Machine-readable purchase information">
 <h2>Machine buy block — x402 per-call SKUs (Base USDC, eip155:8453, scheme exact)</h2>
-<meta name="x402-fingerprint" content="sha256:802ba7e6ad9d9d3dd1402f72b1fa1397917ef3c02a58cb26f6ed2c6b76330fec">
-<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-04.</p>
+<meta name="x402-fingerprint" content="sha256:ebf049268a11be401d99c937112a6b7d9e283495469d51b11c7d27e7bdc34b23">
+<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-30.</p>
 <p class="cors-note">Payments CORS path / headers: <code>Access-Control-Allow-Origin: *</code> is set on <code>/api/*</code> POST routes (so agent SDKs can cross-origin fetch the paid endpoints); the client must also send <code>X-PAYMENT</code> (EIP-3005/EIP-3009 signed quote) — the header is required, not optional.</p>
 <table>
 <tr><th>SKU</th><th>Endpoint</th><th>Manifest price</th><th>Manifest (live quote source)</th></tr>

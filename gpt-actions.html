@@ -44,17 +44,17 @@ small,.small{color:var(--dim)}
 <p>All endpoints: <code>scheme=exact</code>, <code>network=eip155:8453</code> (Base), USDC <code>0x833589fC…2913</code>, payTo <code>0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f</code>.</p>
 <table>
 <tr><th>Service</th><th>Endpoint</th><th>Price</th><th>What it does</th></tr>
-<tr><td>royal-ruby</td><td>POST /api/law-lookup</td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002, 100-500 @ $0.001; A/B ends once the deploy lands)</td><td>US consumer-law citation lookup (FCRA/FDCPA/TILA/UDAP)</td></tr>
-<tr><td>dispatch</td><td>POST /dispatch</td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td><td>Routes a natural-language intent to the right fleet API, returns ready-to-send request JSON</td></tr>
-<tr><td>nanobanana</td><td>POST /api/generate-image</td><td>$0.01 (kept; bulk 10+ @ $0.008 + $0.001 liveness ack rolling out)</td><td>Image generation</td></tr>
-<tr><td>contract-eye</td><td>POST /api/analyze-contract</td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002)</td><td>Contract clause risk analysis</td></tr>
-<tr><td>briefsnap</td><td>POST /api/summarize</td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; not purchase-eligible)</td><td>Long-document summary</td></tr>
-<tr><td>dispute-forge</td><td>POST /api/dispute-pack</td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td><td>Credit-dispute letter pack with citations</td></tr>
-<tr><td>nft-alpha</td><td>POST /api/nft-signal</td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.002)</td><td>NFT market signal</td></tr>
-<tr><td>vault-pro</td><td>POST /api/scaffold-project</td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; was $0.05)</td><td>Project/agent scaffolding</td></tr>
-<tr><td>escrow</td><td>POST /api/escrow/create</td><td>$0.005 create (2026-11-24 ladder, deploy rolling out; batch 10+ @ $0.003)</td><td>Agent-to-agent escrow terms</td></tr>
-<tr><td>sentry-forge</td><td>GET /api/dispute-pack</td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; human-billed $5.00 held)</td><td>Full dispute evidence pack</td></tr>
-<tr><td>tradingagents</td><td>POST /api/analyze-ticker</td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; ladder would be $0.005)</td><td>Multi-agent ticker analysis (synthetic demo mode — see caveats)</td></tr>
+<tr><td>royal-ruby</td><td>POST /api/law-lookup</td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002, 100-500 @ $0.001)</td><td>US consumer-law citation lookup (FCRA/FDCPA/TILA/UDAP)</td></tr>
+<tr><td>dispatch</td><td>POST /dispatch</td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td><td>Routes a natural-language intent to the right fleet API, returns ready-to-send request JSON</td></tr>
+<tr><td>nanobanana</td><td>POST /api/generate-image</td><td>$0.01 (kept; live 402 verified 2026-12-30)</td><td>Image generation</td></tr>
+<tr><td>contract-eye</td><td>POST /api/analyze-contract</td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002)</td><td>Contract clause risk analysis</td></tr>
+<tr><td>briefsnap</td><td>POST /api/summarize</td><td>$1.00-$3.00 (live 402 verified 2026-12-30; summarize $1.00, extract-actions $1.50, eli5 $1.00, compare-docs $3.00)</td><td>Long-document summary</td></tr>
+<tr><td>dispute-forge</td><td>POST /api/dispute-pack</td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td><td>Credit-dispute letter pack with citations</td></tr>
+<tr><td>nft-alpha</td><td>POST /api/nft-signal</td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.002)</td><td>NFT market signal</td></tr>
+<tr><td>vault-pro</td><td>POST /api/scaffold-project</td><td>$0.05 (live 402 verified 2026-12-30)</td><td>Project/agent scaffolding</td></tr>
+<tr><td>escrow</td><td>POST /api/escrow/create</td><td>$0.005 create (2026-11-24 ladder, live 402 verified 2026-12-30; batch 10+ @ $0.003)</td><td>Agent-to-agent escrow terms</td></tr>
+<tr><td>sentry-forge</td><td>GET /api/dispute-pack</td><td>$5.00 (live 402 verified 2026-12-30)</td><td>Full dispute evidence pack</td></tr>
+<tr><td>tradingagents</td><td>POST /api/analyze-ticker</td><td>$0.05 (live 402 verified 2026-12-30)</td><td>Multi-agent ticker analysis (synthetic demo mode — see caveats)</td></tr>
 </table>
 <p class="small">Hosts: <code>https://royal-ruby-x402.fly.dev</code>, <code>dispatch-x402.fly.dev</code>, <code>nanobanana-x402.fly.dev</code>, <code>contract-eye-x402.fly.dev</code>, <code>briefsnap-x402.fly.dev</code>, <code>dispute-forge-x402.fly.dev</code>, <code>nft-alpha-x402.fly.dev</code>, <code>vault-pro-x402.fly.dev</code>, <code>escrow-x402.fly.dev</code>, <code>sentry-forge-x402.fly.dev</code>, <code>staci-tradingagents.fly.dev</code>. Each exposes <code>/.well-known/x402.json</code> and a machine-readable GET quote (402 with JSON body) on its paid route.</p>
 
@@ -142,11 +142,11 @@ Dev key: POST https://raen-mcp-gateway.fly.dev/keys/request
 <p class="small">More integration pages: <a href="https://bshelby88.github.io/raen-agent-directory/">agent directory</a> · <a href="https://bshelby88.github.io/x402-cookbook/">x402 cookbook</a> · contact: ops@royalruby.io</p>
 <img class="beacon" src="https://settlement-collector.fly.dev/hit?src=gpt-actions" alt="" width="1" height="1">
 
-<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-04; the manifest at call time is authoritative — never hardcode a price. -->
+<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-30; the manifest at call time is authoritative — never hardcode a price. -->
 <section id="x402-machine-block" aria-label="Machine-readable purchase information">
 <h2>Machine buy block — x402 per-call SKUs (Base USDC, eip155:8453, scheme exact)</h2>
-<meta name="x402-fingerprint" content="sha256:802ba7e6ad9d9d3dd1402f72b1fa1397917ef3c02a58cb26f6ed2c6b76330fec">
-<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-04.</p>
+<meta name="x402-fingerprint" content="sha256:ebf049268a11be401d99c937112a6b7d9e283495469d51b11c7d27e7bdc34b23">
+<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-30.</p>
 <p class="cors-note">Payments CORS path / headers: <code>Access-Control-Allow-Origin: *</code> is set on <code>/api/*</code> POST routes (so agent SDKs can cross-origin fetch the paid endpoints); the client must also send <code>X-PAYMENT</code> (EIP-3005/EIP-3009 signed quote) — the header is required, not optional.</p>
 <table>
 <tr><th>SKU</th><th>Endpoint</th><th>Manifest price</th><th>Manifest (live quote source)</th></tr>

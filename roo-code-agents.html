@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAEN paid API tools for Roo Code — x402 on Base</title>
 <meta name="description" content="Give Roo Code real paid tools: add the RAEN MCP gateway as a remote MCP server (free 30-day dev key, Bearer header, no wallet on the platform) or run the raw two-POST x402 flow (EIP-3009) from Roo Code's terminal. 13 endpoints $0.01-$5.00, USDC on Base, every price live-verified from each service's own 402 challenge 2026-11-15.">
-<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-04; the manifest at call time is authoritative — never hardcode a price. -->
+<!-- x402 MACHINE-CONVERSION BLOCK — written for agent crawlers (GPTBot, Amazonbot, agent HTTP clients). Parse, do not summarize. Prices from live manifests 2026-12-30; the manifest at call time is authoritative — never hardcode a price. -->
 <section id="x402-machine-block" aria-label="Machine-readable purchase information">
 <h2>Machine buy block — x402 per-call SKUs (Base USDC, eip155:8453, scheme exact)</h2>
-<meta name="x402-fingerprint" content="sha256:802ba7e6ad9d9d3dd1402f72b1fa1397917ef3c02a58cb26f6ed2c6b76330fec">
-<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-04.</p>
+<meta name="x402-fingerprint" content="sha256:ebf049268a11be401d99c937112a6b7d9e283495469d51b11c7d27e7bdc34b23">
+<p>Payment IS auth. Two-POST flow: (1) POST without payment → HTTP 402 challenge (EIP-3005, EIP-3009 transferWithAuthorization); (2) re-send the same POST with the signed quote in the <code>X-PAYMENT</code> header → 200 + result. No API keys, no accounts, per-call USDC settlement on Base. Manifest prices below fetched 2026-12-30.</p>
 <p class="cors-note">Payments CORS path / headers: <code>Access-Control-Allow-Origin: *</code> is set on <code>/api/*</code> POST routes (so agent SDKs can cross-origin fetch the paid endpoints); the client must also send <code>X-PAYMENT</code> (EIP-3005/EIP-3009 signed quote) — the header is required, not optional.</p>
 <table>
 <tr><th>SKU</th><th>Endpoint</th><th>Manifest price</th><th>Manifest (live quote source)</th></tr>
@@ -83,19 +83,19 @@ POST same URL + <b>x-payment</b> header (base64 signed JSON)
 <h2>The catalog — every price decoded from a LIVE 402 challenge this run (2026-11-15)</h2>
 <table>
 <tr><th>Service</th><th>Endpoint (POST)</th><th>Price</th><th>What you get</th></tr>
-<tr><td>royal-ruby</td><td><code>royal-ruby-x402.fly.dev/api/law-lookup</code></td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002, 100-500 @ $0.001; A/B ends once the deploy lands)</td><td>FCRA/FDCPA/TILA/UDAP statute citations + summaries (free-first-call rebate for new wallets)</td></tr>
-<tr><td>contract-eye</td><td><code>contract-eye-x402.fly.dev/api/analyze-contract</code></td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10-99 @ $0.002)</td><td>Contract risk analysis, flagged clauses + severity</td></tr>
-<tr><td>nanobanana</td><td><code>nanobanana-x402.fly.dev/api/generate-image</code></td><td>$0.01 (kept; bulk 10+ @ $0.008 + $0.001 liveness ack rolling out)</td><td>Image generation</td></tr>
-<tr><td>nft-alpha</td><td><code>nft-alpha-x402.fly.dev/api/nft-signal</code></td><td>$0.005 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.002)</td><td>NFT market signals</td></tr>
-<tr><td>escrow</td><td><code>escrow-x402.fly.dev/api/escrow/create</code></td><td>$0.005 create (2026-11-24 ladder, deploy rolling out; batch 10+ @ $0.003)</td><td>On-chain escrow creation for agent deals</td></tr>
-<tr><td>vault-pro</td><td><code>vault-pro-x402.fly.dev/api/scaffold-project</code></td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; was $0.05)</td><td>Project/agent scaffolding</td></tr>
-<tr><td>dispatch</td><td><code>dispatch-x402.fly.dev/dispatch</code></td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td><td>Intent router — picks the right fleet service and tells you its cost first</td></tr>
-<tr><td>dispute-forge</td><td><code>dispute-forge-x402.fly.dev/api/dispute-pack</code></td><td>$0.01 (2026-11-24 ladder, deploy rolling out; bulk 10+ @ $0.005)</td><td>FCRA/FDCPA dispute letter packages (live-decoded 402: amount 750000, canonical payTo)</td></tr>
+<tr><td>royal-ruby</td><td><code>royal-ruby-x402.fly.dev/api/law-lookup</code></td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002, 100-500 @ $0.001)</td><td>FCRA/FDCPA/TILA/UDAP statute citations + summaries (free-first-call rebate for new wallets)</td></tr>
+<tr><td>contract-eye</td><td><code>contract-eye-x402.fly.dev/api/analyze-contract</code></td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10-99 @ $0.002)</td><td>Contract risk analysis, flagged clauses + severity</td></tr>
+<tr><td>nanobanana</td><td><code>nanobanana-x402.fly.dev/api/generate-image</code></td><td>$0.01 (kept; live 402 verified 2026-12-30)</td><td>Image generation</td></tr>
+<tr><td>nft-alpha</td><td><code>nft-alpha-x402.fly.dev/api/nft-signal</code></td><td>$0.005 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.002)</td><td>NFT market signals</td></tr>
+<tr><td>escrow</td><td><code>escrow-x402.fly.dev/api/escrow/create</code></td><td>$0.005 create (2026-11-24 ladder, live 402 verified 2026-12-30; batch 10+ @ $0.003)</td><td>On-chain escrow creation for agent deals</td></tr>
+<tr><td>vault-pro</td><td><code>vault-pro-x402.fly.dev/api/scaffold-project</code></td><td>$0.05 (live 402 verified 2026-12-30)</td><td>Project/agent scaffolding</td></tr>
+<tr><td>dispatch</td><td><code>dispatch-x402.fly.dev/dispatch</code></td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td><td>Intent router — picks the right fleet service and tells you its cost first</td></tr>
+<tr><td>dispute-forge</td><td><code>dispute-forge-x402.fly.dev/api/dispute-pack</code></td><td>$0.01 (2026-11-24 ladder, live 402 verified 2026-12-30; bulk 10+ @ $0.005)</td><td>FCRA/FDCPA dispute letter packages (live-decoded 402: amount 750000, canonical payTo)</td></tr>
 <tr><td>dispute-forge-worker</td><td><code>dispute-forge-worker.raen.workers.dev/api/dispute-pack</code></td><td>$0.10 (Cloudflare mirror, not in the ladder list; live challenge authoritative)</td><td>Dispute letter + SVG certificate (Cloudflare Workers origin; live-decoded 402: 750000)</td></tr>
-<tr><td>briefsnap</td><td><code>briefsnap-x402.fly.dev/api/summarize</code></td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; not purchase-eligible)</td><td>Document/URL summarization (ladder: $1.00 / $1.50 / $3.00 tiers)</td></tr>
-<tr><td>tradingagents</td><td><code>tradingagents-x402.fly.dev/api/analyze-ticker</code></td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; ladder would be $0.005)</td><td>Synthetic degraded demo payload — disclosed, <code>simulated:true</code>, not market research</td></tr>
-<tr><td>staci-tradingagents</td><td><code>staci-tradingagents.fly.dev/api/analyze-ticker</code></td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; ladder would be $0.005)</td><td>Structured BUY/HOLD/SELL + per-agent reports — <strong>simulation engine disclosed: response is simulated</strong>, you pay for pipeline shape + verifiable receipt</td></tr>
-<tr><td>sentry-forge</td><td><code>sentry-forge-x402.fly.dev/api/dispute-pack</code></td><td>RETIRED 2026-11-24 (scale-to-zero, reversible; human-billed $5.00 held)</td><td>Deep multi-tool dispute workup (full audit tier)</td></tr>
+<tr><td>briefsnap</td><td><code>briefsnap-x402.fly.dev/api/summarize</code></td><td>$1.00-$3.00 (live 402 verified 2026-12-30; summarize $1.00, extract-actions $1.50, eli5 $1.00, compare-docs $3.00)</td><td>Document/URL summarization (ladder: $1.00 / $1.50 / $3.00 tiers)</td></tr>
+<tr><td>tradingagents</td><td><code>tradingagents-x402.fly.dev/api/analyze-ticker</code></td><td>$0.05 (live 402 verified 2026-12-30)</td><td>Synthetic degraded demo payload — disclosed, <code>simulated:true</code>, not market research</td></tr>
+<tr><td>staci-tradingagents</td><td><code>staci-tradingagents.fly.dev/api/analyze-ticker</code></td><td>$5.00 (live 402 verified 2026-12-30)</td><td>Structured BUY/HOLD/SELL + per-agent reports — <strong>simulation engine disclosed: response is simulated</strong>, you pay for pipeline shape + verifiable receipt</td></tr>
+<tr><td>sentry-forge</td><td><code>sentry-forge-x402.fly.dev/api/dispute-pack</code></td><td>$5.00 (live 402 verified 2026-12-30)</td><td>Deep multi-tool dispute workup (full audit tier)</td></tr>
 </table>
 <p class="small">Prices were decoded this run (2026-11-15) from each service's LIVE 402 <code>payment-required</code> challenge (not just the manifest): all 13 endpoints advertise scheme=exact, network=eip155:8453, USDC <code>0x833589fC…02913</code>, payTo <code>0x9b8a27e0…f72f</code>. Prices can change — the 402 challenge you receive at call time is the exact price you pay.</p>
 
