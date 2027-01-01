@@ -1,6 +1,6 @@
 # RAEN Machine-Buyer Onboarding Kit
 
-Generated 2026-12-12T20:02:35.365926+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
+Generated 2027-01-01T21:10:27.691763+00:00 by `machine-buyer-kit.py` (Tiffany Innovation #3).
 Every price below is decoded from a LIVE 402 challenge, cheapest first.
 
 ## How to pay (x402 exact, Base USDC)
@@ -72,14 +72,18 @@ python3 schemas.py --format mcp > tools.json
 |---|---|---|---|---|
 | $0.001 | raen-mcp-gateway | raen_ticker_analysis | `https://raen-mcp-gateway.fly.dev/mcp` | yes |
 | $0.001 | royal-ruby | ping | `https://royal-ruby-x402.fly.dev/api/ping` | yes |
+| $0.002 | opensea-swap | swap-quote | `https://opensea-swap-x402.fly.dev/api/swap-quote` | yes |
 | $0.005 | contract-eye | analyze-contract | `https://contract-eye-x402.fly.dev/api/analyze-contract` | yes |
 | $0.005 | raen-mcp-gateway | raen_law_lookup | `https://raen-mcp-gateway.fly.dev/mcp` | yes |
 | $0.005 | raen-mcp-gateway | raen_contract_analysis | `https://raen-mcp-gateway.fly.dev/mcp` | yes |
+| $0.005 | raen-mcp-gateway | raen_nft_collection_intel | `https://raen-mcp-gateway.fly.dev/mcp` | yes |
+| $0.005 | raen-mcp-gateway | raen_server_card | `https://raen-mcp-gateway.fly.dev/mcp` | yes |
 | $0.005 | royal-ruby | law-lookup | `https://royal-ruby-x402.fly.dev/api/law-lookup` | yes |
 | $0.010 | dispute-forge | dispute-pack | `https://dispute-forge-x402.fly.dev/api/dispute-pack` | yes |
 | $0.010 | nanobanana | generate-image | `https://nanobanana-x402.fly.dev/api/generate-image` | yes |
 | $0.010 | raen-mcp-gateway | raen_dispute_letter | `https://raen-mcp-gateway.fly.dev/mcp` | yes |
 | $0.010 | raen-mcp-gateway | raen_image_generate | `https://raen-mcp-gateway.fly.dev/mcp` | yes |
+| $0.010 | raen-mcp-gateway | raen_discovery_audit | `https://raen-mcp-gateway.fly.dev/mcp` | yes |
 | $1.000 | briefsnap | summarize | `https://briefsnap-x402.fly.dev/api/summarize` | yes |
 | $5.000 | sentry-forge | dispute-pack | `https://sentry-forge-x402.fly.dev/api/dispute-pack` | yes |
 
@@ -88,7 +92,7 @@ python3 schemas.py --format mcp > tools.json
 - Cheapest in-band entry: **$0.001** - raen-mcp-gateway / raen_ticker_analysis `https://raen-mcp-gateway.fly.dev/mcp`
 - Observed machine-payer band: $0.001-$0.010 per call
 - Basis: Every attributed machine payer to date settles $0.001-$0.010 per call (breadth-class dust-scatter included); the world benchmark for winning machine-buyer SKUs is $0.003-$0.01 per call.
-- In band: 10 SKUs; above band (concierge): 2 - briefsnap/summarize $1.00, sentry-forge/dispute-pack $5.00
+- In band: 14 SKUs; above band (concierge): 2 - briefsnap/summarize $1.00, sentry-forge/dispute-pack $5.00
 
 ## Copy-paste probes
 
@@ -102,6 +106,12 @@ curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: applica
 
 ```bash
 curl -s -X POST 'https://royal-ruby-x402.fly.dev/api/ping' -H 'Content-Type: application/json' -d '{}'
+```
+
+### opensea-swap - swap-quote `https://opensea-swap-x402.fly.dev/api/swap-quote` ($0.002)
+
+```bash
+curl -s -X POST 'https://opensea-swap-x402.fly.dev/api/swap-quote' -H 'Content-Type: application/json' -d '{}'
 ```
 
 ### contract-eye - analyze-contract `https://contract-eye-x402.fly.dev/api/analyze-contract` ($0.005)
@@ -120,6 +130,18 @@ curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: applica
 
 ```bash
 curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "raen_contract_analysis", "arguments": {}}}'
+```
+
+### raen-mcp-gateway - raen_nft_collection_intel `https://raen-mcp-gateway.fly.dev/mcp` ($0.005)
+
+```bash
+curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "raen_nft_collection_intel", "arguments": {}}}'
+```
+
+### raen-mcp-gateway - raen_server_card `https://raen-mcp-gateway.fly.dev/mcp` ($0.005)
+
+```bash
+curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "raen_server_card", "arguments": {}}}'
 ```
 
 ### royal-ruby - law-lookup `https://royal-ruby-x402.fly.dev/api/law-lookup` ($0.005)
@@ -152,6 +174,12 @@ curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: applica
 curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "raen_image_generate", "arguments": {}}}'
 ```
 
+### raen-mcp-gateway - raen_discovery_audit `https://raen-mcp-gateway.fly.dev/mcp` ($0.01)
+
+```bash
+curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "raen_discovery_audit", "arguments": {}}}'
+```
+
 ### briefsnap - summarize `https://briefsnap-x402.fly.dev/api/summarize` ($1.0)
 
 ```bash
@@ -169,6 +197,6 @@ curl -s -X POST 'https://sentry-forge-x402.fly.dev/api/dispute-pack' -H 'Content
 
 - Every SKU here was probed live at generated_at; price is the RAW 402 amount, not marketing copy.
 - External earned revenue to date is $0.00 - these are offers, not proof of demand.
-- Known dust-scatter payers (0xc533bf52..., 0x171d8021..., 0xc9c7b38c..., 0xa1d1c0cf...) are NOT buyers; do not treat their settles as market demand.
-- All four recorded scatters have nonce 0 on Base and fan out to many recipients at dust amounts (breadth re-checked 2026-12-06); a single $0.001-$0.01 settle from them is not a repeat buyer.
-- Two older ledger payers (0xeda6e120..., 0x60a5173d...) are unattributed, nonce 0, and are not counted as demand either.
+- Known dust-scatter and batch-distribution payers (maintained in the settlement-collector crawler-wallets list with on-chain evidence) are NOT buyers; do not treat their settles as market demand.
+- Those wallets fan out to many recipients at dust amounts (breadth re-checked on-chain; see settlement-collector crawler-wallets.json); a single $0.001-$0.01 settle from them is not a repeat buyer.
+- Unattributed ledger payers are not counted as demand either.
