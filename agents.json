@@ -16,7 +16,9 @@
       "raen_dispute_letter",
       "raen_image_generate",
       "raen_contract_analysis",
-      "raen_nft_collection_intel"
+      "raen_nft_collection_intel",
+      "raen_discovery_audit",
+      "raen_server_card"
     ],
     "x402_json": "https://raen-mcp-gateway.fly.dev/mcp (POST for challenge)",
     "tool_prices_usd": {
@@ -25,9 +27,11 @@
       "raen_dispute_letter": 0.01,
       "raen_image_generate": 0.01,
       "raen_contract_analysis": 0.005,
-      "raen_nft_collection_intel": 0.005
+      "raen_nft_collection_intel": 0.005,
+      "raen_discovery_audit": 0.01,
+      "raen_server_card": 0.005
     },
-    "tool_prices_verified": "2026-12-16 18:2x CT live 402 decode via tools/call for all 6 tools (amount/1e6 USDC; all matched, canonical payTo)"
+    "tool_prices_verified": "2026-12-31 13:35 CT live 402 decode via tools/call for all 8 tools (amount/1e6 USDC; all matched, canonical payTo)"
   },
   "services": [
     {
