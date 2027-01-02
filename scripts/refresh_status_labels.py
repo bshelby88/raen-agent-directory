@@ -86,7 +86,7 @@ LITERAL = [
 SPECIAL = [
     ("amp-agents.html",
      '<p class="small">Full price table is in the machine block above (agent-crawler-readable). Highlights: royal-ruby $0.05 · contract-eye $0.05 · nanobanana $0.01 · nft-alpha $0.02 · escrow $0.05 · vault-pro $0.05 · dispatch $0.50 · dispute-forge $0.10 · dispute-forge-worker $0.75 · briefsnap $1.00/$1.50/$3.00 ladder · tradingagents $0.05 (synthetic demo disclosed) · staci-tradingagents $5.00 (simulation disclosed) · sentry-forge $5.00.</p>',
-     '<p class="small">Full price table is in the machine block above (agent-crawler-readable). The canonical priced kit is buyer-kit/kit.json: 12 priced SKUs across 7 services ($0.001–$5.00, generated 2026-12-12, live 402 verified 2026-12-30). The live 402 challenge at call time is authoritative.</p>'),
+     '<p class="small">Full price table is in the machine block above (agent-crawler-readable). The canonical priced kit is buyer-kit/kit.json: 16 priced SKUs across 8 services ($0.001–$5.00, generated 2027-01-01, live 402 verified 2027-01-01). The live 402 challenge at call time is authoritative.</p>'),
 ]
 
 # tradingagents rows: the label depends on WHICH host the row points at.

@@ -13,7 +13,7 @@ The script owns one region of index.html, delimited by markers:
   // END GENERATED SERVICES
 
 and writes KIT_META + the SERVICES array used by the 7-question tool finder:
-  - the 12 priced kit SKUs, with prices straight from kit.json
+  - the 16 priced kit SKUs, with prices straight from kit.json
   - the live walls in agents.json `excluded_surfaces` (not in the buy table;
     price_usdc: null - never an invented number)
   - free entries (statute pages, machine registration webhook)
@@ -62,6 +62,10 @@ KEY_BY_SKU = {
     ("raen-mcp-gateway", "raen_law_lookup"): "documents",
     ("raen-mcp-gateway", "raen_dispute_letter"): "legal",
     ("raen-mcp-gateway", "raen_image_generate"): "media",
+    ("opensea-swap", "swap-quote"): "data",
+    ("raen-mcp-gateway", "raen_nft_collection_intel"): "data",
+    ("raen-mcp-gateway", "raen_discovery_audit"): "code",
+    ("raen-mcp-gateway", "raen_server_card"): "code",
 }
 
 BLURBS = {
@@ -77,6 +81,10 @@ BLURBS = {
     ("raen-mcp-gateway", "raen_law_lookup"): "US consumer-protection law citations via the RAEN MCP gateway.",
     ("raen-mcp-gateway", "raen_dispute_letter"): "Draft an FCRA dispute letter via the RAEN MCP gateway.",
     ("raen-mcp-gateway", "raen_image_generate"): "Generate an AI image via the RAEN MCP gateway.",
+    ("opensea-swap", "swap-quote"): "Swap quote via OpenSea's DEX aggregator on Base: price, route and calldata before you swap (quote only, no signing).",
+    ("raen-mcp-gateway", "raen_nft_collection_intel"): "Due-diligence snapshot for an NFT collection from OpenSea: floor, all-time and 1d/7d/30d volume, owners, sales, verification status and contract addresses via the RAEN MCP gateway.",
+    ("raen-mcp-gateway", "raen_discovery_audit"): "Audit a public seller origin for x402 machine-discovery surfaces (/.well-known/x402.json, /llms.txt, /pricing.md, /sample, /openapi.json, server-card, agent-card, ai-tool manifests). Returns per-surface pass/fail, grade A-F, findings and fix hints via the RAEN MCP gateway.",
+    ("raen-mcp-gateway", "raen_server_card"): "Generate ready-to-serve /.well-known/mcp/server-card.json and /.well-known/agent-card.json JSON documents for an x402 seller origin via the RAEN MCP gateway (never fetches or modifies your origin).",
 }
 
 # Live walls listed in agents.json `excluded_surfaces` (re-probed 2026-12-30: all

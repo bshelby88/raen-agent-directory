@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T20:02:35.365926+00:00",
+ "generated_at": "2027-01-01T21:10:27.691763+00:00",
  "generator": "machine-buyer-kit.py (TIFFANY INNOVATION #3)",
  "network": "eip155:8453 (Base mainnet)",
  "settlement_token": "USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -28,6 +28,11 @@
     "price_usd": 0.001
    },
    {
+    "service": "opensea-swap",
+    "sku": "swap-quote",
+    "price_usd": 0.002
+   },
+   {
     "service": "contract-eye",
     "sku": "analyze-contract",
     "price_usd": 0.005
@@ -40,6 +45,16 @@
    {
     "service": "raen-mcp-gateway",
     "sku": "raen_contract_analysis",
+    "price_usd": 0.005
+   },
+   {
+    "service": "raen-mcp-gateway",
+    "sku": "raen_nft_collection_intel",
+    "price_usd": 0.005
+   },
+   {
+    "service": "raen-mcp-gateway",
+    "sku": "raen_server_card",
     "price_usd": 0.005
    },
    {
@@ -66,6 +81,11 @@
     "service": "raen-mcp-gateway",
     "sku": "raen_image_generate",
     "price_usd": 0.01
+   },
+   {
+    "service": "raen-mcp-gateway",
+    "sku": "raen_discovery_audit",
+    "price_usd": 0.01
    }
   ],
   "above_band_concierge": [
@@ -91,9 +111,9 @@
  "honest_notes": [
   "Every SKU here was probed live at generated_at; price is the RAW 402 amount, not marketing copy.",
   "External earned revenue to date is $0.00 - these are offers, not proof of demand.",
-  "Known dust-scatter payers (0xc533bf52..., 0x171d8021..., 0xc9c7b38c..., 0xa1d1c0cf...) are NOT buyers; do not treat their settles as market demand.",
-  "All four recorded scatters have nonce 0 on Base and fan out to many recipients at dust amounts (breadth re-checked 2026-12-06); a single $0.001-$0.01 settle from them is not a repeat buyer.",
-  "Two older ledger payers (0xeda6e120..., 0x60a5173d...) are unattributed, nonce 0, and are not counted as demand either."
+  "Known dust-scatter and batch-distribution payers (maintained in the settlement-collector crawler-wallets list with on-chain evidence) are NOT buyers; do not treat their settles as market demand.",
+  "Those wallets fan out to many recipients at dust amounts (breadth re-checked on-chain; see settlement-collector crawler-wallets.json); a single $0.001-$0.01 settle from them is not a repeat buyer.",
+  "Unattributed ledger payers are not counted as demand either."
  ],
  "self_check": "Run  python3 verify.py  in this directory: it re-probes every entry and fails loudly if any live 402 amount, payTo, network or scheme differs from this kit.",
  "entries": [
@@ -140,6 +160,24 @@
    "price_matches_listing": true
   },
   {
+   "service": "opensea-swap",
+   "route": "https://opensea-swap-x402.fly.dev/api/swap-quote",
+   "method": "POST",
+   "price_usdc": 0.002,
+   "amount_raw": 2000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "Get an OpenSea swap quote (EVM or Solana) with executable transactions and local guardrails (min output, price impact). $0.002 per call on Base USDC via x402.",
+   "request_body": {},
+   "curl": "curl -s -X POST 'https://opensea-swap-x402.fly.dev/api/swap-quote' -H 'Content-Type: application/json' -d '{}'",
+   "sku": "swap-quote",
+   "listed_price_usd": 0.002,
+   "price_matches_listing": true
+  },
+  {
    "service": "contract-eye",
    "route": "https://contract-eye-x402.fly.dev/api/analyze-contract",
    "method": "POST",
@@ -147,7 +185,7 @@
    "amount_raw": 5000,
    "scheme": "exact",
    "network": "eip155:8453",
-   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
    "canonical_payTo": true,
    "description": "Analyze contract text for risky, one-sided, or unusual clauses. POST {text, focus?}, receive risk score, flagged clauses with severity/explanation/suggested edits as JSON. $0.005 per call, Base USDC x402.",
@@ -206,6 +244,54 @@
    },
    "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_contract_analysis\", \"arguments\": {}}}'",
    "sku": "raen_contract_analysis"
+  },
+  {
+   "service": "raen-mcp-gateway",
+   "route": "https://raen-mcp-gateway.fly.dev/mcp",
+   "method": "POST",
+   "price_usdc": 0.005,
+   "amount_raw": 5000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "RAEN MCP Gateway tool call (raen_nft_collection_intel) \u2014 $0.005 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "request_body": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "raen_nft_collection_intel",
+     "arguments": {}
+    }
+   },
+   "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_nft_collection_intel\", \"arguments\": {}}}'",
+   "sku": "raen_nft_collection_intel"
+  },
+  {
+   "service": "raen-mcp-gateway",
+   "route": "https://raen-mcp-gateway.fly.dev/mcp",
+   "method": "POST",
+   "price_usdc": 0.005,
+   "amount_raw": 5000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "RAEN MCP Gateway tool call (raen_server_card) \u2014 $0.005 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "request_body": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "raen_server_card",
+     "arguments": {}
+    }
+   },
+   "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_server_card\", \"arguments\": {}}}'",
+   "sku": "raen_server_card"
   },
   {
    "service": "royal-ruby",
@@ -315,6 +401,30 @@
    },
    "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_image_generate\", \"arguments\": {}}}'",
    "sku": "raen_image_generate"
+  },
+  {
+   "service": "raen-mcp-gateway",
+   "route": "https://raen-mcp-gateway.fly.dev/mcp",
+   "method": "POST",
+   "price_usdc": 0.01,
+   "amount_raw": 10000,
+   "scheme": "exact",
+   "network": "eip155:8453",
+   "payTo": "0x9b8a27e03CEbA490953cDa8AB1291c0E13bAf72f",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "canonical_payTo": true,
+   "description": "RAEN MCP Gateway tool call (raen_discovery_audit) \u2014 $0.01 USDC on Base Mainnet. First call free via charge-and-rebate, or use a free dev key from /keys/request.",
+   "request_body": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "raen_discovery_audit",
+     "arguments": {}
+    }
+   },
+   "curl": "curl -s -X POST 'https://raen-mcp-gateway.fly.dev/mcp' -H 'Content-Type: application/json' -d '{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"raen_discovery_audit\", \"arguments\": {}}}'",
+   "sku": "raen_discovery_audit"
   },
   {
    "service": "briefsnap",

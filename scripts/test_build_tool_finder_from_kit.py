@@ -42,14 +42,14 @@ class ToolFinderFromKitTest(unittest.TestCase):
     def test_kit_counts(self):
         rows = kitmod.kit_rows(self.kit)
         meta = kitmod.build_meta(self.kit, self.sha, rows, self.date)
-        self.assertEqual(meta["sku_count"], 12)
-        self.assertEqual(meta["service_count"], 7)
+        self.assertEqual(meta["sku_count"], 16)
+        self.assertEqual(meta["service_count"], 8)
         self.assertEqual(meta["price_usd_min"], 0.001)
         self.assertEqual(meta["price_usd_max"], 5.0)
 
     def test_every_kit_sku_and_price_present(self):
         priced = {(s["service"], s["sku"]): s for s in self.services if s["price_usdc"] not in (None, 0.0)}
-        self.assertEqual(len(priced), 12)
+        self.assertEqual(len(priced), 16)
         for e in self.kit["entries"]:
             s = priced[(e["service"], e["sku"])]
             self.assertEqual(s["price_usdc"], e["price_usdc"])
